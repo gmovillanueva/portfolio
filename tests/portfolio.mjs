@@ -340,7 +340,10 @@ test("Portrait scans, shell breadcrumbs and Snake", async () => {
     await page.getByRole("button", { name: "Start", exact: true }).click();
     await page.locator(".snake-stats b").first().getByText("0010").waitFor();
     await page.keyboard.press("Space");
-    await page.getByRole("button", { name: "Resume" }).click();
+    await page
+      .getByRole("dialog", { name: "willos Snake" })
+      .getByRole("button", { name: "Resume" })
+      .click();
     await page.getByRole("button", { name: "Try again" }).click();
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Escape");
