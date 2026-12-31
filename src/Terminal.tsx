@@ -1,5 +1,5 @@
 import { studies, studyPath } from "./studies";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   background,
   bio,
@@ -13,13 +13,12 @@ import {
   slug,
   type Portfolio,
 } from "./content";
-import { useShell } from "./store";
+import { useShell, useWorkspace, setDraft } from "./store";
 import { themes } from "./allThemes";
 import { heroASCII, nameASCII, willosASCII } from "./ascii";
-const commands =
-  "help about skills experience notes projects project contact github gui theme clear history echo banner whoami ls cd pwd cat tree neofetch".split(
-    " ",
-  );
+import { commands, manual, complete, resolvePath, suggest } from "./shell";
+import { sections } from "./navigation";
+
 export default function Terminal({
   data,
   initialCommand,
@@ -33,12 +32,21 @@ export default function Terminal({
   changeTheme: (key: string) => void;
   gui: (s?: string) => void;
 }) {
+  const draft = useWorkspace((s) => s.draft);
+  const [font, setFont] = useState<number>();
+  const [choices, setChoices] = useState<string[]>([]);
+  function type(value: string) {
+    setDraft(value);
+    setChoices([]);
+  }
   const { session, restore, ready, save } = useShell();
   const { lines, path, history } = session;
   const field = useRef<HTMLInputElement>(null),
     index = useRef(0);
   useEffect(() => {
     restore();
+    const size = Number(localStorage.getItem("font"));
+    if (Number.isInteger(size) && size >= 12 && size <= 22) setFont(size);
     index.current = useShell.getState().session.history.length;
     if (matchMedia("(pointer:fine)").matches) field.current?.focus();
   }, []);
@@ -56,7 +64,9 @@ export default function Terminal({
     "experience.txt":
       data.jobs
         .map((j) =>
-          [j.title + " @ " + j.company, j.detail].filter(Boolean).join("\n"),
+          [j.title + " @ " + j.company, j.period, j.detail]
+            .filter(Boolean)
+            .join("\n"),
         )
         .join("\n\n") +
       "\n\n" +
@@ -64,6 +74,15 @@ export default function Terminal({
       "\n\nTry notes for a few rabbit holes.",
     "contact.txt": ["mailto:" + email, github, linkedin].join("\n"),
   };
+  data.jobs.forEach((j) => {
+    files["experience/" + slug(j.company + "-" + j.title) + ".txt"] = [
+      j.title + " @ " + j.company,
+      j.period,
+      j.detail,
+    ]
+      .filter(Boolean)
+      .join("\n");
+  });
   for (const note of notes)
     files["notes/" + note.id + ".txt"] = note.title + "\n" + note.text;
   const projects = [
@@ -82,19 +101,32 @@ export default function Terminal({
       .filter(Boolean)
       .join("\n");
   });
-  const dirs = ["", "notes", "projects", ...names.map((n) => "projects/" + n)];
-  function resolve(arg: string) {
-    const parts =
-      arg.startsWith("/") || arg.startsWith("~")
-        ? []
-        : path.split("/").slice(1);
-    for (const bit of arg.split("/")) {
-      if (bit === "..") parts.pop();
-      else if (bit && bit !== "." && bit !== "~") parts.push(bit);
-    }
-    return parts.join("/");
+  const dirs = [
+    "",
+    "notes",
+    "experience",
+    "projects",
+    ...names.map((n) => "projects/" + n),
+  ];
+  const resolve = (arg: string) => resolvePath(path, arg);
+  function autocomplete() {
+    const items = complete(draft, path, dirs, Object.keys(files), {
+      gui: [...sections],
+      open: [...sections],
+      project: names,
+      projects: ["--featured"],
+      notes: notes.map((n) => n.id),
+      man: commands,
+      which: commands,
+      theme: ["set "],
+      "theme set": Object.keys(themes),
+      banner: ["name"],
+    });
+    if (items.length === 1) type(items[0]);
+    else setChoices(items);
+    return items.length > 0;
   }
-  function run(raw: string) {
+  function run(raw: string, automatic = false, keepDraft = false) {
     const command = raw.trim();
     if (!command) return;
     const [cmd, ...args] = command.split(/\s+/),
@@ -105,7 +137,7 @@ export default function Terminal({
         case "help":
           return (
             commands.join("   ") +
-            "\n\nTab completes commands. ↑ ↓ recall history. Try “coffee”."
+            "\n\nTab completes names and paths. ↑ ↓ recall history. Use man <command> for help. Try “coffee”."
           );
         case "about":
           return (
@@ -125,6 +157,59 @@ export default function Terminal({
         case "experience":
         case "contact":
           return files[cmd + ".txt"];
+        case "man":
+          return Object.hasOwn(manual, arg)
+            ? manual[arg]
+            : "Try man <command>, e.g. man projects.";
+        case "which":
+          return Object.hasOwn(manual, arg)
+            ? arg + " is a willos built-in."
+            : "Unknown command. Try help.";
+        case "socials":
+          return github + "\n" + linkedin;
+        case "uname":
+          return "willos · browser shell";
+        case "date":
+          return new Date().toLocaleString();
+        case "uptime":
+          return (
+            "Page uptime · " + Math.floor(performance.now() / 1000) + " seconds"
+          );
+        case "font": {
+          const size = Number(arg);
+          if (!Number.isInteger(size) || size < 12 || size > 22)
+            return manual.font;
+          setFont(size);
+          localStorage.setItem("font", String(size));
+          return "Font size · " + size + "px";
+        }
+        case "find":
+          return arg
+            ? Object.keys(files)
+                .filter((f) => f.toLowerCase().includes(arg.toLowerCase()))
+                .map((f) => "~/" + f)
+                .join("\n") || "No matching paths."
+            : manual.find;
+        case "grep": {
+          if (!arg || args.length > 2) return manual.grep;
+          const [word, file] = args;
+          const target = file ? resolve(file) : undefined;
+          if (target !== undefined && !Object.hasOwn(files, target))
+            return "File not found.";
+          return (
+            Object.entries(files)
+              .filter(([name]) => target === undefined || name === target)
+              .flatMap(([name, body]) =>
+                body
+                  .split("\n")
+                  .filter((line) =>
+                    line.toLowerCase().includes(word.toLowerCase()),
+                  )
+                  .map((line) => "~/" + name + " · " + line),
+              )
+              .join("\n") || "No matching lines."
+          );
+        }
         case "github":
           return github;
         case "projects":
@@ -160,8 +245,17 @@ export default function Terminal({
           return path.replace("~", "/home/will");
         case "tree":
           return Object.keys(files).join("\n");
-        case "cat":
-          return files[resolve(arg)] ?? "File not found. Try tree.";
+        case "open":
+        case "cat": {
+          if (cmd === "open" && sections.some((section) => section === arg)) {
+            gui(arg);
+            return "Opening GUI…";
+          }
+          const filename = resolve(arg);
+          return Object.hasOwn(files, filename)
+            ? files[filename]
+            : "File not found. Try tree.";
+        }
         case "cd": {
           const dir = resolve(arg || "~");
           if (!dirs.includes(dir)) return "No such directory";
@@ -216,9 +310,14 @@ export default function Terminal({
         case "clear":
           return "";
         default:
-          return "Command not found. Try help.";
+          const hint = suggest(cmd);
+          return hint
+            ? "Command not found. Did you mean " + hint + "?"
+            : "Command not found. Try help.";
       }
     }
+    if (!automatic && sections.some((s) => s === cmd))
+      useWorkspace.setState({ spot: { section: cmd, y: 0 } });
     const out = output();
     const saved = {
       lines:
@@ -229,8 +328,8 @@ export default function Terminal({
     save(saved);
     index.current = saved.history.length;
 
-    if (field.current) {
-      field.current.value = "";
+    if (!automatic && !keepDraft && field.current) {
+      type("");
       field.current.focus({ preventScroll: true });
     }
   }
@@ -239,10 +338,10 @@ export default function Terminal({
     if (!ready || handled.current === initialCommand) return;
     handled.current = initialCommand;
     if (initialCommand && lines.at(-1)?.command !== initialCommand)
-      run(initialCommand);
+      run(initialCommand, true);
   }, [ready, initialCommand]);
   return (
-    <div className="shell">
+    <div className="shell" style={{ fontSize: font }}>
       <pre className="banner" role="img" aria-label="willos">
         {willosASCII}
       </pre>
@@ -261,7 +360,7 @@ export default function Terminal({
           "clear",
           "gui",
         ].map((c) => (
-          <button key={c} onClick={() => run(c)}>
+          <button key={c} onClick={() => run(c, false, true)}>
             {c}
           </button>
         ))}
@@ -270,7 +369,8 @@ export default function Terminal({
         {lines.map((l, i) => (
           <div key={i}>
             <strong>will@willos {l.path} ❯ </strong>
-            {l.command}
+            <span className="token">{l.command.split(" ")[0]}</span>
+            {l.command.slice(l.command.split(" ")[0].length)}
             {l.out.startsWith(heroASCII) && (
               <pre
                 className="art"
@@ -314,6 +414,8 @@ export default function Terminal({
         <input
           id="cmd"
           ref={field}
+          value={draft}
+          onChange={(e) => type(e.target.value)}
           maxLength={300}
           autoCapitalize="off"
           autoComplete="off"
@@ -322,14 +424,9 @@ export default function Terminal({
           onKeyDown={(e) => {
             const f = e.currentTarget;
             if (e.key === "Tab" && f.value && !e.shiftKey) {
-              const match = commands.find(
-                (c) => c.startsWith(f.value) && c !== f.value,
-              );
-              if (match) {
-                e.preventDefault();
-                f.value = match + " ";
-              }
+              if (autocomplete()) e.preventDefault();
             }
+            if (e.key === "Escape") setChoices([]);
             if (e.key === "ArrowUp" || e.key === "ArrowDown") {
               e.preventDefault();
               index.current = Math.max(
@@ -339,11 +436,36 @@ export default function Terminal({
                   index.current + (e.key === "ArrowUp" ? -1 : 1),
                 ),
               );
-              f.value = history[index.current] || "";
+              type(history[index.current] || "");
             }
           }}
         />
+        <button
+          type="button"
+          className="complete"
+          onClick={() => {
+            autocomplete();
+            field.current?.focus();
+          }}
+        >
+          Tab
+        </button>
       </form>
+      {choices.length > 0 && (
+        <div className="tags" aria-label="Completions">
+          {choices.map((choice) => (
+            <button
+              key={choice}
+              onClick={() => {
+                type(choice);
+                field.current?.focus();
+              }}
+            >
+              {choice}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -719,3 +719,119 @@ dialog input {
     font-size: 0.93rem;
   }
 }
+
+.timeline {
+  margin: 0 0 2rem 9px;
+  padding-left: clamp(22px, 4vw, 48px);
+  position: relative;
+}
+.timeline article {
+  position: relative;
+  margin: 0;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+}
+.timeline article:before,
+.timeline article:after {
+  position: absolute;
+  content: "";
+  left: clamp(-48px, -4vw, -22px);
+  top: 34px;
+}
+.timeline article:not(:last-child):before {
+  height: 100%;
+  border-left: 2px solid var(--mint);
+}
+.timeline article:after {
+  width: 12px;
+  height: 12px;
+  transform: translate(-6px, -6px);
+  border: 3px solid var(--mint);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.timeline article:first-child:after {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 0 0 6px var(--gold);
+}
+.timeline h3 button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  width: 100%;
+  padding: 20px;
+  background: var(--panel);
+}
+.timeline h3 button span {
+  margin-right: auto;
+}
+.timeline h3 button strong {
+  display: block;
+  font-size: 14px;
+  margin-top: 7px;
+  font-weight: 400;
+}
+.timeline h3 button small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.timeline h3 button em {
+  font-size: 22px;
+}
+.timeline .promotion {
+  color: var(--gold);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+.timeline article > div {
+  padding: 6px 20px 18px;
+  background: var(--panel);
+}
+.timeline .history-link {
+  padding: 0;
+  border: 0;
+  color: var(--mint);
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .timeline h3 button {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 8px;
+    font-size: 15px;
+    position: relative;
+  }
+  .timeline h3 button span {
+    flex-basis: 100%;
+    padding-right: 22px;
+  }
+  .timeline h3 button em {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+  }
+  .timeline article > div {
+    padding: 2px 14px 16px;
+  }
+}
+.shell .token {
+  color: var(--gold);
+}
+.shell .complete {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.shell .tags button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.shell form label {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}

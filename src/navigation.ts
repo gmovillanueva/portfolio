@@ -1,25 +1,62 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
+import { useWorkspace } from "./store";
+import { studies } from "./studies";
 
+export const sections = ["about", "experience", "projects", "contact"] as const;
+export function activeSection() {
+  if (
+    window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 2 &&
+    document.getElementById("contact")
+  )
+    return "contact";
+  const top =
+    (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) +
+    window.innerHeight * 0.18;
+  return sections
+    .filter(
+      (id) =>
+        (document.getElementById(id)?.getBoundingClientRect().top ??
+          Infinity) <= top,
+    )
+    .at(-1);
+}
 export function useMode() {
   const cli = useLocation({
     select: (location) => location.pathname === "/cli",
   });
   const navigate = useNavigate();
   const go = useCallback(
-    (terminal: boolean, section = "") => {
-      if (!cli && terminal) sessionStorage.guiY = String(window.scrollY);
+    async (terminal: boolean, section = "") => {
       localStorage.mode = terminal ? "cli" : "gui";
-      if (terminal) return navigate({ to: "/cli" });
-      return navigate({ to: "/gui", hash: section }).then(() => {
-        if (!section)
-          window.scrollTo({
-            top: Number(sessionStorage.guiY || 0),
-            behavior: "instant",
-          });
+      if (terminal) {
+        const study = studies.find(
+          (s) => location.pathname === "/projects/" + s.id,
+        )?.id;
+        const command = sections.find((s) => s === section) ?? activeSection();
+        useWorkspace.setState({
+          spot: { section: command, study, y: window.scrollY },
+        });
+        await navigate({ to: "/cli", search: { command, study } });
+        return;
+      }
+      const spot = useWorkspace.getState().spot;
+      if (!section && spot?.section && spot.y === 0) section = spot.section;
+      if (section) {
+        await navigate({ to: "/gui", hash: section });
+        return;
+      }
+      if (spot?.study)
+        await navigate({ to: "/projects/$slug", params: { slug: spot.study } });
+      else await navigate({ to: "/gui" });
+      const path = spot?.study ? "/projects/" + spot.study : "/gui";
+      requestAnimationFrame(() => {
+        if (location.pathname === path && !location.hash)
+          window.scrollTo({ top: spot?.y ?? 0, behavior: "instant" });
       });
     },
-    [cli, navigate],
+    [navigate],
   );
   return { cli, go };
 }

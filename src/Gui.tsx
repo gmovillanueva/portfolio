@@ -13,11 +13,19 @@ import {
   skills,
 } from "./content";
 import { useMode } from "./navigation";
-import { usePreferences } from "./store";
+import { usePreferences, useWorkspace, setExpanded } from "./store";
 
 export default function Gui() {
   const data = getRouteApi("__root__").useLoaderData();
   const { go } = useMode();
+  const expanded = useWorkspace((s) => s.expanded);
+  function disclosure(id: string) {
+    return {
+      open: expanded[id] ?? false,
+      onToggle: (e: React.SyntheticEvent<HTMLDetailsElement>) =>
+        setExpanded(id, e.currentTarget.open),
+    };
+  }
   const { query, search, ascii, toggle } = usePreferences();
   return (
     <>
@@ -82,7 +90,7 @@ export default function Gui() {
         </h2>
         <p>{bio}</p>
         <p>{background}</p>
-        <details className="note">
+        <details className="note" {...disclosure("toolbox")}>
           <summary>What’s in my toolbox?</summary>
           <dl className="toolbox">
             {Object.entries(skills).map(([group, tools]) => (
@@ -98,20 +106,61 @@ export default function Gui() {
         <h2>
           <em>02.</em> Experience
         </h2>
-        {data.jobs.map((j) => (
-          <article key={j.title + j.company}>
-            {j.image && (
-              <img loading="lazy" src={j.image} width={52} height={52} alt="" />
-            )}
-            <h3>{j.title}</h3>
-            <strong>{j.company}</strong>
-            <p>{j.detail}</p>
-          </article>
-        ))}
+        <div className="timeline">
+          {data.jobs.map((j, i) => {
+            const key = j.company + j.title;
+            const promoted =
+              data.jobs[i + 1]?.company === j.company &&
+              j.title === "Senior Software Engineer" &&
+              data.jobs[i + 1]?.title === "Software Engineer";
+            const open = expanded[key] ?? false;
+            return (
+              <article key={key}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={"role-" + i}
+                    onClick={() => setExpanded(key, !open)}
+                  >
+                    {j.image && (
+                      <img
+                        loading="lazy"
+                        src={j.image}
+                        width={44}
+                        height={44}
+                        alt=""
+                      />
+                    )}
+                    <span>
+                      {j.title}
+                      <strong>{j.company}</strong>
+                    </span>
+                    {j.period && <small>{j.period}</small>}
+                    {promoted && (
+                      <small className="promotion">↑ Promotion</small>
+                    )}
+                    <em aria-hidden="true">{open ? "−" : "+"}</em>
+                  </button>
+                </h3>
+                <div id={"role-" + i} hidden={!open}>
+                  {j.detail && <p>{j.detail}</p>}
+                  <button
+                    type="button"
+                    className="history-link"
+                    onClick={() => go(true, "experience")}
+                  >
+                    View career history in willos →
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
         <p>{review}</p>
         <h3 className="notes-heading">A few rabbit holes</h3>
         {notes.map(({ id, title, text }) => (
-          <details className="note" key={id}>
+          <details className="note" key={id} {...disclosure(id)}>
             <summary>{title}</summary>
             <p>{text}</p>
             {studies.some((s) => s.id === id) && (

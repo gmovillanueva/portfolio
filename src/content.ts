@@ -45,13 +45,29 @@ export type Portfolio = {
     image?: string;
     link?: string;
   }[];
-  jobs: { title: string; company: string; detail?: string; image?: string }[];
+  jobs: {
+    title: string;
+    company: string;
+    detail?: string;
+    image?: string;
+    period?: string;
+  }[];
 };
 export const fallback: Portfolio = {
   projects: local.projects,
-  jobs: ["Senior Software Engineer", "Software Engineer"].map((title) => ({
-    title,
-    company: "Texas Precious Metals",
-  })),
+  jobs: [
+    {
+      title: "Senior Software Engineer",
+      company: "Texas Precious Metals",
+      detail:
+        "I moved into this role after starting here as a Software Engineer.",
+    },
+    {
+      title: "Software Engineer",
+      company: "Texas Precious Metals",
+      detail:
+        "My first role at Texas Precious Metals. Next up, Senior Software Engineer.",
+    },
+  ],
 };
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");

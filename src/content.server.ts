@@ -12,6 +12,8 @@ const fields = z.object({
   companyName: z.string().optional(),
   bulletPoints: z.string().optional(),
   startDate: z.string().default(""),
+  endDate: z.string().nullish(),
+  currentlyHere: z.boolean().optional(),
 });
 const deliveryResponse = z.object({
   items: z.array(z.object({ fields })),
@@ -52,6 +54,23 @@ async function entries(type: string) {
   };
   return { items: data.items.map((x) => x.fields), image };
 }
+function jobPeriod(job: z.infer<typeof fields>) {
+  const format = (date?: string | null) =>
+    date && Number.isFinite(Date.parse(date))
+      ? new Intl.DateTimeFormat("en-US", {
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        }).format(new Date(date))
+      : undefined;
+  const start = format(job.startDate);
+  const end = job.currentlyHere ? "Present" : format(job.endDate);
+  return start && end
+    ? start + " – " + end
+    : start
+      ? "Started " + start
+      : undefined;
+}
 async function readContent(): Promise<Portfolio> {
   if (!process.env.CONTENTFUL_SPACE_ID || !process.env.CONTENTFUL_ACCESS_TOKEN)
     return fallback;
@@ -86,7 +105,8 @@ async function readContent(): Promise<Portfolio> {
           jobs[index < 0 ? jobs.length : index] = {
             title: j.jobTitle,
             company: j.companyName,
-            detail: j.bulletPoints,
+            detail: j.bulletPoints || jobs[index]?.detail,
+            period: jobPeriod(j),
             image: image(j.companyImage),
           };
         }

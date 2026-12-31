@@ -62,3 +62,20 @@ export const useShell = create<Shell>((set, get) => ({
     }
   },
 }));
+
+// Only browser memory holds unfinished input and the GUI return position.
+type Workspace = {
+  draft: string;
+  expanded: Record<string, boolean>;
+  spot?: { section?: string; y: number; study?: string };
+};
+export const useWorkspace = create<Workspace>(() => ({
+  draft: "",
+  expanded: {},
+}));
+export function setDraft(draft: string) {
+  useWorkspace.setState({ draft });
+}
+export function setExpanded(id: string, value: boolean) {
+  useWorkspace.setState((s) => ({ expanded: { ...s.expanded, [id]: value } }));
+}

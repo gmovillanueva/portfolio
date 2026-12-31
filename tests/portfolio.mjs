@@ -192,3 +192,101 @@ test("Server rendering, safe deep links and browser navigation", async () => {
     await browser.close();
   }
 });
+
+test("Career timeline, contextual switches, drafts and shell helpers", async () => {
+  const browser = await chromium.launch({
+    executablePath: existsSync("/usr/bin/chromium")
+      ? "/usr/bin/chromium"
+      : undefined,
+  });
+  try {
+    const base = process.env.TEST_URL || "http://localhost:3000/";
+    for (const width of [1280, 390]) {
+      const page = await browser.newPage({
+        viewport: { width, height: 850 },
+        reducedMotion: "reduce",
+      });
+      page.setDefaultTimeout(8000);
+      const errors = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(new URL("/gui#experience", base).href);
+      const role = page.locator(".timeline h3 button").first();
+      await role.click();
+      await page.locator("#role-0").waitFor();
+      assert.match(await role.innerText(), /Promotion/);
+      await page.evaluate(() =>
+        document.querySelector("#experience").scrollIntoView(),
+      );
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: "/tmp/career-" + width + ".png" });
+      const y = await page.evaluate(() => window.scrollY);
+      const cli = page.locator(".switch button").last(),
+        gui = page.locator(".switch button").first();
+      const field = page.locator("#cmd");
+      const log = page.getByRole("log");
+      const last = log.locator("pre").last();
+      async function run(s) {
+        await field.fill(s);
+        await field.press("Enter");
+      }
+      await cli.click();
+      await log.getByText(/Senior Software Engineer @/).waitFor();
+      await field.fill("cat ~/notes/");
+      await gui.click();
+      await page.locator("#role-0").waitFor();
+      await page.waitForFunction(
+        (pos) => Math.abs(window.scrollY - pos) < 4,
+        y,
+      );
+      await page.evaluate(() =>
+        document.querySelector("#projects").scrollIntoView(),
+      );
+      await cli.click();
+      await page.waitForURL("**/cli?command=projects");
+      await log.getByText(/Try project <name>/).waitFor();
+      assert.equal(await field.inputValue(), "cat ~/notes/");
+      await page.goBack();
+      await page.locator("#projects").waitFor();
+      await page.goForward();
+      await field.waitFor();
+      assert.equal(await field.inputValue(), "cat ~/notes/");
+      await page.getByRole("button", { name: "Tab", exact: true }).click();
+      await page.getByText("cat ~/notes/cloud.txt", { exact: true }).click();
+      await field.press("Enter");
+      assert.match(await last.innerText(), /night shift/);
+      await field.fill("cat experience/texas-precious-metals-sen");
+      await field.press("Tab");
+      assert.equal(
+        await field.inputValue(),
+        "cat experience/texas-precious-metals-senior-software-engineer.txt",
+      );
+      await field.press("Enter");
+      assert.match(await last.innerText(), /Senior Software Engineer/);
+      await run("man grep");
+      assert.match(await last.innerText(), /grep python/);
+      await run("grep python skills.txt");
+      assert.match(await last.innerText(), /Python/);
+      await run("find agents");
+      assert.match(await last.innerText(), /notes\/agents.txt/);
+      await run("porjects");
+      assert.match(await last.innerText(), /Did you mean projects/);
+      await run("font 18");
+      assert.equal(
+        await last.evaluate((el) => getComputedStyle(el).fontSize),
+        "18px",
+      );
+      await run("open about");
+      await page.waitForURL("**/gui#about");
+      await page.locator("#about").waitFor();
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+});
