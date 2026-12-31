@@ -25,6 +25,17 @@ for (const width of [1440, 390])
         ),
       );
       assert.ok((await page.locator("#experience article").count()) >= 2);
+      await page.locator("#about summary").click();
+      await page.getByText(/AWS ECS/).waitFor();
+      const billing = page.locator("#experience details").first();
+      await billing.locator("summary").click();
+      const story = await billing.locator("p").innerText();
+      assert.match(story, /pennies/);
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
       await page.locator(".photo").click();
       assert.equal(
         await page.locator(".photo").getAttribute("aria-pressed"),
@@ -52,6 +63,15 @@ for (const width of [1440, 390])
         await log.innerText(),
         /Senior Software Engineer @ Texas Precious Metals/,
       );
+      await run("notes");
+      assert.match(await log.innerText(), /billing —/);
+      await run("notes billing");
+      assert.equal(
+        await log.locator("pre").last().innerText(),
+        "Why is this table so slow?\n" + story,
+      );
+      await run("cat notes/agents.txt");
+      assert.match(await log.innerText(), /two repos/);
       await run("cd projects");
       await run("cat capyba-ui/README.md");
       assert.match(

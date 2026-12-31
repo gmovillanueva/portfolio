@@ -23,7 +23,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Explore William Newton’s projects and experience in a graphical portfolio or the willos terminal.",
+          "William Newton builds financial software, cloud infrastructure, and tools for checking AI coding agents. Explore his work in the GUI or the willos terminal.",
       },
     ],
     links: [{ rel: "icon", href: "/favicon.ico" }],

@@ -1,10 +1,14 @@
 import { useEffect, useRef } from "react";
 import {
+  background,
   bio,
+  intro,
+  notes,
+  review,
   email,
   github,
   linkedin,
-  stack,
+  skills,
   slug,
   type Portfolio,
 } from "./content";
@@ -12,7 +16,7 @@ import { useShell } from "./store";
 import { themes } from "./allThemes";
 import { heroASCII, nameASCII, willosASCII } from "./ascii";
 const commands =
-  "help about skills experience projects project contact github gui theme clear history echo banner whoami ls cd pwd cat tree neofetch".split(
+  "help about skills experience notes projects project contact github gui theme clear history echo banner whoami ls cd pwd cat tree neofetch".split(
     " ",
   );
 export default function Terminal({
@@ -41,15 +45,26 @@ export default function Terminal({
     field.current?.scrollIntoView({ block: "nearest" });
   }, [lines]);
   const files: Record<string, string> = {
-    "about.txt": bio,
-    "skills.txt": stack.join(" · "),
-    "experience.txt": data.jobs
-      .map((j) =>
-        [j.title + " @ " + j.company, j.detail].filter(Boolean).join("\n"),
-      )
+    "about.txt": [intro, bio, background].join("\n\n"),
+    "notes.txt":
+      notes.map((n) => n.id + " — " + n.title).join("\n") +
+      "\nTry notes billing",
+    "skills.txt": Object.entries(skills)
+      .map(([group, tools]) => group + "\n" + tools.join(" · "))
       .join("\n\n"),
+    "experience.txt":
+      data.jobs
+        .map((j) =>
+          [j.title + " @ " + j.company, j.detail].filter(Boolean).join("\n"),
+        )
+        .join("\n\n") +
+      "\n\n" +
+      review +
+      "\n\nTry notes for a few rabbit holes.",
     "contact.txt": ["mailto:" + email, github, linkedin].join("\n"),
   };
+  for (const note of notes)
+    files["notes/" + note.id + ".txt"] = note.title + "\n" + note.text;
   const names = data.projects.map((p) => slug(p.name));
   data.projects.forEach((p, i) => {
     files["projects/" + names[i] + "/README.md"] = [
@@ -62,7 +77,7 @@ export default function Terminal({
       .filter(Boolean)
       .join("\n");
   });
-  const dirs = ["", "projects", ...names.map((n) => "projects/" + n)];
+  const dirs = ["", "notes", "projects", ...names.map((n) => "projects/" + n)];
   function resolve(arg: string) {
     const parts =
       arg.startsWith("/") || arg.startsWith("~")
@@ -88,7 +103,9 @@ export default function Terminal({
             "\n\nTab completes commands. ↑ ↓ recall history. Try “coffee”."
           );
         case "about":
-          return heroASCII + "\nHello, fellow coffee drinker!\n" + bio;
+          return (
+            heroASCII + "\nHello, fellow coffee drinker!\n" + files["about.txt"]
+          );
         case "whoami":
           return "guest — curious human with excellent taste in terminals.";
         case "neofetch":
@@ -97,6 +114,8 @@ export default function Terminal({
             "\nOS: willos\nWilliam Newton • Texas • " +
             themes[theme].name
           );
+        case "notes":
+          return files["notes/" + arg + ".txt"] ?? files["notes.txt"];
         case "skills":
         case "experience":
         case "contact":
@@ -227,6 +246,7 @@ export default function Terminal({
           "help",
           "about",
           "experience",
+          "notes",
           "projects",
           "contact",
           "theme",
@@ -243,24 +263,33 @@ export default function Terminal({
           <div key={i}>
             <strong>will@willos {l.path} ❯ </strong>
             {l.command}
+            {l.out.startsWith(heroASCII) && (
+              <pre
+                className="art"
+                aria-label="ASCII portrait of William Newton"
+              >
+                {heroASCII}
+              </pre>
+            )}
             <pre
               className={
-                l.out.includes(heroASCII) ||
-                l.out === nameASCII ||
-                l.out === willosASCII
-                  ? "art"
-                  : ""
+                l.out === nameASCII || l.out === willosASCII ? "art" : ""
               }
             >
-              {l.out.split(/((?:https:\/\/|mailto:)[^\s]+)/).map((piece, j) =>
-                j % 2 ? (
-                  <a key={j} href={piece}>
-                    {piece}
-                  </a>
-                ) : (
-                  piece
-                ),
-              )}
+              {(l.out.startsWith(heroASCII)
+                ? l.out.slice(heroASCII.length).trimStart()
+                : l.out
+              )
+                .split(/((?:https:\/\/|mailto:)[^\s]+)/)
+                .map((piece, j) =>
+                  j % 2 ? (
+                    <a key={j} href={piece}>
+                      {piece}
+                    </a>
+                  ) : (
+                    piece
+                  ),
+                )}
             </pre>
           </div>
         ))}

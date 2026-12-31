@@ -1,10 +1,64 @@
 {
-  "skills": [
-    {
-      "languages": ["HTML","CSS","Javascript","TypeScript","Python","C++","Java"],
-      "technologies": ["React", "Vite", "Node.js", "CircleCI", "Harness", "Headless CMS"],
-      "frameworks": ["Next.js","TailwindCSS", "Jest", "ViTest"],
-      "tools": ["Docker", "Git"]
-    }
+  "Languages": [
+    "TypeScript",
+    "Python",
+    "SQL",
+    "JavaScript",
+    "Rust",
+    "Go",
+    "PHP",
+    "Bash",
+    "HCL",
+    "C++",
+    "C#",
+    "Java"
+  ],
+  "Interfaces": [
+    "React",
+    "Next.js",
+    "TanStack Table",
+    "TanStack Query",
+    "Mantine",
+    "Storybook",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Payload CMS"
+  ],
+  "APIs & data": [
+    "FastAPI",
+    "Django",
+    "Node.js",
+    "Hono",
+    "GraphQL",
+    "OpenAPI",
+    "PostgreSQL",
+    "SQLAlchemy",
+    "Alembic",
+    "Valkey",
+    "Redis",
+    "Celery"
+  ],
+  "Cloud & tracing": [
+    "AWS ECS",
+    "Fargate",
+    "Lambda",
+    "RDS",
+    "EventBridge",
+    "Terraform",
+    "Docker",
+    "OpenTelemetry",
+    "Datadog"
+  ],
+  "Build & test": [
+    "Git",
+    "Vite",
+    "pytest",
+    "Playwright",
+    "Jest",
+    "Vitest",
+    "GitHub Actions",
+    "CircleCI",
+    "Harness"
   ]
 }

@@ -1,6 +1,16 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { heroASCII } from "./ascii";
-import { bio, email, github, linkedin, stack } from "./content";
+import {
+  background,
+  bio,
+  email,
+  github,
+  intro,
+  linkedin,
+  notes,
+  review,
+  skills,
+} from "./content";
 import { useMode } from "./navigation";
 import { usePreferences } from "./store";
 
@@ -23,10 +33,7 @@ export default function Gui() {
             </em>
           </h1>
           <h2>Senior Software Engineer</h2>
-          <p>
-            Full-stack developer, Linux enthusiast, and lifelong tinkerer from
-            Texas.
-          </p>
+          <p>{intro}</p>
           <div className="actions">
             <a href="#projects" className="primary">
               View projects ↓
@@ -73,11 +80,18 @@ export default function Gui() {
           <em>01.</em> About me
         </h2>
         <p>{bio}</p>
-        <div className="tags">
-          {stack.map((s) => (
-            <span key={s}>{s}</span>
-          ))}
-        </div>
+        <p>{background}</p>
+        <details className="note">
+          <summary>What’s in my toolbox?</summary>
+          <dl className="toolbox">
+            {Object.entries(skills).map(([group, tools]) => (
+              <div key={group}>
+                <dt>{group}</dt>
+                <dd>{tools.join(" · ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </section>
       <section id="experience">
         <h2>
@@ -92,6 +106,14 @@ export default function Gui() {
             <strong>{j.company}</strong>
             <p>{j.detail}</p>
           </article>
+        ))}
+        <p>{review}</p>
+        <h3 className="notes-heading">A few rabbit holes</h3>
+        {notes.map(({ id, title, text }) => (
+          <details className="note" key={id}>
+            <summary>{title}</summary>
+            <p>{text}</p>
+          </details>
         ))}
       </section>
       <section id="projects">
