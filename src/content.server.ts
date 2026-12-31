@@ -1,16 +1,33 @@
 import { fallback, slug, type Portfolio } from "./content";
-type Fields = {
-  projectTitle: string;
-  description: string;
-  technology: string[];
-  projectImage?: Asset;
-  companyImage?: Asset;
-  jobTitle: string;
-  companyName: string;
-  bulletPoints: string;
-  startDate: string;
-};
-type Asset = { sys: { id: string } };
+import { z } from "zod";
+
+const asset = z.object({ sys: z.object({ id: z.string() }) });
+const fields = z.object({
+  projectTitle: z.string().optional(),
+  description: z.string().optional(),
+  technology: z.array(z.string()).optional(),
+  projectImage: asset.optional(),
+  companyImage: asset.optional(),
+  jobTitle: z.string().optional(),
+  companyName: z.string().optional(),
+  bulletPoints: z.string().optional(),
+  startDate: z.string().default(""),
+});
+const deliveryResponse = z.object({
+  items: z.array(z.object({ fields })),
+  includes: z
+    .object({
+      Asset: z
+        .array(
+          asset.extend({
+            fields: z.object({ file: z.object({ url: z.string() }) }),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+});
+
 async function entries(type: string) {
   const response = await fetch(
     "https://cdn.contentful.com/spaces/" +
@@ -22,16 +39,12 @@ async function entries(type: string) {
         Authorization: "Bearer " + process.env.CONTENTFUL_ACCESS_TOKEN,
       },
       signal: AbortSignal.timeout(5000),
-      next: { revalidate: 3600 },
     },
   );
   if (!response.ok) throw Error("Contentful returned " + response.status);
-  const data: {
-    items: { fields: Fields }[];
-    includes?: { Asset: (Asset & { fields: { file: { url: string } } })[] };
-  } = await response.json();
-  const image = (asset?: Asset) => {
-    const url = data.includes?.Asset?.find((a) => a.sys.id === asset?.sys.id)
+  const data = deliveryResponse.parse(await response.json());
+  const image = (link?: z.infer<typeof asset>) => {
+    const url = data.includes?.Asset?.find((a) => a.sys.id === link?.sys.id)
       ?.fields.file.url;
     return url?.startsWith("//images.ctfassets.net/")
       ? "https:" + url
@@ -39,7 +52,7 @@ async function entries(type: string) {
   };
   return { items: data.items.map((x) => x.fields), image };
 }
-export async function load(): Promise<Portfolio> {
+async function readContent(): Promise<Portfolio> {
   if (!process.env.CONTENTFUL_SPACE_ID || !process.env.CONTENTFUL_ACCESS_TOKEN)
     return fallback;
   const projects = [...fallback.projects],
@@ -48,13 +61,12 @@ export async function load(): Promise<Portfolio> {
     entries("projects")
       .then(({ items, image }) => {
         for (const p of items) {
-          if (!p.projectTitle) continue;
-          const i = projects.findIndex(
-            (x) => slug(x.name) === slug(p.projectTitle),
-          );
+          const title = p.projectTitle;
+          if (!title) continue;
+          const i = projects.findIndex((x) => slug(x.name) === slug(title));
           projects[i < 0 ? projects.length : i] = {
             ...projects[i],
-            name: p.projectTitle,
+            name: title,
             description: p.description ?? "",
             tech: p.technology ?? [],
             image: image(p.projectImage),
@@ -82,4 +94,13 @@ export async function load(): Promise<Portfolio> {
       .catch(() => console.warn("Using local experience")),
   ]);
   return { projects, jobs };
+}
+
+// Share concurrent reads and refresh published entries hourly on each server.
+let cached: { expires: number; value: Promise<Portfolio> } | undefined;
+export function load() {
+  if (!cached || cached.expires <= Date.now()) {
+    cached = { expires: Date.now() + 3600000, value: readContent() };
+  }
+  return cached.value;
 }

@@ -1,0 +1,161 @@
+import { useState, useEffect, useRef } from "react";
+import { Link, Outlet, useNavigate, getRouteApi } from "@tanstack/react-router";
+import { themes } from "./allThemes";
+import Logo from "./logo";
+import { useMode } from "./navigation";
+import { usePreferences } from "./store";
+
+const sections = ["About", "Experience", "Projects", "Contact"];
+export default function Portfolio() {
+  const { cli, go } = useMode();
+  const { theme, changeTheme } = usePreferences();
+  const [boot, setBoot] = useState(true);
+  const palette = useRef<HTMLDialogElement>(null);
+  const { theme: sharedTheme } = getRouteApi("__root__").useSearch();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (sharedTheme && Object.hasOwn(themes, sharedTheme))
+      changeTheme(sharedTheme);
+    else if (saved) changeTheme(saved);
+  }, [sharedTheme, changeTheme]);
+  useEffect(() => {
+    if (
+      location.pathname === "/" &&
+      !location.hash &&
+      localStorage.mode === "cli"
+    )
+      void navigate({ to: "/cli", replace: true });
+  }, [navigate]);
+  useEffect(() => {
+    if (
+      sessionStorage.booted ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      setBoot(false);
+    sessionStorage.booted = "yes";
+    const timer = setTimeout(() => setBoot(false), 950);
+    return () => clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setBoot(false);
+      if (e.ctrlKey || e.metaKey) {
+        if (e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          palette.current?.showModal();
+        }
+        if (e.shiftKey && e.key.toLowerCase() === "l") {
+          e.preventDefault();
+          go(!cli);
+        }
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [cli, go]);
+  const t = themes[theme];
+  const style = {
+    "--bg": t.background,
+    "--fg": t.foreground,
+    "--gold": t.color_12,
+    "--pink": t.color_02,
+    "--mint": t.color_13,
+    "--green": t.color_03,
+    "--white": t.color_16,
+  } as React.CSSProperties;
+  return (
+    <div className="os" style={style}>
+      <div className="dust" aria-hidden="true">
+        {Array.from({ length: 86 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              left: ((i * 73.17) % 100) + "%",
+              top: ((i * i * 1.61) % 100) + "%",
+              animationDelay: -i * 0.37 + "s",
+            }}
+          />
+        ))}
+      </div>
+      {boot && (
+        <button className="boot" onClick={() => setBoot(false)}>
+          <Logo width={72} />
+          <span>will@willos ~ $ {cli ? "start shell" : "startx"}</span>
+          <b />
+          <small>Click or press Esc to skip</small>
+        </button>
+      )}
+      <header>
+        <div className="wrap bar">
+          <Link className="brand" to="/gui" aria-label="William Newton home">
+            <Logo width={38} />{" "}
+            <span>
+              will<em>@</em>
+              {cli ? "willos" : "newton"}
+            </span>
+          </Link>
+          <nav>
+            {sections.map((s, i) => (
+              <a
+                key={s}
+                href={"/gui#" + s.toLowerCase()}
+                onClick={(e) => {
+                  e.preventDefault();
+                  go(false, s.toLowerCase());
+                }}
+              >
+                <em>0{i + 1}.</em> {s}
+              </a>
+            ))}
+          </nav>
+          <button
+            className="keys"
+            aria-label="Command menu"
+            onClick={() => palette.current?.showModal()}
+          >
+            ⌘ K
+          </button>
+          <div className="switch">
+            <button aria-pressed={!cli} onClick={() => cli && go(false)}>
+              ⊞ GUI
+            </button>
+            <button aria-pressed={cli} onClick={() => !cli && go(true)}>
+              &gt;_ CLI
+            </button>
+          </div>
+        </div>
+      </header>
+      <dialog ref={palette}>
+        <button onClick={() => palette.current?.close()}>Close ×</button>
+        <h2>Go to</h2>
+        {[...sections, cli ? "GUI" : "Terminal"].map((s, i) => (
+          <button
+            className="item"
+            key={s}
+            onClick={() => {
+              palette.current?.close();
+              go(s === "Terminal", i < 4 ? s.toLowerCase() : "");
+            }}
+          >
+            {s} ↗
+          </button>
+        ))}
+        <label>
+          Theme{" "}
+          <select value={theme} onChange={(e) => changeTheme(e.target.value)}>
+            {Object.entries(themes).map(([k, v]) => (
+              <option value={k} key={k}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </dialog>
+      <main className="wrap" key={String(cli)}>
+        <Outlet />
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,150 @@
+import { getRouteApi } from "@tanstack/react-router";
+import { heroASCII } from "./ascii";
+import { bio, email, github, linkedin, stack } from "./content";
+import { useMode } from "./navigation";
+import { usePreferences } from "./store";
+
+export default function Gui() {
+  const data = getRouteApi("__root__").useLoaderData();
+  const { go } = useMode();
+  const { query, search, ascii, toggle } = usePreferences();
+  return (
+    <>
+      <div className="hero">
+        <div className="intro">
+          <div className="prompt">
+            <b>❯</b> whoami
+          </div>
+          <h1>
+            William
+            <br />
+            <em>
+              Newton<span className="cursor">_</span>
+            </em>
+          </h1>
+          <h2>Senior Software Engineer</h2>
+          <p>
+            Full-stack developer, Linux enthusiast, and lifelong tinkerer from
+            Texas.
+          </p>
+          <div className="actions">
+            <a href="#projects" className="primary">
+              View projects ↓
+            </a>
+            <button onClick={() => go(true)}>&gt;_ Open terminal</button>
+          </div>
+        </div>
+        <button
+          className="photo"
+          aria-label="Toggle ASCII portrait"
+          aria-pressed={ascii}
+          onClick={() => toggle(!ascii)}
+        >
+          <span className="titlebar">
+            <i />
+            <i />
+            <i />
+            <span>{ascii ? "will.txt" : "will.webp"}</span>
+          </span>
+          <span className="picture">
+            <img
+              src="/images/heroimage.webp"
+              alt="William Newton"
+              width={3816}
+              height={3816}
+              fetchPriority="high"
+            />
+            <pre aria-hidden="true">{heroASCII}</pre>
+          </span>
+          <span className="caption">
+            <span>{ascii ? "[ IMG ]" : "[ ASCII ]"}</span> Click to switch ↻
+          </span>
+        </button>
+        <div className="social">
+          <a href={github}>GitHub ↗</a>
+          <a href={linkedin}>LinkedIn ↗</a>
+          <a href={"mailto:" + email}>Email ↗</a>
+          <span />
+          <a href="#about">Scroll ↓</a>
+        </div>
+      </div>
+      <section id="about">
+        <h2>
+          <em>01.</em> About me
+        </h2>
+        <p>{bio}</p>
+        <div className="tags">
+          {stack.map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </div>
+      </section>
+      <section id="experience">
+        <h2>
+          <em>02.</em> Experience
+        </h2>
+        {data.jobs.map((j) => (
+          <article key={j.title + j.company}>
+            {j.image && (
+              <img loading="lazy" src={j.image} width={52} height={52} alt="" />
+            )}
+            <h3>{j.title}</h3>
+            <strong>{j.company}</strong>
+            <p>{j.detail}</p>
+          </article>
+        ))}
+      </section>
+      <section id="projects">
+        <h2>
+          <em>03.</em> Projects
+        </h2>
+        <input
+          type="search"
+          placeholder="Filter by project or technology"
+          aria-label="Filter projects"
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+        <div className="projects">
+          {data.projects
+            .filter((p) =>
+              [p.name, ...p.tech]
+                .join(" ")
+                .toLowerCase()
+                .includes(query.toLowerCase()),
+            )
+            .map((p) => (
+              <article key={p.name}>
+                {p.image && (
+                  <img
+                    loading="lazy"
+                    src={p.image}
+                    alt={p.name}
+                    width={700}
+                    height={360}
+                  />
+                )}
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <small>{p.tech.join(" · ")}</small>
+                <div>
+                  {p.repo && <a href={p.repo}>Source ↗</a>}{" "}
+                  {p.link && <a href={p.link}>Website ↗</a>}
+                </div>
+              </article>
+            ))}
+          <p className="empty">No matching projects.</p>
+        </div>
+      </section>
+      <section id="contact">
+        <h2>
+          <em>04.</em> Get in touch
+        </h2>
+        <p>Have a project in mind or a favorite Linux distro to defend?</p>
+        <a className="primary" href={"mailto:" + email}>
+          Say hello ↗
+        </a>
+      </section>
+    </>
+  );
+}

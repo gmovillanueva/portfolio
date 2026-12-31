@@ -1,5 +1,5 @@
 node_modules/
-.next/
+dist/
+.tanstack/
 .env*
 *.tsbuildinfo
-next-env.d.ts

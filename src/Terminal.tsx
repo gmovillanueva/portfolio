@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import {
   bio,
   email,
@@ -8,33 +8,33 @@ import {
   slug,
   type Portfolio,
 } from "./content";
+import { useShell } from "./store";
 import { themes } from "./allThemes";
 import { heroASCII, nameASCII, willosASCII } from "./ascii";
 const commands =
   "help about skills experience projects project contact github gui theme clear history echo banner whoami ls cd pwd cat tree neofetch".split(
     " ",
   );
-type Line = { path: string; command: string; out: string };
-const fresh = { lines: [] as Line[], path: "~", history: [] as string[] };
 export default function Terminal({
   data,
+  initialCommand,
   theme,
   changeTheme,
   gui,
 }: {
   data: Portfolio;
+  initialCommand?: string;
   theme: string;
   changeTheme: (key: string) => void;
   gui: (s?: string) => void;
 }) {
-  const [session, set] = useState(fresh);
+  const { session, restore, ready, save } = useShell();
   const { lines, path, history } = session;
   const field = useRef<HTMLInputElement>(null),
     index = useRef(0);
   useEffect(() => {
-    const saved = JSON.parse(sessionStorage.shell || "null") || fresh;
-    set(saved);
-    index.current = saved.history.length;
+    restore();
+    index.current = useShell.getState().session.history.length;
     if (matchMedia("(pointer:fine)").matches) field.current?.focus();
   }, []);
   useEffect(() => {
@@ -199,14 +199,21 @@ export default function Terminal({
       path: next,
       history: [...history, command].slice(-100),
     };
-    set(saved);
+    save(saved);
     index.current = saved.history.length;
-    sessionStorage.shell = JSON.stringify(saved);
+
     if (field.current) {
       field.current.value = "";
       field.current.focus({ preventScroll: true });
     }
   }
+  const handled = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!ready || handled.current === initialCommand) return;
+    handled.current = initialCommand;
+    if (initialCommand && lines.at(-1)?.command !== initialCommand)
+      run(initialCommand);
+  }, [ready, initialCommand]);
   return (
     <div className="shell">
       <pre className="banner" role="img" aria-label="willos">

@@ -11,7 +11,7 @@ for (const width of [1440, 390])
     });
     try {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
-      page.setDefaultTimeout(4500);
+      page.setDefaultTimeout(10000);
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto(process.env.TEST_URL || "http://localhost:3000/");
@@ -79,3 +79,45 @@ for (const width of [1440, 390])
       await browser.close();
     }
   });
+
+test("Server rendering, safe deep links and browser navigation", async () => {
+  const base = process.env.TEST_URL || "http://localhost:3000/";
+  const browser = await chromium.launch({
+    executablePath: existsSync("/usr/bin/chromium")
+      ? "/usr/bin/chromium"
+      : undefined,
+  });
+  try {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    page.setDefaultTimeout(10000);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    const gui = await page.request.get(new URL("/gui", base).href);
+    assert.equal(gui.status(), 200);
+    assert.match(await gui.text(), /Texas Precious Metals/);
+    const response = await page.goto(
+      new URL("/cli?command=experience&theme=dayTTF", base).href,
+    );
+    assert.match(await response.text(), /Welcome to willos/);
+    const log = page.getByRole("log");
+    await log.getByText(/Texas Precious Metals/).waitFor();
+    assert.equal(await page.locator("select").inputValue(), "dayTTF");
+    await page.goto(new URL("/cli?command=clear", base).href);
+    await log.getByText(/Texas Precious Metals/).waitFor();
+    assert.doesNotMatch(await log.innerText(), /❯ clear/);
+    await page.locator(".switch button").first().click();
+    await page.waitForURL("**/gui");
+    await page.getByRole("searchbox").fill("ruby");
+    await page.goBack();
+    await page.locator("#cmd").waitFor();
+    await page.goForward();
+    await page.getByRole("searchbox").waitFor();
+    assert.equal(await page.getByRole("searchbox").inputValue(), "ruby");
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});
