@@ -25,6 +25,11 @@ for (const width of [1440, 390])
         ),
       );
       assert.ok((await page.locator("#experience article").count()) >= 2);
+      await page.locator("#projects input").fill("harness");
+      const harness = page.locator(".projects article");
+      assert.equal(await harness.count(), 1);
+      assert.equal(await harness.locator("h3").innerText(), "basdiacorp");
+      await page.locator("#projects input").clear();
       await page.locator("#about summary").click();
       await page.getByText(/AWS ECS/).waitFor();
       const billing = page.locator("#experience details").first();
@@ -72,6 +77,11 @@ for (const width of [1440, 390])
       );
       await run("cat notes/agents.txt");
       assert.match(await log.innerText(), /two repos/);
+      await run("project basdiacorp");
+      assert.match(
+        await log.locator("pre").last().innerText(),
+        /modular harness for AI tools/,
+      );
       await run("projects --featured");
       const featured = log.locator("pre").last();
       assert.equal(await featured.getByRole("link").count(), 3);

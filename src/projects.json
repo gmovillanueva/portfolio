@@ -1,6 +1,11 @@
 {
   "projects": [
     {
+      "name": "basdiacorp",
+      "description": "I helped build a modular harness for AI tools with the folks at basdiacorp. The idea was to swap out one piece without having to rebuild the whole thing.",
+      "tech": ["AI tooling", "Modular harness"]
+    },
+    {
       "name": "Capyba-UI",
       "description": "A Collection of UI Elements",
       "repo": "https://github.com/gmovillanueva/capyba-ui",

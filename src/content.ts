@@ -6,7 +6,7 @@ export const intro =
 export const bio =
   "I grew up taking electronics apart to see how they worked. These days I can lose an afternoon following a slow click from a React table down to a PostgreSQL query. Fewer tiny screws to lose.";
 export const background =
-  "I’ve worked at a university, at a startup, and as a freelancer. Lately I’ve been building tools to check the work of AI coding agents.";
+  "I’ve worked at a university, at a startup, and as a freelancer. I’m also part of basdiacorp, where I helped build a modular harness for AI tools. Another rabbit hole I enjoy is figuring out how to check a coding agent’s work.";
 export const review =
   "When I review payment code, I like to ask what happens if someone clicks Pay twice. I’ve also linked financial precision rules to the tests that check them, so the next person can see why a decimal place matters.";
 
