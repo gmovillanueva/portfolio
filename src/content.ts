@@ -2,7 +2,7 @@ import local from "./projects.json";
 export { default as skills } from "./skills.json";
 
 export const intro =
-  "I build financial software and the cloud infrastructure it runs on. Raised in Texas. Usually running Linux.";
+  "I build software and the cloud infrastructure it runs on. Raised in Texas. Usually running Linux.";
 export const bio =
   "I grew up taking electronics apart to see how they worked. These days I can lose an afternoon following a slow click from a React table down to a PostgreSQL query. Fewer tiny screws to lose.";
 export const background =
