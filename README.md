@@ -23,6 +23,7 @@ The production server uses Node and Hono to serve Vite assets and pass requests 
 - Press Ctrl or Cmd + K for navigation and themes. Ctrl or Cmd + Shift + L switches modes.
 - Click the portrait to alternate between the original photo and ASCII art.
 - The startup screen runs once per tab. Escape skips it. Reduced motion skips animations.
+- Open “A few rabbit holes” under Experience, or try `notes`, `notes billing` and `cat notes/agents.txt` in willos. Both interfaces read the same stories in src/content.ts.
 - Try `help`, `tree`, `cd projects`, `ls`, `cat capyba-ui/README.md`, and `gui experience`. The filesystem is simulated. No commands run on the host.
 - Terminal output and command history stay in session storage. Theme and mode preferences use local storage.
 

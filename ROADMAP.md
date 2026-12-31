@@ -36,7 +36,9 @@ Check an item when the feature is in main and its behavior has been verified. Li
 - [ ] Configure the Contentful delivery credentials outside Git. Verify earlier jobs, original project screenshots and company images against the published entries.
 - [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. Add dates to the shared model and both interfaces.
 - [ ] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
-- [ ] Expand the biography with current interests, learning, personal projects and favorite tools. Add a system information panel and a /uses page.
+- [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
+- [ ] Add current learning and personal projects, a system information panel and a /uses page for favorite tools.
+- [ ] Build a public billing demo with synthetic invoices and reproducible measurements. Include a deliberately broken total as a correctness check. Consider a short talk on why an index may not help.
 - [ ] Publish a reviewed résumé at /resume, with a PDF download, a contact link and matching `resume` and `resume --download` commands.
 - [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
 
