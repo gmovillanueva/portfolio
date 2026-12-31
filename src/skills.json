@@ -1,64 +1,6 @@
 {
-  "Languages": [
-    "TypeScript",
-    "Python",
-    "SQL",
-    "JavaScript",
-    "Rust",
-    "Go",
-    "PHP",
-    "Bash",
-    "HCL",
-    "C++",
-    "C#",
-    "Java"
-  ],
-  "Interfaces": [
-    "React",
-    "Next.js",
-    "TanStack Table",
-    "TanStack Query",
-    "Mantine",
-    "Storybook",
-    "HTML",
-    "CSS",
-    "Tailwind CSS",
-    "Payload CMS"
-  ],
-  "APIs & data": [
-    "FastAPI",
-    "Django",
-    "Node.js",
-    "Hono",
-    "GraphQL",
-    "OpenAPI",
-    "PostgreSQL",
-    "SQLAlchemy",
-    "Alembic",
-    "Valkey",
-    "Redis",
-    "Celery"
-  ],
-  "Cloud & tracing": [
-    "AWS ECS",
-    "Fargate",
-    "Lambda",
-    "RDS",
-    "EventBridge",
-    "Terraform",
-    "Docker",
-    "OpenTelemetry",
-    "Datadog"
-  ],
-  "Build & test": [
-    "Git",
-    "Vite",
-    "pytest",
-    "Playwright",
-    "Jest",
-    "Vitest",
-    "GitHub Actions",
-    "CircleCI",
-    "Harness"
-  ]
+  "Interfaces": ["TypeScript", "React", "TanStack"],
+  "APIs & data": ["Python", "FastAPI", "Node.js", "PostgreSQL"],
+  "Infrastructure": ["AWS ECS", "Terraform", "Docker", "OpenTelemetry"],
+  "Testing": ["pytest", "Playwright", "GitHub Actions"]
 }
