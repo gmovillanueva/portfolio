@@ -28,11 +28,13 @@ The production server uses Node and Hono to serve Vite assets and pass requests 
 - The startup screen runs once per tab. Escape skips it. Reduced motion skips animations.
 - Open “A few rabbit holes” under Experience, or try `notes`, `notes billing` and `cat notes/agents.txt` in willos. Both interfaces read the same stories in src/content.ts.
 - Try `help`, `tree`, `cd projects`, `ls`, `cat capyba-ui/README.md`, and `gui experience`. The filesystem is simulated. No commands run on the host.
-- Terminal output and command history stay in session storage. Theme and mode preferences use local storage.
+- Switch to the CLI from a section or case study to see the corresponding command. Switch back to restore your place. Draft input and expanded panels stay in memory during navigation. Terminal output and history stay in session storage. Theme, font size and mode preferences use local storage.
+- Try `man grep`, `find agents`, `grep python skills.txt`, `ls ~/experience` and `font 18`. Tab completes commands, arguments and paths. On mobile, tap Tab and select a suggestion.
+- Try `coffee`, `sl` or `matrix`. Escape and the Close button dismiss the effects. All file operations are simulated.
 
 ## Content
 
-Edit src/content.ts, src/projects.json and src/skills.json for the local content. Texas Precious Metals roles appear newest first. Dates and responsibilities are pending confirmation.
+Edit src/content.ts, src/projects.json and src/skills.json for the local content. Texas Precious Metals roles appear newest first. Dates and responsibilities are pending confirmation. When available, Contentful startDate, endDate and currentlyHere fields populate both the timeline and the virtual experience files.
 
 To include the original Contentful project images and previous experience, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before starting the server. Use the delivery token. Never commit credentials. The server reads the projects and experience content types from the original GUI space, revalidates hourly and uses local entries if unavailable. See src/content.server.ts for field mappings.
 

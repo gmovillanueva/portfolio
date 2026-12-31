@@ -4,6 +4,8 @@ The GUI and the willos terminal share one TanStack Start application. Keep both 
 
 Check an item when the feature is in main and its behavior has been verified. Link the implementing commit or PR when closing a task. Leave partial work open and note what remains. Each phase lists a check to run before moving on.
 
+[Career timeline, navigation and terminal commands](https://github.com/gmovillanueva/portfolio/commit/b275f2f6ff91f65c2a215a059009813c4e94c480a85c1ffa27deb6d7a6abd6a6) · [Startup and shell effects](https://github.com/gmovillanueva/portfolio/commit/edb42f88826c960e0a3de2d93c689ce281a21263b46bacecc9b3e5bdfc1ff15d)
+
 ## 1. Foundation and identity
 
 - [x] Combine the React interfaces in a TypeScript project with one shared data model.
@@ -37,8 +39,8 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Show Texas Precious Metals roles in both modes, with Senior Software Engineer above Software Engineer.
 - [x] Load projects and experience on the server with local fallback content.
 - [ ] Configure the Contentful delivery credentials outside Git. Verify earlier jobs, original project screenshots and company images against the published entries.
-- [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. Add dates to the shared model and both interfaces.
-- [ ] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
+- [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. Both views can display dates once supplied.
+- [x] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
 - [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
 - [ ] Add current learning and personal projects, a system information panel and a /uses page for favorite tools. Keep the main toolbox short.
 - [ ] Extend the synthetic invoice demo at `/projects/billing` with a reproducible database benchmark. It already demonstrates an incorrect total and a false pass. Query measurements and the proposed talk remain open.
@@ -66,9 +68,9 @@ Revisit Astro if the site becomes primarily static editorial content.
 
 - [x] Add a skippable startup screen once per tab and respect reduced motion.
 - [x] Remember GUI scroll position on switching and terminal history within a tab.
-- [ ] Map active sections to commands and back. Switching from Projects should display the project listing, then return to the same location. Preserve drafts and test browser Back and Forward.
+- [x] Map active sections to commands and back. Switching from Projects should display the project listing, then return to the same location. Preserve drafts and test browser Back and Forward.
 - [ ] Add animated path breadcrumbs, a portrait hover preview with tap and keyboard equivalents, and a contact section with a live prompt and résumé link.
-- [ ] Refine startup and loading screens with mode-specific sequences and real loading states for slow routes. Keep skip controls and avoid delaying repeat visits.
+- [x] Refine startup and loading screens with mode-specific sequences and real loading states for slow routes. Keep skip controls and avoid delaying repeat visits.
 - [ ] Animate the portrait to ASCII and back during switches. Keep the outer frame stable and transitions interruptible, under one second and optional.
 - [ ] Evaluate optional desktop window controls after core navigation works well on small screens.
 
@@ -80,9 +82,9 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Provide help, about, skills, experience, projects, project, contact, github, gui, theme, clear, history, echo, banner, whoami and neofetch.
 - [x] Simulate ls, cd, pwd, cat and tree entirely in the browser.
 - [x] Include coffee, cowsay, vim and `sudo hire will` surprises.
-- [ ] Add socials, uname, date, uptime, man, which, open, find and grep. Extend the filesystem with experience entries and résumé access.
-- [ ] Add argument and path completion, suggestions, typo correction, syntax highlighting, command documentation, adjustable font size and better mobile input shortcuts.
-- [ ] Animate the coffee cup. Add a Matrix-style rain toggle, an ASCII train for sl and a harmless simulated panic for the pretend deletion command.
+- [ ] Add résumé access to the virtual filesystem when a reviewed PDF is available. The experience files and socials, uname, date, uptime, man, which, open, find and grep commands are available.
+- [x] Add argument and path completion, tappable suggestions, typo correction hints, command highlighting, manual pages, adjustable font size and a mobile Tab key.
+- [x] Animate the coffee cup. Add a Matrix-style rain toggle, an ASCII train for sl and a harmless simulated panic for the pretend deletion command.
 - [ ] Build a playable terminal Snake game with keyboard and touch controls. Give every interactive effect an obvious exit and respect reduced motion.
 
 **Check** that commands only read simulated data, unknown input fails gracefully and games restore the previous prompt and history.
