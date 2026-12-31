@@ -1,0 +1,37 @@
+{
+  "projects": [
+    {
+      "name": "Capyba-UI",
+      "description": "A Collection of UI Elements",
+      "repo": "https://github.com/gmovillanueva/capyba-ui",
+      "tech": ["React", "TypeScript", "TailwindCSS"]
+    },
+    {
+      "name": "Portfolio",
+      "description": "Terminal style portfolio",
+      "link": "https://www.willnewton.tech/",
+      "repo": "https://github.com/gmovillanueva/terminal_portfolio",
+      "tech": ["Next.js", "TypeScript","Vite","ViTest"]
+    },
+    {
+      "name": "The DooList",
+      "description": "Simple TODO List used to learn Ruby on Rails",
+      "link": "https://thedoolist-client.vercel.app/",
+      "repo": "https://github.com/gmovillanueva/thedolist",
+      "tech": [
+        "React",
+        "Vite",
+        "ViTest",
+        "TailwindCSS",
+        "Ruby on Rails"
+      ]
+    },
+    {
+      "name": "CHI_TECH",
+      "description": "A Scientific Simulation Engine",
+      "link": "https://chi-tech.github.io/",
+      "repo": "https://github.com/chi-tech/chi-tech",
+      "tech": ["C++", "Python", "LUA", "VTK"]
+    }
+  ]
+}
