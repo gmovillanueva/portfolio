@@ -4,7 +4,7 @@ The GUI and the willos terminal share one TanStack Start application. Keep both 
 
 Check an item when the feature is in main and its behavior has been verified. Link the implementing commit or PR when closing a task. Leave partial work open and note what remains. Each phase lists a check to run before moving on.
 
-[Career timeline, navigation and terminal commands](https://github.com/gmovillanueva/portfolio/commit/b275f2f6ff91f65c2a215a059009813c4e94c480a85c1ffa27deb6d7a6abd6a6) · [Startup and shell effects](https://github.com/gmovillanueva/portfolio/commit/edb42f88826c960e0a3de2d93c689ce281a21263b46bacecc9b3e5bdfc1ff15d)
+[Career timeline, navigation and terminal commands](https://github.com/gmovillanueva/portfolio/commit/b275f2f6ff91f65c2a215a059009813c4e94c480a85c1ffa27deb6d7a6abd6a6) · [Startup and shell effects](https://github.com/gmovillanueva/portfolio/commit/edb42f88826c960e0a3de2d93c689ce281a21263b46bacecc9b3e5bdfc1ff15d) · [Portrait scans, animated breadcrumbs and Snake](https://github.com/gmovillanueva/portfolio/commit/977580033ae712cd5d67b45531f00761798aa28d9f2b8a647d0bf1af3483d9ae)
 
 ## 1. Foundation and identity
 
@@ -69,9 +69,10 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Add a skippable startup screen once per tab and respect reduced motion.
 - [x] Remember GUI scroll position on switching and terminal history within a tab.
 - [x] Map active sections to commands and back. Switching from Projects should display the project listing, then return to the same location. Preserve drafts and test browser Back and Forward.
-- [ ] Add animated path breadcrumbs, a portrait hover preview with tap and keyboard equivalents, and a contact section with a live prompt and résumé link.
+- [x] Add animated path breadcrumbs and a portrait hover preview with tap and keyboard equivalents.
+- [ ] Add a contact section with a live prompt and résumé link.
 - [x] Refine startup and loading screens with mode-specific sequences and real loading states for slow routes. Keep skip controls and avoid delaying repeat visits.
-- [ ] Animate the portrait to ASCII and back during switches. Keep the outer frame stable and transitions interruptible, under one second and optional.
+- [x] Animate the portrait to ASCII and back during switches. Keep the outer frame stable and transitions interruptible, under one second and optional.
 - [ ] Evaluate optional desktop window controls after core navigation works well on small screens.
 
 **Check** with keyboard, touch and reduced motion. Rapid mode changes should preserve focus and never strand visitors behind a loader.
@@ -85,7 +86,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [ ] Add résumé access to the virtual filesystem when a reviewed PDF is available. The experience files and socials, uname, date, uptime, man, which, open, find and grep commands are available.
 - [x] Add argument and path completion, tappable suggestions, typo correction hints, command highlighting, manual pages, adjustable font size and a mobile Tab key.
 - [x] Animate the coffee cup. Add a Matrix-style rain toggle, an ASCII train for sl and a harmless simulated panic for the pretend deletion command.
-- [ ] Build a playable terminal Snake game with keyboard and touch controls. Give every interactive effect an obvious exit and respect reduced motion.
+- [x] Build a playable terminal Snake game with keyboard and touch controls. Give every interactive effect an obvious exit and respect reduced motion.
 
 **Check** that commands only read simulated data, unknown input fails gracefully and games restore the previous prompt and history.
 

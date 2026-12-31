@@ -24,7 +24,9 @@ The production server uses Node and Hono to serve Vite assets and pass requests 
 
 - Try `/cli?command=experience`, `/cli?command=neofetch` or `/gui?theme=laserwave`. URL commands are limited to the read-only list in src/routes/cli.tsx.
 - Press Ctrl or Cmd + K for navigation and themes. Ctrl or Cmd + Shift + L switches modes.
-- Click the portrait to alternate between the original photo and ASCII art.
+- Hover over the portrait to preview the original ASCII artwork. Click, tap or press Enter to pin it or switch back. Switching modes plays a short scan that respects reduced motion.
+- The breadcrumb tracks the visible section, case study or shell directory. Select a parent directory to move up in willos.
+- Run `snake` or visit `/cli?game=snake`. Use arrows, WASD, swipes or the direction buttons to collect pink bytes. Space pauses or resumes. Escape returns to the prompt. Your best score stays in this browser.
 - The startup screen runs once per tab. Escape skips it. Reduced motion skips animations.
 - Open “A few rabbit holes” under Experience, or try `notes`, `notes billing` and `cat notes/agents.txt` in willos. Both interfaces read the same stories in src/content.ts.
 - Try `help`, `tree`, `cd projects`, `ls`, `cat capyba-ui/README.md`, and `gui experience`. The filesystem is simulated. No commands run on the host.
