@@ -4,7 +4,7 @@ The GUI and the willos terminal share one TanStack Start application. Keep both 
 
 Check an item when the feature is in main and its behavior has been verified. Link the implementing commit or PR when closing a task. Leave partial work open and note what remains. Each phase lists a check to run before moving on.
 
-[Career timeline, navigation and terminal commands](https://github.com/gmovillanueva/portfolio/commit/b275f2f6ff91f65c2a215a059009813c4e94c480a85c1ffa27deb6d7a6abd6a6) · [Startup and shell effects](https://github.com/gmovillanueva/portfolio/commit/edb42f88826c960e0a3de2d93c689ce281a21263b46bacecc9b3e5bdfc1ff15d) · [Portrait scans, animated breadcrumbs and Snake](https://github.com/gmovillanueva/portfolio/commit/977580033ae712cd5d67b45531f00761798aa28d9f2b8a647d0bf1af3483d9ae)
+[Career timeline, navigation and terminal commands](https://github.com/gmovillanueva/portfolio/commit/b275f2f6ff91f65c2a215a059009813c4e94c480a85c1ffa27deb6d7a6abd6a6) · [Startup and shell effects](https://github.com/gmovillanueva/portfolio/commit/edb42f88826c960e0a3de2d93c689ce281a21263b46bacecc9b3e5bdfc1ff15d) · [Portrait scans, animated breadcrumbs and Snake](https://github.com/gmovillanueva/portfolio/commit/977580033ae712cd5d67b45531f00761798aa28d9f2b8a647d0bf1af3483d9ae) · [Contact prompt and résumé](https://github.com/gmovillanueva/portfolio/commit/3333f47f3d1a2aedf7c1d94f8998d62caeec75ad6e63606ac777250fecaec106)
 
 ## 1. Foundation and identity
 
@@ -44,7 +44,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
 - [ ] Add current learning and personal projects, a system information panel and a /uses page for favorite tools. Keep the main toolbox short.
 - [ ] Extend the synthetic invoice demo at `/projects/billing` with a reproducible database benchmark. It already demonstrates an incorrect total and a false pass. Query measurements and the proposed talk remain open.
-- [ ] Publish a reviewed résumé at /resume, with a PDF download, a contact link and matching `resume` and `resume --download` commands.
+- [ ] Confirm the résumé content and employment dates with Will before production. The one-page version at `/resume` includes a PDF, a contact link and matching `resume` and `resume --download` commands.
 - [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
 
 - [ ] Consider a contact form backed by a server function with input validation, spam protection and accessible success and error states. Keep the direct email option.
@@ -70,7 +70,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Remember GUI scroll position on switching and terminal history within a tab.
 - [x] Map active sections to commands and back. Switching from Projects should display the project listing, then return to the same location. Preserve drafts and test browser Back and Forward.
 - [x] Add animated path breadcrumbs and a portrait hover preview with tap and keyboard equivalents.
-- [ ] Add a contact section with a live prompt and résumé link.
+- [x] Add a contact section with a live email subject prompt, copyable address and résumé link.
 - [x] Refine startup and loading screens with mode-specific sequences and real loading states for slow routes. Keep skip controls and avoid delaying repeat visits.
 - [x] Animate the portrait to ASCII and back during switches. Keep the outer frame stable and transitions interruptible, under one second and optional.
 - [ ] Evaluate optional desktop window controls after core navigation works well on small screens.
@@ -83,7 +83,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Provide help, about, skills, experience, projects, project, contact, github, gui, theme, clear, history, echo, banner, whoami and neofetch.
 - [x] Simulate ls, cd, pwd, cat and tree entirely in the browser.
 - [x] Include coffee, cowsay, vim and `sudo hire will` surprises.
-- [ ] Add résumé access to the virtual filesystem when a reviewed PDF is available. The experience files and socials, uname, date, uptime, man, which, open, find and grep commands are available.
+- [x] Expose `~/resume.txt` and `~/resume.pdf` in the virtual filesystem. Final content review is tracked above. The experience files and socials, uname, date, uptime, man, which, open, find and grep commands are available.
 - [x] Add argument and path completion, tappable suggestions, typo correction hints, command highlighting, manual pages, adjustable font size and a mobile Tab key.
 - [x] Animate the coffee cup. Add a Matrix-style rain toggle, an ASCII train for sl and a harmless simulated panic for the pretend deletion command.
 - [x] Build a playable terminal Snake game with keyboard and touch controls. Give every interactive effect an obvious exit and respect reduced motion.

@@ -17,6 +17,14 @@ The production server uses Node and Hono to serve Vite assets and pass requests 
 - Zustand manages GUI preferences and the terminal session. The router owns the active interface. Zod validates deep links, saved terminal sessions and Contentful responses.
 - The original portrait is served directly from public/images. Contentful assets load on demand.
 
+## Contact and résumé
+
+At `/gui#contact`, the optional subject lives in memory until a reload. Enter or “Open email draft” passes it to the visitor’s mail app. The portfolio has no mail submission endpoint.
+
+Visit `/resume` or run `resume` in willos. Try `cat ~/resume.txt`, `open ~/resume.pdf` or `resume --download`. The shared link `/cli?command=resume` only displays the résumé.
+
+After editing src/resume.ts, skills or contact details, run `node scripts/resume.mjs` against the updated local dev server. It prints the résumé to public/resume.pdf with Chromium. Check the page count and links, then rebuild to include the new file in dist/client.
+
 ## Explore
 
 - Read the case studies at `/projects/willos`, `/projects/billing` and `/projects/agents`. Run `projects --featured`, `project billing` or `cat projects/agents/README.md` for their links in willos.
