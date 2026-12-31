@@ -9,7 +9,7 @@ import {
   type Portfolio,
 } from "./content";
 import { themes } from "./allThemes";
-import { heroASCII, nameASCII } from "./ascii";
+import { heroASCII, nameASCII, willosASCII } from "./ascii";
 const commands =
   "help about skills experience projects project contact github gui theme clear history echo banner whoami ls cd pwd cat tree neofetch".split(
     " ",
@@ -92,7 +92,11 @@ export default function Terminal({
         case "whoami":
           return "guest — curious human with excellent taste in terminals.";
         case "neofetch":
-          return heroASCII + "\nWilliam Newton • Texas • " + themes[theme].name;
+          return (
+            heroASCII +
+            "\nOS: willos\nWilliam Newton • Texas • " +
+            themes[theme].name
+          );
         case "skills":
         case "experience":
         case "contact":
@@ -150,7 +154,7 @@ export default function Terminal({
             .join("   ");
         }
         case "banner":
-          return nameASCII;
+          return arg === "name" ? nameASCII : willosASCII;
         case "history":
           return history.join("\n");
         case "echo":
@@ -205,11 +209,11 @@ export default function Terminal({
   }
   return (
     <div className="shell">
-      <pre className="banner" aria-label="William Newton">
-        {nameASCII}
+      <pre className="banner" role="img" aria-label="willos">
+        {willosASCII}
       </pre>
       <p>
-        Welcome to Will’s terminal. Type <em>help</em> or choose a command.
+        Welcome to willos. Type <em>help</em> or choose a command.
       </p>
       <div className="tags">
         {[
@@ -230,11 +234,15 @@ export default function Terminal({
       <div role="log">
         {lines.map((l, i) => (
           <div key={i}>
-            <strong>will@newton {l.path} ❯ </strong>
+            <strong>will@willos {l.path} ❯ </strong>
             {l.command}
             <pre
               className={
-                l.out.includes(heroASCII) || l.out === nameASCII ? "art" : ""
+                l.out.includes(heroASCII) ||
+                l.out === nameASCII ||
+                l.out === willosASCII
+                  ? "art"
+                  : ""
               }
             >
               {l.out.split(/((?:https:\/\/|mailto:)[^\s]+)/).map((piece, j) =>
@@ -257,7 +265,7 @@ export default function Terminal({
         }}
       >
         <label htmlFor="cmd">
-          will@newton <em>{path}</em> ❯
+          will@willos <em>{path}</em> ❯
         </label>
         <input
           id="cmd"

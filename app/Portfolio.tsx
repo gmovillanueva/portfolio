@@ -27,6 +27,11 @@ export default function Portfolio({
     [ascii, toggle] = useState(false),
     [boot, setBoot] = useState(true),
     [query, search] = useState("");
+  useEffect(() => {
+    document.title = cli
+      ? "willos • William Newton"
+      : "William Newton • Software Engineer";
+  }, [cli]);
   const palette = useRef<HTMLDialogElement>(null);
   function changeTheme(key: string) {
     if (Object.hasOwn(themes, key)) {
@@ -114,7 +119,7 @@ export default function Portfolio({
       {boot && (
         <button className="boot" onClick={() => setBoot(false)}>
           <Logo width={72} />
-          <span>will@newton ~ $ {cli ? "start shell" : "startx"}</span>
+          <span>will@willos ~ $ {cli ? "start shell" : "startx"}</span>
           <b />
           <small>Click or press Esc to skip</small>
         </button>
@@ -124,7 +129,8 @@ export default function Portfolio({
           <a className="brand" href="/gui" aria-label="William Newton home">
             <Logo width={38} />{" "}
             <span>
-              will<em>@</em>newton
+              will<em>@</em>
+              {cli ? "willos" : "newton"}
             </span>
           </a>
           <nav>

@@ -14,7 +14,7 @@ for (const width of [1440, 390])
       page.setDefaultTimeout(4500);
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
-      await page.goto("http://localhost:3000/");
+      await page.goto(process.env.TEST_URL || "http://localhost:3000/");
       await page.locator(".boot").waitFor({ state: "hidden" });
       await page.evaluate(() => document.fonts.ready);
       await page.locator(".photo img").evaluate((i) => i.decode());
@@ -36,6 +36,16 @@ for (const width of [1440, 390])
         await input.fill(s);
         await input.press("Enter");
       }
+      await page.getByRole("img", { name: "willos" }).waitFor();
+      assert.match(await page.title(), /willos/);
+      assert.match(await page.locator("form label").innerText(), /will@willos/);
+      await run("banner");
+      assert.match(await page.getByRole("log").innerText(), /██/);
+      await run("skills");
+      assert.doesNotMatch(
+        await page.getByRole("log").innerText(),
+        /scss|sass/i,
+      );
       await run("experience");
       const log = page.getByRole("log");
       assert.match(
