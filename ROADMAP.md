@@ -1,0 +1,77 @@
+# William Newton portfolio and willos roadmap
+
+The GUI and the willos terminal share one Next.js application. Keep both original repositories untouched. Preserve the Laserwave palette, wing logo, JetBrains Mono, portrait, ASCII artwork, accent borders and conversational tone. Use plain CSS and custom properties for styling.
+
+Check an item when the feature is in main and its behavior has been verified. Link the implementing commit or PR when closing a task. Leave partial work open and note what remains. Each phase lists a check to run before moving on.
+
+## 1. Foundation and identity
+
+- [x] Combine the React interfaces in a TypeScript Next.js App Router project with one shared data model.
+- [x] Provide direct /gui and /cli routes, GUI on first visit, a remembered mode at /, a visible switch and a gui command.
+- [x] Add keyboard switching, a command palette and shared theme selection. Preserve the terminal themes and Laserwave default.
+- [x] Carry over the original logo, portrait, ASCII artwork, typography and colors. Add a portrait toggle, particles, cursor and entrance motion.
+- [x] Use plain CSS. Remove SCSS from the shared skills listing.
+- [x] Brand the boot prompt, CLI header, page title, welcome message, banner, shell prompts and neofetch output as willos. Keep the original name banner available through `banner name`.
+- [ ] Compare both interfaces with the original sites. Inventory missing images, commands and test cases. Capture reference screenshots for desktop and mobile.
+
+**Check** that the GUI and CLI both work from a fresh tab, retain the selected theme after switching and preserve readable colors across every theme.
+
+## 2. Content and career history
+
+- [x] Show Texas Precious Metals roles in both modes, with Senior Software Engineer above Software Engineer.
+- [x] Load projects and experience on the server with local fallback content.
+- [ ] Configure the Contentful delivery credentials outside Git. Verify earlier jobs, original project screenshots and company images against the published entries.
+- [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. Add dates to the shared model and both interfaces.
+- [ ] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
+- [ ] Expand the biography with current interests, learning, personal projects and favorite tools. Add a system information panel and a /uses page.
+- [ ] Publish a reviewed résumé at /resume, with a PDF download, a contact link and matching `resume` and `resume --download` commands.
+- [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
+
+**Check** that a single content update appears in both interfaces and that a disconnected build still has useful projects and experience.
+
+## 3. Project showcase
+
+- [x] Provide a searchable GUI gallery, technology labels, links and matching CLI project listings.
+- [ ] Select featured work and build /projects/[slug] case studies with stable URLs. Include the problem, contribution, technical decisions, challenges, outcomes, repository and live demo where available.
+- [ ] Add accessible image galleries with original screenshots, captions and architecture diagrams where useful.
+- [ ] Add archive filters by category, technology and language. Review sharp_boids, react_puzzles, recolor_deep and 2D_FEM_Solver for inclusion and confirm attribution.
+- [ ] Add featured filtering in `projects --featured`, project search in the command palette and case study links in `project <name>` and virtual README files.
+- [ ] Explore GitHub activity integration with caching and a fallback. Consider a technical blog or development journal.
+
+**Check** that adding one project populates the gallery, archive, case study, palette, terminal and virtual filesystem without duplicate data entry.
+
+## 4. Switching, startup and GUI polish
+
+- [x] Add a skippable startup screen once per tab and respect reduced motion.
+- [x] Remember GUI scroll position on switching and terminal history within a tab.
+- [ ] Map active sections to commands and back. Switching from Projects should display the project listing, then return to the same location. Preserve drafts and test browser Back and Forward.
+- [ ] Add animated path breadcrumbs, a portrait hover preview with tap and keyboard equivalents, and a contact section with a live prompt and résumé link.
+- [ ] Refine startup and loading screens with mode-specific sequences and real loading states for slow routes. Keep skip controls and avoid delaying repeat visits.
+- [ ] Animate the portrait to ASCII and back during switches. Keep the outer frame stable and transitions interruptible, under one second and optional.
+- [ ] Evaluate optional desktop window controls after core navigation works well on small screens.
+
+**Check** with keyboard, touch and reduced motion. Rapid mode changes should preserve focus and never strand visitors behind a loader.
+
+## 5. Terminal and Easter eggs
+
+- [x] Support basic command completion, arrow-key history, clickable links, quick commands and session restoration.
+- [x] Provide help, about, skills, experience, projects, project, contact, github, gui, theme, clear, history, echo, banner, whoami and neofetch.
+- [x] Simulate ls, cd, pwd, cat and tree entirely in the browser.
+- [x] Include coffee, cowsay, vim and `sudo hire will` surprises.
+- [ ] Add socials, uname, date, uptime, man, which, open, find and grep. Extend the filesystem with experience entries and résumé access.
+- [ ] Add argument and path completion, suggestions, typo correction, syntax highlighting, command documentation, adjustable font size and better mobile input shortcuts.
+- [ ] Animate the coffee cup. Add a Matrix-style rain toggle, an ASCII train for sl and a harmless simulated panic for the pretend deletion command.
+- [ ] Build a playable terminal Snake game with keyboard and touch controls. Give every interactive effect an obvious exit and respect reduced motion.
+
+**Check** that commands only read simulated data, unknown input fails gracefully and games restore the previous prompt and history.
+
+## 6. Quality and release
+
+- [x] Add Chromium tests for desktop and mobile covering mode changes, portrait toggle, projects, experience, themes, terminal commands and reloads.
+- [ ] Port relevant original unit tests. Add Vitest coverage for parsing, filesystem traversal, theme mapping and CMS fallback. Run type checks, tests and production builds in CI.
+- [ ] Test Firefox, WebKit and physical phones. Audit screen reader output, contrast, focus, zoom, motion and touch targets.
+- [ ] Review performance, image sizes, particle cost, font loading and route bundles. Add SEO metadata, sitemap, canonical URLs and social preview images.
+- [ ] Set up Vercel preview deployments and verify CMS configuration, résumé downloads and internal links before production.
+- [ ] Plan a reversible domain cutover. Preserve existing willnewton.tech links and redirect gui.willnewton.tech to /gui. Verify HTTPS, redirects and rollback before retiring any deployment.
+
+**Check** the release candidate against the original sites, record any remaining gaps here and verify both entry points after deployment.

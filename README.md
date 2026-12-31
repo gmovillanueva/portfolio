@@ -23,3 +23,9 @@ Edit app/content.ts, app/projects.json and app/skills.json for the local content
 To include the original Contentful project images and previous experience, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before building. Use the delivery token. Never commit credentials. The server reads the projects and experience content types from the original GUI space, revalidates hourly and uses local entries if unavailable. See app/load.ts for field mappings.
 
 The portrait, wing logo and favicon come from [gui_portfolio](https://github.com/gmovillanueva/gui_portfolio). The ASCII artwork, themes and local project and skill lists come from [terminal_portfolio](https://github.com/gmovillanueva/terminal_portfolio).
+
+## Development
+
+Track completed work, open ideas and release checks in the [roadmap](ROADMAP.md). The GUI and willos use plain CSS and shared theme variables. Run `banner name` in willos to see the original William Newton banner.
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) with a short, imperative description, such as `feat(terminal): add path completion` or `docs(roadmap): record accessibility checks`. Keep commit messages and trailers free of tool branding.
