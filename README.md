@@ -1,6 +1,6 @@
 # William Newton’s portfolio
 
-One Next.js application with a graphical portfolio and an interactive terminal. The first visit opens the GUI. The home page remembers the mode selected with the switch. Direct links to /gui and /cli always open the requested interface.
+One server-rendered TanStack Start application with a graphical portfolio and an interactive terminal. The first visit opens the GUI. The home page remembers the mode selected with the switch. Direct links to /gui and /cli always open the requested interface.
 
 ## Run locally
 
@@ -8,8 +8,18 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev`, then visit http://localhost
 
 Run `npm test` with the app running on port 3000. The tests use system Chromium at /usr/bin/chromium or Playwright’s Chromium installation (`npx playwright install chromium`).
 
+The production server uses Node and Hono to serve Vite assets and pass requests to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
+
+## Architecture
+
+- TanStack Router generates src/routeTree.gen.ts from src/routes. Edit the route files and run the dev server or build to refresh the generated tree.
+- The root route loads portfolio data through a server function. The persistent layout contains the boot screen, navigation and command palette.
+- Zustand manages GUI preferences and the terminal session. The router owns the active interface. Zod validates deep links, saved terminal sessions and Contentful responses.
+- The original portrait is served directly from public/images. Contentful assets load on demand.
+
 ## Explore
 
+- Try `/cli?command=experience`, `/cli?command=neofetch` or `/gui?theme=laserwave`. URL commands are limited to the read-only list in src/routes/cli.tsx.
 - Press Ctrl or Cmd + K for navigation and themes. Ctrl or Cmd + Shift + L switches modes.
 - Click the portrait to alternate between the original photo and ASCII art.
 - The startup screen runs once per tab. Escape skips it. Reduced motion skips animations.
@@ -18,9 +28,9 @@ Run `npm test` with the app running on port 3000. The tests use system Chromium 
 
 ## Content
 
-Edit app/content.ts, app/projects.json and app/skills.json for the local content. Texas Precious Metals roles appear newest first. Dates and responsibilities are pending confirmation.
+Edit src/content.ts, src/projects.json and src/skills.json for the local content. Texas Precious Metals roles appear newest first. Dates and responsibilities are pending confirmation.
 
-To include the original Contentful project images and previous experience, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before building. Use the delivery token. Never commit credentials. The server reads the projects and experience content types from the original GUI space, revalidates hourly and uses local entries if unavailable. See app/load.ts for field mappings.
+To include the original Contentful project images and previous experience, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before starting the server. Use the delivery token. Never commit credentials. The server reads the projects and experience content types from the original GUI space, revalidates hourly and uses local entries if unavailable. See src/content.server.ts for field mappings.
 
 The portrait, wing logo and favicon come from [gui_portfolio](https://github.com/gmovillanueva/gui_portfolio). The ASCII artwork, themes and local project and skill lists come from [terminal_portfolio](https://github.com/gmovillanueva/terminal_portfolio).
 

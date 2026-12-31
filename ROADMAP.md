@@ -1,12 +1,12 @@
 # William Newton portfolio and willos roadmap
 
-The GUI and the willos terminal share one Next.js application. Keep both original repositories untouched. Preserve the Laserwave palette, wing logo, JetBrains Mono, portrait, ASCII artwork, accent borders and conversational tone. Use plain CSS and custom properties for styling.
+The GUI and the willos terminal share one TanStack Start application. Keep both original repositories untouched. Preserve the Laserwave palette, wing logo, JetBrains Mono, portrait, ASCII artwork, accent borders and conversational tone. Use plain CSS and custom properties for styling.
 
 Check an item when the feature is in main and its behavior has been verified. Link the implementing commit or PR when closing a task. Leave partial work open and note what remains. Each phase lists a check to run before moving on.
 
 ## 1. Foundation and identity
 
-- [x] Combine the React interfaces in a TypeScript Next.js App Router project with one shared data model.
+- [x] Combine the React interfaces in a TypeScript project with one shared data model.
 - [x] Provide direct /gui and /cli routes, GUI on first visit, a remembered mode at /, a visible switch and a gui command.
 - [x] Add keyboard switching, a command palette and shared theme selection. Preserve the terminal themes and Laserwave default.
 - [x] Carry over the original logo, portrait, ASCII artwork, typography and colors. Add a portrait toggle, particles, cursor and entrance motion.
@@ -15,6 +15,19 @@ Check an item when the feature is in main and its behavior has been verified. Li
 - [ ] Compare both interfaces with the original sites. Inventory missing images, commands and test cases. Capture reference screenshots for desktop and mobile.
 
 **Check** that the GUI and CLI both work from a fresh tab, retain the selected theme after switching and preserve readable colors across every theme.
+
+### Framework and tooling decisions
+
+[Migration and browser tests](https://github.com/gmovillanueva/portfolio/commit/832c391df75e6f7570e7cf4da14bcb7aea1206dcd60510a32f7537bc625aa30a)
+
+- [x] Migrate from Next.js to TanStack Start, TanStack Router and Vite. Keep the layout mounted when switching between /gui and /cli and render the portfolio on the server.
+- [x] Use Zustand for the active theme, portrait, project filter and terminal session. Keep URL navigation in the router.
+- [x] Validate Contentful responses, saved sessions and URL inputs with Zod. Support shareable links such as /cli?command=neofetch and /gui?theme=laserwave. Only allow read-only commands from links.
+- [ ] Write a case study comparing the original Vite and Next.js apps with the combined app. Document routing, server rendering, image delivery and hosting trade-offs. Revisit Astro if the site becomes primarily static editorial content.
+- [ ] Benchmark build-time prerendering for public pages against server rendering. Verify that any static pages stay current after CMS changes.
+- [ ] Evaluate TanStack Query if several features need shared client-side data fetching. Keep the existing server cache for the current portfolio feed.
+- [ ] Review optional tooling separately. Compare Tailwind CSS v4 with the current plain CSS, Motion with native transitions, Biome with Prettier, and pnpm with npm. Record decisions before changing tools or lockfiles.
+- [ ] Consider Docker packaging for a self-hosted deployment alongside the Vercel option.
 
 ## 2. Content and career history
 
@@ -27,7 +40,9 @@ Check an item when the feature is in main and its behavior has been verified. Li
 - [ ] Publish a reviewed résumé at /resume, with a PDF download, a contact link and matching `resume` and `resume --download` commands.
 - [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
 
-**Check** that a single content update appears in both interfaces and that a disconnected build still has useful projects and experience.
+- [ ] Consider a contact form backed by a server function with input validation, spam protection and accessible success and error states. Keep the direct email option.
+
+**Check** that a single content update appears in both interfaces and that a disconnected server still has useful projects and experience.
 
 ## 3. Project showcase
 
@@ -70,6 +85,7 @@ Check an item when the feature is in main and its behavior has been verified. Li
 - [x] Add Chromium tests for desktop and mobile covering mode changes, portrait toggle, projects, experience, themes, terminal commands and reloads.
 - [ ] Port relevant original unit tests. Add Vitest coverage for parsing, filesystem traversal, theme mapping and CMS fallback. Run type checks, tests and production builds in CI.
 - [ ] Test Firefox, WebKit and physical phones. Audit screen reader output, contrast, focus, zoom, motion and touch targets.
+- [ ] Generate responsive portrait variants and request appropriately sized Contentful images. Compare visual quality with the originals.
 - [ ] Review performance, image sizes, particle cost, font loading and route bundles. Add SEO metadata, sitemap, canonical URLs and social preview images.
 - [ ] Set up Vercel preview deployments and verify CMS configuration, résumé downloads and internal links before production.
 - [ ] Plan a reversible domain cutover. Preserve existing willnewton.tech links and redirect gui.willnewton.tech to /gui. Verify HTTPS, redirects and rollback before retiring any deployment.
