@@ -1,4 +1,5 @@
-import { getRouteApi } from "@tanstack/react-router";
+import { studies } from "./studies";
+import { Link, getRouteApi } from "@tanstack/react-router";
 import { heroASCII } from "./ascii";
 import {
   background,
@@ -113,6 +114,11 @@ export default function Gui() {
           <details className="note" key={id}>
             <summary>{title}</summary>
             <p>{text}</p>
+            {studies.some((s) => s.id === id) && (
+              <Link to="/projects/$slug" params={{ slug: id }}>
+                Read the case study →
+              </Link>
+            )}
           </details>
         ))}
       </section>
@@ -127,13 +133,33 @@ export default function Gui() {
           value={query}
           onChange={(e) => search(e.target.value)}
         />
+        <div className="featured">
+          <h3>Case studies</h3>
+          {studies
+            .filter((s) =>
+              [s.title, s.name, ...s.tech]
+                .join(" ")
+                .toLowerCase()
+                .includes(query.trim().toLowerCase()),
+            )
+            .map((s) => (
+              <Link to="/projects/$slug" params={{ slug: s.id }} key={s.id}>
+                <small>~/{s.id}</small>
+                <div>
+                  <h4>{s.title}</h4>
+                  <p>{s.description}</p>
+                </div>
+                <em>↗</em>
+              </Link>
+            ))}
+        </div>
         <div className="projects">
           {data.projects
             .filter((p) =>
               [p.name, ...p.tech]
                 .join(" ")
                 .toLowerCase()
-                .includes(query.toLowerCase()),
+                .includes(query.trim().toLowerCase()),
             )
             .map((p) => (
               <article key={p.name}>

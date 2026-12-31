@@ -1,3 +1,4 @@
+import { studies } from "./studies";
 import { useState, useEffect, useRef } from "react";
 import { Link, Outlet, useNavigate, getRouteApi } from "@tanstack/react-router";
 import { themes } from "./allThemes";
@@ -10,6 +11,10 @@ export default function Portfolio() {
   const { cli, go } = useMode();
   const { theme, changeTheme } = usePreferences();
   const [boot, setBoot] = useState(true);
+  const { projects } = getRouteApi("__root__").useLoaderData();
+  const [filter, setFilter] = useState("");
+  const matches = (text: string) =>
+    text.toLowerCase().includes(filter.trim().toLowerCase());
   const palette = useRef<HTMLDialogElement>(null);
   const { theme: sharedTheme } = getRouteApi("__root__").useSearch();
   const navigate = useNavigate();
@@ -127,7 +132,7 @@ export default function Portfolio() {
           </div>
         </div>
       </header>
-      <dialog ref={palette}>
+      <dialog ref={palette} onClose={() => setFilter("")}>
         <button onClick={() => palette.current?.close()}>Close ×</button>
         <h2>Go to</h2>
         {[...sections, cli ? "GUI" : "Terminal"].map((s, i) => (
@@ -142,6 +147,43 @@ export default function Portfolio() {
             {s} ↗
           </button>
         ))}
+        <input
+          type="search"
+          placeholder="Find a project…"
+          aria-label="Find a project"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+        />
+        <div className="results">
+          {studies
+            .filter((s) => matches([s.name, s.title, ...s.tech].join(" ")))
+            .map((s) => (
+              <Link
+                className="item"
+                key={s.id}
+                to="/projects/$slug"
+                params={{ slug: s.id }}
+                onClick={() => palette.current?.close()}
+              >
+                {s.title} →
+              </Link>
+            ))}
+          {projects
+            .filter((p) => matches([p.name, ...p.tech].join(" ")))
+            .map((p) => (
+              <button
+                key={p.name}
+                className="item"
+                onClick={() => {
+                  usePreferences.getState().search(p.name);
+                  palette.current?.close();
+                  go(false, "projects");
+                }}
+              >
+                {p.name} ↗
+              </button>
+            ))}
+        </div>
         <label>
           Theme{" "}
           <select value={theme} onChange={(e) => changeTheme(e.target.value)}>

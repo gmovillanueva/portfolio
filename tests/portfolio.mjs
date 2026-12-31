@@ -72,6 +72,20 @@ for (const width of [1440, 390])
       );
       await run("cat notes/agents.txt");
       assert.match(await log.innerText(), /two repos/);
+      await run("projects --featured");
+      const featured = log.locator("pre").last();
+      assert.equal(await featured.getByRole("link").count(), 3);
+      assert.doesNotMatch(await featured.innerText(), /Capyba/i);
+      await run("project billing");
+      assert.equal(
+        await log.locator("pre").last().getByRole("link").getAttribute("href"),
+        "/projects/billing",
+      );
+      await run("cat projects/agents/README.md");
+      assert.equal(
+        await log.locator("pre").last().getByRole("link").getAttribute("href"),
+        "/projects/agents",
+      );
       await run("cd projects");
       await run("cat capyba-ui/README.md");
       assert.match(
@@ -94,6 +108,33 @@ for (const width of [1440, 390])
       assert.equal(await input.inputValue(), "theme");
       await run("clear");
       assert.equal(await log.innerText(), "");
+      await page.getByRole("button", { name: "Command menu" }).click();
+      await page.getByLabel("Find a project").fill("PostgreSQL");
+      await page.locator("dialog .results a").click();
+      await page.waitForURL("**/projects/billing");
+      await page.getByText("Introduce page-only bug").click();
+      const result = page.locator("output");
+      assert.match(await result.innerText(), /missing \$90.00/);
+      await page.locator(".experiment select").selectOption("12");
+      assert.match(await result.innerText(), /False pass/);
+      await page.getByText("Restore full calculation").click();
+      assert.match(await result.innerText(), /Totals match/);
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      await page.locator('.more a[href="/projects/agents"]').click();
+      await page.getByText("Remove label").click();
+      assert.match(await result.innerText(), /fail — missing label/);
+      await page.getByText("Restore label").click();
+      assert.match(await result.innerText(), /pass — COFFEE/);
+      await page.locator('.more a[href="/projects/willos"]').click();
+      await page.getByText("Try the round trip").waitFor();
+      await page.getByText("← All projects").click();
+      await page.locator("#projects input").fill("Zustand");
+      assert.equal(await page.locator(".featured a").count(), 1);
+      assert.equal(await page.locator(".empty").isVisible(), false);
       assert.deepEqual(errors, []);
     } finally {
       await browser.close();

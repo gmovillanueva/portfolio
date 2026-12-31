@@ -606,3 +606,116 @@ main {
     gap: 0.25rem;
   }
 }
+
+.featured {
+  margin: 2rem 0;
+}
+.featured:has(> h3:only-child),
+.featured:has(a) + .projects .empty {
+  display: none;
+}
+.featured a {
+  display: grid;
+  grid-template-columns: 10ch 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.featured small,
+.study .prompt {
+  color: var(--mint);
+}
+.featured h4 {
+  font-size: 1.14rem;
+  margin: 0;
+}
+.featured p {
+  margin: 6px 0 0;
+}
+.note a,
+.study a {
+  color: var(--gold);
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+.note a:hover,
+.study a:hover {
+  text-decoration: underline;
+}
+.study {
+  max-width: 760px;
+  margin: auto;
+  padding: 48px 0 100px;
+  overflow-wrap: anywhere;
+}
+.study .prompt {
+  margin-top: 24px;
+}
+.study h1 {
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+.study h2 {
+  font-size: 1.32rem;
+  margin: 2.3rem 0 1rem;
+}
+.study p {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.study .outcome {
+  border-left: 2px solid var(--pink);
+  padding-left: 20px;
+  color: var(--fg);
+}
+.experiment {
+  padding: clamp(16px, 4vw, 32px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 2.5rem 0;
+}
+.experiment h2 {
+  margin-top: 0;
+}
+.experiment button,
+.experiment select {
+  color: var(--gold);
+}
+.experiment output {
+  display: block;
+  margin-top: 20px;
+  color: var(--mint);
+}
+.more a {
+  display: block;
+}
+.results {
+  max-height: 25vh;
+  overflow: auto;
+  font-size: 14px;
+}
+.results .item {
+  color: var(--mint);
+  text-align: left;
+}
+.results .item:hover {
+  color: var(--gold);
+}
+dialog input {
+  margin-top: 1rem;
+}
+@media (max-width: 600px) {
+  .featured a {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .featured small {
+    grid-column: 1/-1;
+  }
+  .study p {
+    font-size: 0.93rem;
+  }
+}

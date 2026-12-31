@@ -1,3 +1,4 @@
+import { studies, studyPath } from "./studies";
 import { useEffect, useRef } from "react";
 import {
   background,
@@ -65,8 +66,12 @@ export default function Terminal({
   };
   for (const note of notes)
     files["notes/" + note.id + ".txt"] = note.title + "\n" + note.text;
-  const names = data.projects.map((p) => slug(p.name));
-  data.projects.forEach((p, i) => {
+  const projects = [
+    ...studies.map((s) => ({ ...s, link: studyPath(s.id) })),
+    ...data.projects,
+  ];
+  const names = projects.map((p) => slug(p.name));
+  projects.forEach((p, i) => {
     files["projects/" + names[i] + "/README.md"] = [
       p.name,
       p.description,
@@ -124,16 +129,19 @@ export default function Terminal({
           return github;
         case "projects":
           return (
-            data.projects
+            (arg === "--featured"
+              ? projects.slice(0, studies.length)
+              : projects
+            )
               .map(
                 (p, i) =>
                   names[i] +
                   " — " +
                   p.description +
                   "\n" +
-                  (p.repo || p.link || ""),
+                  (p.link || p.repo || ""),
               )
-              .join("\n") + "\nTry project <name>"
+              .join("\n") + "\nTry project <name> or projects --featured"
           );
         case "project":
           return (
@@ -280,7 +288,7 @@ export default function Terminal({
                 ? l.out.slice(heroASCII.length).trimStart()
                 : l.out
               )
-                .split(/((?:https:\/\/|mailto:)[^\s]+)/)
+                .split(/((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$)/m)
                 .map((piece, j) =>
                   j % 2 ? (
                     <a key={j} href={piece}>
