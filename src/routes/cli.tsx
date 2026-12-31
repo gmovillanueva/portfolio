@@ -20,6 +20,7 @@ const readOnly = z.enum([
 ]);
 export const Route = createFileRoute("/cli")({
   validateSearch: z.object({
+    game: z.literal("snake").optional().catch(undefined),
     command: readOnly.optional().catch(undefined),
     study: z
       .string()
@@ -32,11 +33,19 @@ export const Route = createFileRoute("/cli")({
 });
 function Cli() {
   const data = getRouteApi("__root__").useLoaderData();
-  const { command, study } = Route.useSearch();
+  const { command, study, game } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const { theme, changeTheme } = usePreferences();
   const { go } = useMode();
   return (
     <Terminal
+      game={game}
+      closeGame={() =>
+        void navigate({
+          search: (prev) => ({ ...prev, game: undefined }),
+          replace: true,
+        })
+      }
       data={data}
       theme={theme}
       changeTheme={changeTheme}

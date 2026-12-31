@@ -1,3 +1,5 @@
+import { ModeScan } from "./Portrait";
+import { Breadcrumbs } from "./Breadcrumbs";
 import { studies } from "./studies";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -52,6 +54,7 @@ export default function Portfolio() {
   }, []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (document.querySelector("dialog.snake[open]")) return;
       if (e.key === "Escape") setBoot(false);
       if (e.ctrlKey || e.metaKey) {
         if (e.key.toLowerCase() === "k") {
@@ -147,7 +150,9 @@ export default function Portfolio() {
             </button>
           </div>
         </div>
+        <Breadcrumbs />
       </header>
+      <ModeScan cli={cli} />
       <dialog ref={palette} onClose={() => setFilter("")}>
         <button onClick={() => palette.current?.close()}>Close ×</button>
         <h2>Go to</h2>

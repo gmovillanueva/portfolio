@@ -1,6 +1,6 @@
 import { studies } from "./studies";
 import { Link, getRouteApi } from "@tanstack/react-router";
-import { heroASCII } from "./ascii";
+import { Portrait } from "./Portrait";
 import {
   background,
   bio,
@@ -26,10 +26,10 @@ export default function Gui() {
         setExpanded(id, e.currentTarget.open),
     };
   }
-  const { query, search, ascii, toggle } = usePreferences();
+  const { query, search } = usePreferences();
   return (
     <>
-      <div className="hero">
+      <div className="hero" id="top">
         <div className="intro">
           <div className="prompt">
             <b>❯</b> whoami
@@ -50,32 +50,7 @@ export default function Gui() {
             <button onClick={() => go(true)}>&gt;_ Open terminal</button>
           </div>
         </div>
-        <button
-          className="photo"
-          aria-label="Toggle ASCII portrait"
-          aria-pressed={ascii}
-          onClick={() => toggle(!ascii)}
-        >
-          <span className="titlebar">
-            <i />
-            <i />
-            <i />
-            <span>{ascii ? "will.txt" : "will.webp"}</span>
-          </span>
-          <span className="picture">
-            <img
-              src="/images/heroimage.webp"
-              alt="William Newton"
-              width={3816}
-              height={3816}
-              fetchPriority="high"
-            />
-            <pre aria-hidden="true">{heroASCII}</pre>
-          </span>
-          <span className="caption">
-            <span>{ascii ? "[ IMG ]" : "[ ASCII ]"}</span> Click to switch ↻
-          </span>
-        </button>
+        <Portrait />
         <div className="social">
           <a href={github}>GitHub ↗</a>
           <a href={linkedin}>LinkedIn ↗</a>

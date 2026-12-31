@@ -1,4 +1,6 @@
 export const manual: Record<string, string> = {
+  snake:
+    "snake — Collect bytes with arrows, WASD or swipes. Space pauses. Esc exits.",
   help: "help — List commands. Try man <command> for examples.",
   about: "about — Meet Will and see the ASCII portrait.",
   skills: "skills — Show the toolbox by topic.",

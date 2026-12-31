@@ -302,3 +302,79 @@ test("Career timeline, contextual switches, drafts and shell helpers", async () 
     await browser.close();
   }
 });
+
+test("Portrait scans, shell breadcrumbs and Snake", async () => {
+  const browser = await chromium.launch({
+    executablePath: existsSync("/usr/bin/chromium")
+      ? "/usr/bin/chromium"
+      : undefined,
+  });
+  const base = process.env.TEST_URL || "http://localhost:3000/";
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(8000);
+    await page.goto(new URL("/gui", base).href);
+    await page.locator(".boot").waitFor({ state: "hidden" });
+    await page.locator(".photo").hover();
+    await page.locator(".photo[data-ascii=true]").waitFor();
+    await page.mouse.move(10, 10);
+    await page.locator(".photo[data-ascii=false]").waitFor();
+    await page.locator("#projects").evaluate((el) => el.scrollIntoView());
+    await page.locator(".crumbs").getByText("projects").waitFor();
+    await page.locator(".switch button").last().click();
+    await page.locator(".mode-scan[data-ascii=true]").waitFor();
+    await page.keyboard.press("Escape");
+    const cmd = page.locator("#cmd");
+    await cmd.fill("cd projects/billing");
+    await cmd.press("Enter");
+    await page
+      .locator(".crumbs")
+      .getByRole("button", { name: "projects" })
+      .click();
+    await page
+      .locator(".crumbs [aria-current]")
+      .getByText("projects")
+      .waitFor();
+    await cmd.fill("echo hello");
+    await page.getByRole("button", { name: "snake", exact: true }).click();
+    await page.getByRole("button", { name: "Start", exact: true }).click();
+    await page.locator(".snake-stats b").first().getByText("0010").waitFor();
+    await page.keyboard.press("Space");
+    await page.getByRole("button", { name: "Resume" }).click();
+    await page.getByRole("button", { name: "Try again" }).click();
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Escape");
+    await page.locator("#cmd:focus").waitFor();
+    assert.equal(await cmd.inputValue(), "echo hello");
+    await page.goto(new URL("/cli?game=snake", base).href);
+    await page.locator(".snake-stats b").last().getByText("0010").waitFor();
+    await page.keyboard.press("Escape");
+    await page.waitForURL("**/cli");
+    await page.locator("#cmd:focus").waitFor();
+
+    const phone = await browser.newPage({
+      hasTouch: true,
+      viewport: { width: 390, height: 750 },
+      reducedMotion: "reduce",
+    });
+    phone.setDefaultTimeout(8000);
+    await phone.goto(new URL("/gui", base).href);
+    await phone.locator(".photo").tap();
+    await phone.locator(".photo[data-ascii=true]").waitFor();
+    await phone.locator(".switch button").last().tap();
+    await phone.locator("#cmd").fill("snake");
+    await phone.locator("#cmd").press("Enter");
+    assert.equal(await phone.locator(".mode-scan").count(), 0);
+    await phone.getByRole("button", { name: "Move up" }).tap();
+    await phone.getByRole("button", { name: "Pause", exact: true }).tap();
+    assert(
+      await phone
+        .locator(".snake")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    );
+    await phone.getByRole("button", { name: "Exit Snake" }).tap();
+    await phone.locator("#cmd:focus").waitFor();
+  } finally {
+    await browser.close();
+  }
+});

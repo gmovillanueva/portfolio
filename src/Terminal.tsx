@@ -1,3 +1,4 @@
+import Snake from "./Snake";
 import { studies, studyPath } from "./studies";
 import { ShellEffect, type Effect } from "./ShellEffect";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -23,16 +24,21 @@ import { sections } from "./navigation";
 export default function Terminal({
   data,
   initialCommand,
+  game,
+  closeGame,
   theme,
   changeTheme,
   gui,
 }: {
   data: Portfolio;
   initialCommand?: string;
+  game?: "snake";
+  closeGame: () => void;
   theme: string;
   changeTheme: (key: string) => void;
   gui: (s?: string) => void;
 }) {
+  const [playing, setPlaying] = useState(false);
   const [effect, setEffect] = useState<Effect>();
   const dismiss = useCallback(() => setEffect(undefined), []);
   const draft = useWorkspace((s) => s.draft);
@@ -296,6 +302,10 @@ export default function Terminal({
             Object.keys(themes).join("  ")
           );
         }
+        case "snake":
+          dismiss();
+          setPlaying(true);
+          return "Collect the pink bytes. Esc returns to your shell.";
         case "sl":
           setEffect("sl");
           return "All aboard! Next stop, ls.";
@@ -372,6 +382,7 @@ export default function Terminal({
           "projects",
           "contact",
           "theme",
+          "snake",
           "clear",
           "gui",
         ].map((c) => (
@@ -380,6 +391,17 @@ export default function Terminal({
           </button>
         ))}
       </div>
+      {(playing || game === "snake") && (
+        <Snake
+          exit={() => {
+            setPlaying(false);
+            if (game) closeGame();
+            requestAnimationFrame(() =>
+              field.current?.focus({ preventScroll: true }),
+            );
+          }}
+        />
+      )}
       {effect && <ShellEffect effect={effect} dismiss={dismiss} />}
       <div role="log">
         {lines.map((l, i) => (
