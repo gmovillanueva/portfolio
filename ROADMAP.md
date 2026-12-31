@@ -23,7 +23,10 @@ Check an item when the feature is in main and its behavior has been verified. Li
 - [x] Migrate from Next.js to TanStack Start, TanStack Router and Vite. Keep the layout mounted when switching between /gui and /cli and render the portfolio on the server.
 - [x] Use Zustand for the active theme, portrait, project filter and terminal session. Keep URL navigation in the router.
 - [x] Validate Contentful responses, saved sessions and URL inputs with Zod. Support shareable links such as /cli?command=neofetch and /gui?theme=laserwave. Only allow read-only commands from links.
-- [ ] Write a case study comparing the original Vite and Next.js apps with the combined app. Document routing, server rendering, image delivery and hosting trade-offs. Revisit Astro if the site becomes primarily static editorial content.
+- [x] Compare the original Vite and Next.js apps with the combined app at `/projects/willos`. Cover routing, server rendering, image delivery and hosting trade-offs.
+
+Revisit Astro if the site becomes primarily static editorial content.
+
 - [ ] Benchmark build-time prerendering for public pages against server rendering. Verify that any static pages stay current after CMS changes.
 - [ ] Evaluate TanStack Query if several features need shared client-side data fetching. Keep the existing server cache for the current portfolio feed.
 - [ ] Review optional tooling separately. Compare Tailwind CSS v4 with the current plain CSS, Motion with native transitions, Biome with Prettier, and pnpm with npm. Record decisions before changing tools or lockfiles.
@@ -37,8 +40,8 @@ Check an item when the feature is in main and its behavior has been verified. Li
 - [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. Add dates to the shared model and both interfaces.
 - [ ] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
 - [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
-- [ ] Add current learning and personal projects, a system information panel and a /uses page for favorite tools.
-- [ ] Build a public billing demo with synthetic invoices and reproducible measurements. Include a deliberately broken total as a correctness check. Consider a short talk on why an index may not help.
+- [ ] Add current learning and personal projects, a system information panel and a /uses page for favorite tools. Keep the main toolbox short.
+- [ ] Extend the synthetic invoice demo at `/projects/billing` with a reproducible database benchmark. It already demonstrates an incorrect total and a false pass. Query measurements and the proposed talk remain open.
 - [ ] Publish a reviewed résumé at /resume, with a PDF download, a contact link and matching `resume` and `resume --download` commands.
 - [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
 
@@ -48,11 +51,13 @@ Check an item when the feature is in main and its behavior has been verified. Li
 
 ## 3. Project showcase
 
+[Case studies and browser tests](https://github.com/gmovillanueva/portfolio/commit/7901511bbbbc3156bec2c76c7735c7d139ba1db209c54c0250bb229139a4cbe3)
+
 - [x] Provide a searchable GUI gallery, technology labels, links and matching CLI project listings.
-- [ ] Select featured work and build /projects/[slug] case studies with stable URLs. Include the problem, contribution, technical decisions, challenges, outcomes, repository and live demo where available.
+- [x] Publish the willos, billing and agent verification studies at stable `/projects/{slug}` URLs with decisions, checks, results and interactive examples. Link to public source where available.
 - [ ] Add accessible image galleries with original screenshots, captions and architecture diagrams where useful.
 - [ ] Add archive filters by category, technology and language. Review sharp_boids, react_puzzles, recolor_deep and 2D_FEM_Solver for inclusion and confirm attribution.
-- [ ] Add featured filtering in `projects --featured`, project search in the command palette and case study links in `project <name>` and virtual README files.
+- [x] Add featured filtering in `projects --featured`, project search in the command palette and case study links in `project <name>` and virtual README files.
 - [ ] Explore GitHub activity integration with caching and a fallback. Consider a technical blog or development journal.
 
 **Check** that adding one project populates the gallery, archive, case study, palette, terminal and virtual filesystem without duplicate data entry.

@@ -19,6 +19,9 @@ The production server uses Node and Hono to serve Vite assets and pass requests 
 
 ## Explore
 
+- Read the case studies at `/projects/willos`, `/projects/billing` and `/projects/agents`. Run `projects --featured`, `project billing` or `cat projects/agents/README.md` for their links in willos.
+- The gallery, command menu and terminal share the featured entries in src/studies.ts. The billing and contract demos use fictional data and run in the browser.
+
 - Try `/cli?command=experience`, `/cli?command=neofetch` or `/gui?theme=laserwave`. URL commands are limited to the read-only list in src/routes/cli.tsx.
 - Press Ctrl or Cmd + K for navigation and themes. Ctrl or Cmd + Shift + L switches modes.
 - Click the portrait to alternate between the original photo and ASCII art.
