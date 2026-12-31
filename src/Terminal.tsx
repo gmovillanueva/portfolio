@@ -1,5 +1,6 @@
 import { studies, studyPath } from "./studies";
-import { useEffect, useRef, useState } from "react";
+import { ShellEffect, type Effect } from "./ShellEffect";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   background,
   bio,
@@ -32,6 +33,8 @@ export default function Terminal({
   changeTheme: (key: string) => void;
   gui: (s?: string) => void;
 }) {
+  const [effect, setEffect] = useState<Effect>();
+  const dismiss = useCallback(() => setEffect(undefined), []);
   const draft = useWorkspace((s) => s.draft);
   const [font, setFont] = useState<number>();
   const [choices, setChoices] = useState<string[]>([]);
@@ -293,11 +296,22 @@ export default function Terminal({
             Object.keys(themes).join("  ")
           );
         }
+        case "sl":
+          setEffect("sl");
+          return "All aboard! Next stop, ls.";
+        case "matrix":
+          setEffect(effect === "matrix" ? undefined : "matrix");
+          return "Digital rain toggled. Press Esc to stop.";
         case "coffee":
+          setEffect("coffee");
           return "    ( (\n     ) )\n  ┌─────┐_\n  │  W  │ )\n  └─────┘\nCaffeine installed successfully.";
         case "vim":
           return "You escaped Vim on the first try. Nobody will believe you.";
         case "sudo":
+          if (arg === "rm -rf /") {
+            setEffect("panic");
+            return "Nice try. Zero files harmed in this simulation.";
+          }
           return arg === "hire will"
             ? "Excellent decision.\nmailto:" + email
             : "Nice try. This is a portfolio.";
@@ -308,6 +322,7 @@ export default function Terminal({
             " >\n     \\  ^__^\n      \\ (oo)_______\n        (__)       )\n           ||----||"
           );
         case "clear":
+          dismiss();
           return "";
         default:
           const hint = suggest(cmd);
@@ -365,6 +380,7 @@ export default function Terminal({
           </button>
         ))}
       </div>
+      {effect && <ShellEffect effect={effect} dismiss={dismiss} />}
       <div role="log">
         {lines.map((l, i) => (
           <div key={i}>

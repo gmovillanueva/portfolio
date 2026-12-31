@@ -275,6 +275,18 @@ test("Career timeline, contextual switches, drafts and shell helpers", async () 
         await last.evaluate((el) => getComputedStyle(el).fontSize),
         "18px",
       );
+      for (const command of ["coffee", "matrix", "sl", "sudo rm -rf /"]) {
+        await run(command);
+        await page.locator(".effect").waitFor();
+        if (command === "matrix")
+          await page
+            .getByRole("button", { name: "Close ×", exact: true })
+            .click();
+        else await field.press("Escape");
+        await page.locator(".effect").waitFor({ state: "detached" });
+      }
+      await run("cat about.txt");
+      assert.match(await last.innerText(), /I build software/);
       await run("open about");
       await page.waitForURL("**/gui#about");
       await page.locator("#about").waitFor();

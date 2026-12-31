@@ -1,6 +1,12 @@
 import { studies } from "./studies";
 import { useState, useEffect, useRef } from "react";
-import { Link, Outlet, useNavigate, getRouteApi } from "@tanstack/react-router";
+import {
+  Link,
+  Outlet,
+  useRouterState,
+  useNavigate,
+  getRouteApi,
+} from "@tanstack/react-router";
 import { themes } from "./allThemes";
 import Logo from "./logo";
 import { useMode } from "./navigation";
@@ -10,6 +16,7 @@ const sections = ["About", "Experience", "Projects", "Contact"];
 export default function Portfolio() {
   const { cli, go } = useMode();
   const { theme, changeTheme } = usePreferences();
+  const loading = useRouterState({ select: (s) => s.isLoading });
   const [boot, setBoot] = useState(true);
   const { projects } = getRouteApi("__root__").useLoaderData();
   const [filter, setFilter] = useState("");
@@ -88,9 +95,18 @@ export default function Portfolio() {
         <button className="boot" onClick={() => setBoot(false)}>
           <Logo width={72} />
           <span>will@willos ~ $ {cli ? "start shell" : "startx"}</span>
+          <span className="boot-steps" aria-hidden="true">
+            <span>{cli ? "~ / mounting home" : "~ / loading palette"}</span>
+            <span>{cli ? "~ / restoring shell" : "~ / opening desktop"}</span>
+          </span>
           <b />
           <small>Click or press Esc to skip</small>
         </button>
+      )}
+      {loading && (
+        <div role="status" className="route-loading">
+          Loading…
+        </div>
       )}
       <header>
         <div className="wrap bar">

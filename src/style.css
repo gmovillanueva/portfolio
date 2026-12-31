@@ -835,3 +835,130 @@ dialog input {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
+
+.boot-steps {
+  display: grid;
+  gap: 5px;
+  color: var(--mint);
+  font-size: 14px;
+}
+.boot-steps span {
+  animation: enter 0.2s both;
+}
+.boot-steps span + span {
+  animation-delay: 0.32s;
+}
+.route-loading {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 7;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  color: var(--gold);
+  pointer-events: none;
+  animation: enter 0.15s 0.25s both;
+}
+.effect {
+  position: fixed;
+  top: 112px;
+  right: 6%;
+  width: min(88vw, 400px);
+  z-index: 2;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: 0 12px 42px #0005;
+  min-height: 158px;
+  pointer-events: none;
+}
+.effect button {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 1;
+  pointer-events: auto;
+  background: var(--bg);
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.effect pre,
+.effect p {
+  margin: 0;
+  padding: 36px 16px 12px;
+  white-space: pre;
+  font:
+    15px/1.35 "JetBrains Mono",
+    monospace;
+  color: var(--mint);
+}
+.effect p {
+  color: var(--pink);
+  white-space: normal;
+  padding-top: 46px;
+}
+.coffee pre span {
+  display: inline-block;
+  animation: steam 1.3s infinite ease-in-out;
+}
+.sl pre {
+  animation: train 4s linear both;
+}
+.effect.matrix {
+  inset: 12px;
+  width: auto;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.matrix button {
+  top: auto;
+  bottom: 12px;
+}
+.rain {
+  display: flex;
+  justify-content: space-evenly;
+  height: 100%;
+  opacity: 0.24;
+}
+.rain span {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  color: var(--green);
+  height: max-content;
+  animation: rain linear infinite;
+}
+@keyframes rain {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+@keyframes steam {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+}
+@keyframes train {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rain {
+    opacity: 0.12;
+  }
+}
