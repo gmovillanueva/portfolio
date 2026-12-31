@@ -9,6 +9,7 @@ export const manual: Record<string, string> = {
   projects: "projects [--featured] — Browse projects and case studies.",
   project: "project <name> — Read a project brief, e.g. project billing.",
   contact: "contact — Show email and social links.",
+  resume: "resume [--download] — Read my résumé or download the PDF.",
   socials: "socials — GitHub and LinkedIn.",
   github: "github — Show Will’s GitHub profile.",
   gui: "gui [section] — Return to the GUI or jump to a section, e.g. gui projects.",

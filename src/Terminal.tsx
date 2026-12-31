@@ -1,3 +1,4 @@
+import { resumeText } from "./resume";
 import Snake from "./Snake";
 import { studies, studyPath } from "./studies";
 import { ShellEffect, type Effect } from "./ShellEffect";
@@ -81,7 +82,9 @@ export default function Terminal({
       "\n\n" +
       review +
       "\n\nTry notes for a few rabbit holes.",
-    "contact.txt": ["mailto:" + email, github, linkedin].join("\n"),
+    "resume.txt": resumeText,
+    "resume.pdf": "/resume.pdf",
+    "contact.txt": ["mailto:" + email, github, linkedin, "/resume"].join("\n"),
   };
   data.jobs.forEach((j) => {
     files["experience/" + slug(j.company + "-" + j.title) + ".txt"] = [
@@ -124,6 +127,7 @@ export default function Terminal({
       open: [...sections],
       project: names,
       projects: ["--featured"],
+      resume: ["--download"],
       notes: notes.map((n) => n.id),
       man: commands,
       which: commands,
@@ -166,6 +170,16 @@ export default function Terminal({
         case "experience":
         case "contact":
           return files[cmd + ".txt"];
+        case "resume":
+          if (!arg) return resumeText;
+          if (arg !== "--download") return manual.resume;
+          if (!automatic) {
+            const link = document.createElement("a");
+            link.href = "/resume.pdf";
+            link.download = "William-Newton-Resume.pdf";
+            link.click();
+          }
+          return "William Newton · PDF\n/resume.pdf";
         case "man":
           return Object.hasOwn(manual, arg)
             ? manual[arg]
@@ -381,6 +395,7 @@ export default function Terminal({
           "notes",
           "projects",
           "contact",
+          "resume",
           "theme",
           "snake",
           "clear",
@@ -426,7 +441,9 @@ export default function Terminal({
                 ? l.out.slice(heroASCII.length).trimStart()
                 : l.out
               )
-                .split(/((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$)/m)
+                .split(
+                  /((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$|^\/resume(?:\.pdf)?$)/m,
+                )
                 .map((piece, j) =>
                   j % 2 ? (
                     <a key={j} href={piece}>

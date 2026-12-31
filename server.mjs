@@ -14,6 +14,7 @@ app.use(
 );
 app.use("/images/*", serveStatic({ root: "./dist/client" }));
 app.use("/svg/*", serveStatic({ root: "./dist/client" }));
+app.use("/resume.pdf", serveStatic({ root: "./dist/client" }));
 app.use("/favicon.ico", serveStatic({ root: "./dist/client" }));
 app.all("*", (c) => start.fetch(c.req.raw));
 serve({

@@ -1,3 +1,4 @@
+import { Contact } from "./Contact";
 import { studies } from "./studies";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { Portrait } from "./Portrait";
@@ -208,15 +209,7 @@ export default function Gui() {
           <p className="empty">No matching projects.</p>
         </div>
       </section>
-      <section id="contact">
-        <h2>
-          <em>04.</em> Get in touch
-        </h2>
-        <p>Have a project in mind or a favorite Linux distro to defend?</p>
-        <a className="primary" href={"mailto:" + email}>
-          Say hello ↗
-        </a>
-      </section>
+      <Contact />
     </>
   );
 }

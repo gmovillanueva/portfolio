@@ -13,6 +13,7 @@ const readOnly = z.enum([
   "notes",
   "projects",
   "contact",
+  "resume",
   "github",
   "banner",
   "whoami",

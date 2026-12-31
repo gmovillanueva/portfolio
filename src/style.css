@@ -1202,3 +1202,167 @@ dialog.snake {
     padding: 0;
   }
 }
+
+.mailbox {
+  max-width: 740px;
+  margin-top: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.mail-body {
+  border-top: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 32px);
+}
+.mail-row,
+.resume-links,
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  overflow-wrap: anywhere;
+}
+.mail-row a:not(.primary),
+.resume a:not(.primary),
+.resume strong {
+  color: var(--mint);
+}
+.mail-row button,
+.mail-row span,
+.mail-body label {
+  font-size: 13px;
+}
+.mail-body label {
+  display: block;
+  color: var(--muted);
+  margin-top: 24px;
+}
+.mail-prompt {
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin: 6px 0 24px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.mail-prompt:focus-within {
+  border-color: var(--mint);
+}
+.mail-prompt input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 12px 0;
+  outline: none;
+  font-size: 16px;
+}
+.mail-prompt input::placeholder {
+  color: var(--muted);
+}
+.resume {
+  max-width: 800px;
+  margin: auto;
+  padding: 36px 0 90px;
+}
+.resume-actions {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.resume h1 {
+  font-size: clamp(34px, 6vw, 64px);
+  margin: 38px 0 8px;
+}
+.resume-links {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.resume h2 {
+  font-size: 1.2em;
+  color: var(--gold);
+  margin: 32px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.resume h3 {
+  font-size: 1.05em;
+  margin: 14px 0 4px;
+}
+.resume p {
+  margin: 0;
+}
+.resume ul {
+  padding-left: 1.25em;
+}
+.resume li {
+  margin: 8px 0;
+}
+.resume dl div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  margin: 6px 0;
+}
+.resume dt {
+  font-weight: bold;
+}
+.resume dd {
+  margin: 0;
+}
+@media (min-width: 720px) {
+  .resume dl div {
+    grid-template-columns: 180px 1fr;
+  }
+}
+@page {
+  size: letter;
+  margin: 0.65in;
+}
+@media print {
+  body:has(.resume),
+  .os:has(.resume) {
+    background: white;
+    color: #241e31;
+    min-height: 0;
+  }
+  .os:has(.resume) > :not(main),
+  .os:has(.resume):after,
+  .resume-actions {
+    display: none;
+  }
+  main.wrap:has(.resume) {
+    width: 100%;
+  }
+  .resume {
+    padding: 0;
+    font:
+      11pt/1.4 Arial,
+      sans-serif;
+    --line: #ccbcd4;
+    --white: #251936;
+    --mint: #146159;
+    --gold: #733774;
+  }
+  .resume h1 {
+    font:
+      700 28pt/1.1 "JetBrains Mono",
+      monospace;
+    margin: 0 0 5px;
+    letter-spacing: -0.05em;
+  }
+  .resume h2 {
+    font:
+      700 13pt "JetBrains Mono",
+      monospace;
+    margin: 20px 0 9px;
+  }
+  .resume h3 {
+    margin: 10px 0 3px;
+  }
+  .resume-links {
+    margin: 6px 0;
+  }
+  .resume dl div {
+    grid-template-columns: 150px 1fr;
+  }
+}
