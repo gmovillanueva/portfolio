@@ -163,6 +163,14 @@ export default function Gui() {
         <h2>
           <em>03.</em> Projects
         </h2>
+        <Link className="diagram-entry" to="/diagrams">
+          <span aria-hidden="true">{"┌─◇─┐\n□   □"}</span>
+          <div>
+            <strong>Explore architecture diagrams →</strong>
+            <br />
+            Follow a build, a query or a release step by step.
+          </div>
+        </Link>
         <div className="archive-tools">
           <label>
             Search

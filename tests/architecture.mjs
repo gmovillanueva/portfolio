@@ -44,6 +44,8 @@ test("Architecture diagrams, benchmark controls and recovered career history", a
       "billing",
       "agents",
       "willos",
+      "workers",
+      "storefront",
       "integration",
       "releases",
     ]) {
@@ -85,6 +87,38 @@ test("Architecture diagrams, benchmark controls and recovered career history", a
         ),
       );
     }
+    await page.goto(new URL("/gui#projects", base).href);
+    await page.locator(".diagram-entry").click();
+    await page.locator(".explorer").waitFor();
+    assert.equal(await page.locator(".explorer nav a").count(), 7);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.screenshot({ fullPage: true, path: "/tmp/gallery-mobile.png" });
+    await page
+      .locator(".explorer nav a")
+      .filter({ hasText: "Workers" })
+      .click();
+    await page.locator(".sequence button").nth(2).press("Enter");
+    await page.getByText(/Budget for sixteen/).waitFor();
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.setViewportSize({ width: 1300, height: 1000 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.screenshot({ fullPage: true, path: "/tmp/gallery-desktop.png" });
+    await page.locator(".switch button").last().click();
+    await page.locator('[role=log] a[href="/diagrams"]').waitFor();
+    await page.locator(".switch button").first().click();
+    await page.waitForURL("**/diagrams?example=workers");
+    await page.locator(".switch button").last().click();
+    await page.locator("#cmd").fill("diagrams storefront");
+    await page.locator("#cmd").press("Enter");
+    await page
+      .locator('[role=log] a[href="/diagrams?example=storefront"]')
+      .click();
+    await page.getByText("Read the case study →").click();
+    await page.waitForURL("**/projects/storefront");
     await page.goto(new URL("/gui#experience", base).href);
     await page.getByText("Started Jun 2021", { exact: true }).waitFor();
     assert.equal((await page.locator(".timeline article").count()) >= 5, true);

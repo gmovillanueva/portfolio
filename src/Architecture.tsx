@@ -2,6 +2,48 @@ import { useState } from "react";
 type NodeInfo = [label: string, detail: string];
 type Flow = { title: string; nodes: [NodeInfo, NodeInfo, NodeInfo, NodeInfo] };
 const flows: Record<string, Flow> = {
+  storefront: {
+    title: "Can we build against this schema?",
+    nodes: [
+      [
+        "Query schema",
+        "The build asks the GraphQL server which types and fields it supports. Follow the branch that matches the server’s reply.",
+      ],
+      [
+        "Schema returned",
+        "The server understood the query. Pass its schema straight to the generator.",
+      ],
+      [
+        "Unknown field",
+        "If the server explicitly rejects a newer introspection field, retry without that field. Stop on other errors, including a denied request.",
+      ],
+      [
+        "Generate types",
+        "Both paths need an actual schema. Without one, stop here. Otherwise generate the types the storefront compiles against.",
+      ],
+    ],
+  },
+  workers: {
+    title: "Count connections during a rollout",
+    nodes: [
+      [
+        "Pool size",
+        "Take a fictional service with a hard cap of two connections per process, including overflow.",
+      ],
+      [
+        "Steady state",
+        "Four processes × two connections gives the running version a ceiling of eight connections.",
+      ],
+      [
+        "Overlap",
+        "While four replacements start, the old processes may still hold all eight connections. Budget for sixteen across both versions.",
+      ],
+      [
+        "Headroom",
+        "With twenty available slots, four remain for other clients at peak overlap. If migrations need five, stagger the rollout or reduce the pool size.",
+      ],
+    ],
+  },
   releases: {
     title: "What has to be ready for a release?",
     nodes: [
@@ -153,16 +195,36 @@ export function Architecture({ id }: { id: string }) {
         <em>Architecture</em>
         <h2>{flow.title}</h2>Select a step to inspect the flow.
       </figcaption>
-      <div className="flow">
-        {node(0)}
-        {wires(false)}
-        <div>
-          {node(1)}
-          {node(2)}
+      {id === "workers" ? (
+        <div className="flow sequence">
+          {flow.nodes.map(([label], i) => (
+            <div key={label}>
+              {i > 0 && (
+                <svg aria-hidden="true">
+                  <path
+                    className={
+                      selected === i || selected === i - 1 ? "active" : ""
+                    }
+                    d="M1 0V24"
+                  />
+                </svg>
+              )}
+              {node(i)}
+            </div>
+          ))}
         </div>
-        {wires(true)}
-        {node(3)}
-      </div>
+      ) : (
+        <div className="flow">
+          {node(0)}
+          {wires(false)}
+          <div>
+            {node(1)}
+            {node(2)}
+          </div>
+          {wires(true)}
+          {node(3)}
+        </div>
+      )}
       <div id="node-detail" aria-live="polite">
         <strong>{flow.nodes[selected][0]}</strong>
         <p>{flow.nodes[selected][1]}</p>

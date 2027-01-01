@@ -72,7 +72,8 @@ type Workspace = {
   subject: string;
   expanded: Record<string, boolean>;
   spot?: {
-    page?: "uses" | "resume";
+    page?: "uses" | "resume" | "diagrams";
+    example?: string;
     section?: string;
     y: number;
     study?: string;

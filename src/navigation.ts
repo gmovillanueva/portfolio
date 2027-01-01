@@ -35,22 +35,36 @@ export function useMode() {
           (s) => location.pathname === "/projects/" + s.id,
         )?.id;
         const page =
-          location.pathname === "/resume"
-            ? "resume"
-            : location.pathname === "/uses"
-              ? "uses"
-              : undefined;
+          location.pathname === "/diagrams"
+            ? "diagrams"
+            : location.pathname === "/resume"
+              ? "resume"
+              : location.pathname === "/uses"
+                ? "uses"
+                : undefined;
         const command =
           page ?? sections.find((s) => s === section) ?? activeSection();
         useWorkspace.setState({
-          spot: { page, section: command, study, y: window.scrollY },
+          spot: {
+            page,
+            example:
+              new URLSearchParams(location.search).get("example") ?? undefined,
+            section: command,
+            study,
+            y: window.scrollY,
+          },
         });
         await navigate({ to: "/cli", search: { command, study } });
         return;
       }
       const spot = useWorkspace.getState().spot;
       if (!section && spot?.page) {
-        await navigate({ to: spot.page === "uses" ? "/uses" : "/resume" });
+        if (spot.page === "diagrams")
+          await navigate({
+            to: "/diagrams",
+            search: { example: spot.example },
+          });
+        else await navigate({ to: spot.page === "uses" ? "/uses" : "/resume" });
         requestAnimationFrame(() =>
           window.scrollTo({ top: spot.y, behavior: "instant" }),
         );

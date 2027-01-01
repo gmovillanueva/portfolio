@@ -1758,3 +1758,94 @@ dialog.snake {
     padding: 0 6px;
   }
 }
+.diagram-entry {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+}
+.diagram-entry span {
+  white-space: pre;
+  color: var(--mint);
+  line-height: 1;
+  font-size: 1.35rem;
+}
+.diagram-entry strong {
+  color: var(--gold);
+}
+.diagram-entry:hover {
+  border-color: var(--gold);
+}
+.study.diagrams {
+  max-width: 1000px;
+}
+.explorer {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.explorer nav {
+  display: grid;
+  gap: 6px;
+}
+.explorer nav a {
+  margin: 0;
+  padding: 12px;
+  color: var(--fg);
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.explorer small {
+  color: var(--mint);
+}
+.explorer nav a[data-selected="true"] {
+  background: var(--panel);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.explorer figure {
+  margin: 0 0 1rem;
+}
+.flow.sequence > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sequence svg {
+  width: 2px;
+  height: 24px;
+}
+.sequence button {
+  width: 80%;
+}
+.sequence svg + button:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--mint);
+}
+@media (max-width: 900px) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .explorer nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .explorer nav a {
+    padding: 8px;
+    font-size: 14px;
+    border-color: var(--line);
+  }
+  .explorer nav small {
+    display: none;
+  }
+}

@@ -2,6 +2,42 @@ import { github } from "./content";
 
 export const studies = [
   {
+    id: "storefront",
+    name: "Storefront",
+    title: "When a storefront outgrows its API",
+    description:
+      "I helped move a Magento storefront to headless commerce. A newer GraphQL client still had to build against older servers.",
+    tech: ["Next.js", "Magento", "GraphQL", "GraphCommerce"],
+    problem:
+      "A shopper could still check out, yet we couldn’t build the next version of the storefront. Our client asked Magento to describe its GraphQL schema using a field that older servers didn’t recognize. That stopped code generation before the app could compile.",
+    decision:
+      "I moved schema generation into the build pipeline. I kept the full query as the first choice and added a smaller one for servers that explicitly rejected an unsupported field.",
+    tradeoff:
+      "Retrying every failed query would have been simpler to write. It would also have made a permissions problem look like a compatibility problem. I kept the fallback narrow so the build log could tell the two apart.",
+    check:
+      "I added CI tests for compatibility with older backends. The key question was whether the build still stopped when a response contained no schema. A successful HTTP request alone tells us very little here.",
+    result:
+      "We could check client upgrades against older servers before shipping the storefront. A missing schema still stops the build at the step where someone can act on it.",
+  },
+  {
+    id: "workers",
+    name: "Workers",
+    title: "How many connections fit in a rollout?",
+    description:
+      "I budgeted database connections for the moment when two versions of a worker are running side by side.",
+    tech: ["Python", "SQLAlchemy", "Celery"],
+    problem:
+      "A worker handles one job at a time. How much database capacity does it need? The answer changes when every process can open its own pool and a deployment temporarily doubles the number of processes.",
+    decision:
+      "I gave each pool a clear owner and sized it for the work that process could actually run. I counted both generations of workers during a rollout and left room for migrations and other database clients.",
+    tradeoff:
+      "A tighter pool can make a job wait. I’d rather see that wait at a busy worker than let one queue consume the connections every other service needs. If concurrency changes, the budget needs another look.",
+    check:
+      "I tested repeated jobs and checked which workers initialized a pool. During a rollout I compared the budget with live PostgreSQL sessions grouped by application name.",
+    result:
+      "The database had capacity to spare during the rollout I observed. A useful next test would hold a long job open across consecutive deployments to see how slowly the old generation drains.",
+  },
+  {
     id: "willos",
     name: "willos",
     title: "Keeping a terminal session intact across two interfaces",

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CliRouteImport } from './routes/cli'
+import { Route as DiagramsRouteImport } from './routes/diagrams'
 import { Route as GuiRouteImport } from './routes/gui'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const CliRoute = CliRouteImport.update({
   id: '/cli',
   path: '/cli',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagramsRoute = DiagramsRouteImport.update({
+  id: '/diagrams',
+  path: '/diagrams',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuiRoute = GuiRouteImport.update({
@@ -62,6 +68,7 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cli': typeof CliRoute
+  '/diagrams': typeof DiagramsRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cli': typeof CliRoute
+  '/diagrams': typeof DiagramsRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cli': typeof CliRoute
+  '/diagrams': typeof DiagramsRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cli'
+    | '/diagrams'
     | '/gui'
     | '/resume'
     | '/robots.txt'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cli'
+    | '/diagrams'
     | '/gui'
     | '/resume'
     | '/robots.txt'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/cli'
+    | '/diagrams'
     | '/gui'
     | '/resume'
     | '/robots.txt'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CliRoute: typeof CliRoute
+  DiagramsRoute: typeof DiagramsRoute
   GuiRoute: typeof GuiRoute
   ResumeRoute: typeof ResumeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/cli'
       fullPath: '/cli'
       preLoaderRoute: typeof CliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagrams': {
+      id: '/diagrams'
+      path: '/diagrams'
+      fullPath: '/diagrams'
+      preLoaderRoute: typeof DiagramsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gui': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CliRoute: CliRoute,
+  DiagramsRoute: DiagramsRoute,
   GuiRoute: GuiRoute,
   ResumeRoute: ResumeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

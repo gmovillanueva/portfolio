@@ -24,6 +24,13 @@ export const pages: Record<string, Page> = {
     card: "cli",
     headline: "willos",
   },
+  "/diagrams": {
+    title: "Architecture diagrams • William Newton",
+    description:
+      "Explore interactive diagrams of a storefront build, worker capacity, cloud releases, billing queries and developer tools.",
+    card: "diagrams",
+    headline: "Architecture diagrams",
+  },
   "/uses": {
     title: "Tools I use • William Newton",
     description:

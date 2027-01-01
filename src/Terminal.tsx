@@ -157,6 +157,7 @@ export default function Terminal({
       "projects --tech": options.technology.map(token),
       "projects --language": options.language.map(token),
       resume: ["--download"],
+      diagrams: studies.map((s) => s.id),
       notes: notes.map((n) => n.id),
       man: commands,
       which: commands,
@@ -190,6 +191,15 @@ export default function Terminal({
         case "sysinfo":
         case "neofetch":
           return "willos · " + themes[theme].name + " · " + path + " · /uses";
+        case "diagrams": {
+          const example = studies.find((s) => s.id === arg);
+          if (example)
+            return example.title + "\n/diagrams?example=" + example.id;
+          return (
+            studies.map((s) => s.id + " — " + s.title).join("\n") +
+            "\n/diagrams"
+          );
+        }
         case "notes":
           return files["notes/" + arg + ".txt"] ?? files["notes.txt"];
         case "skills":
@@ -402,6 +412,14 @@ export default function Terminal({
       useWorkspace.setState({ spot: { section: cmd, y: 0 } });
     if (!automatic && !arg && (cmd === "uses" || cmd === "resume"))
       useWorkspace.setState({ spot: { page: cmd, y: 0 } });
+    if (!automatic && cmd === "diagrams")
+      useWorkspace.setState({
+        spot: {
+          page: "diagrams",
+          example: studies.find((s) => s.id === arg)?.id,
+          y: 0,
+        },
+      });
     const out = output();
     const saved = {
       lines:
@@ -506,7 +524,7 @@ export default function Terminal({
                     : l.out
                   )
                     .split(
-                      /((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$|^\/uses$|^\/resume(?:\.pdf)?$)/m,
+                      /((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$|^\/diagrams(?:\?example=[a-z-]+)?$|^\/uses$|^\/resume(?:\.pdf)?$)/m,
                     )
                     .map((piece, j) =>
                       j % 2 ? (

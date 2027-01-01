@@ -36,6 +36,9 @@ function Study() {
       </div>
       <p>{study.problem}</p>
       <Architecture key={study.id} id={study.id} />
+      <Link to="/diagrams" search={{ example: study.id }}>
+        Explore all diagrams →
+      </Link>
       <h2>Approach and trade-offs</h2>
       <p>{study.decision}</p>
       <p>{study.tradeoff}</p>

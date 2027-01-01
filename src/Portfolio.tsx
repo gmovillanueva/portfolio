@@ -184,6 +184,13 @@ export default function Portfolio() {
         >
           Tools I use ↗
         </Link>
+        <Link
+          className="item"
+          to="/diagrams"
+          onClick={() => palette.current?.close()}
+        >
+          Architecture diagrams ↗
+        </Link>
         <input
           type="search"
           placeholder="Find a project…"

@@ -59,8 +59,8 @@ Revisit Astro if the site becomes primarily static editorial content.
 [Case studies and browser tests](https://github.com/gmovillanueva/portfolio/commit/7901511bbbbc3156bec2c76c7735c7d139ba1db209c54c0250bb229139a4cbe3) · [Archive filters and public GitHub activity](https://github.com/gmovillanueva/portfolio/commit/61a88eafa1dbd75767272792584798b8cdfad6998ccff9f93fe2017c41f47e42)
 
 - [x] Provide a searchable GUI gallery, technology labels, links and matching CLI project listings.
-- [x] Publish studies on willos, AWS releases, integration architecture, billing and agent verification at stable `/projects/{slug}` URLs with decisions, checks, results and interactive examples. Link to public source where available.
-- [x] Restore captioned original screenshots with accessible full-size links in the gallery and add interactive architecture diagrams to all five case studies.
+- [x] Publish studies on storefront compatibility, worker capacity, willos, AWS releases, integration architecture, billing and agent verification at stable `/projects/{slug}` URLs with decisions, checks, results and interactive examples. Link to public source where available.
+- [x] Restore captioned original screenshots with accessible full-size links in the gallery and add interactive architecture diagrams to all seven case studies. Browse them at `/diagrams` or run `diagrams` in willos.
 - [x] Combine category, technology and language filters with project search and share selections between the GUI and willos. Source review completed for the showcase. Included sharp_boids with credit to Craig Reynolds for the model and 2D_FEM_Solver as a mesh and discretization project. Revisit react_puzzles after the starter app changes and recolor_deep once it has source.
 - [x] Add featured filtering in `projects --featured`, project search in the command palette and case study links in `project <name>` and virtual README files.
 - [x] Show public GitHub activity in the GUI and willos with cached results, failure recovery and labeled fallback commits.
