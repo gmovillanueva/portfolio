@@ -1,0 +1,38 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+      - name: Build and type-check
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Check the production server
+        env:
+          HOST: 127.0.0.1
+          PORT: 3000
+          TEST_URL: http://127.0.0.1:3000
+        run: |
+          node server.mjs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --retry 8 --retry-connrefused --retry-delay 1 "$TEST_URL/robots.txt"
+          node --test --test-concurrency=2 tests/*.mjs
