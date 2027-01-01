@@ -38,12 +38,13 @@ Revisit Astro if the site becomes primarily static editorial content.
 
 - [x] Show Texas Precious Metals roles in both modes, with Senior Software Engineer above Software Engineer.
 - [x] Load projects and experience on the server with local fallback content.
-- [ ] Configure the Contentful delivery credentials outside Git. Verify earlier jobs, original project screenshots and company images against the published entries.
-- [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. Both views can display dates once supplied.
+- [ ] Configure the Contentful delivery credentials outside Git. Compare live entries with the restored January 2024 snapshot of three earlier roles, two company logos and three screenshots.
+- [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. The Lykkå Village senior end date and Texas Precious Metals dates are still unknown.
 - [x] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
 - [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
 - [x] Show current learning and development tools at `/uses`, personal projects at `/gui#personal` and live willos session information via `sysinfo` or `neofetch`. Keep the main toolbox short.
-- [ ] Extend the synthetic invoice demo at `/projects/billing` with a reproducible database benchmark. It already demonstrates an incorrect total and a false pass. Query measurements and the proposed talk remain open.
+- [x] Extend the synthetic invoice demo at `/projects/billing#benchmark` with a reproducible PostgreSQL comparison, raw samples and independent correctness checks.
+- [ ] Prepare the proposed talk on the billing investigation using the synthetic benchmark.
 - [ ] Confirm the résumé content and employment dates with Will before production. The one-page version at `/resume` includes a PDF, a contact link and matching `resume` and `resume --download` commands.
 - [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
 
@@ -51,13 +52,15 @@ Revisit Astro if the site becomes primarily static editorial content.
 
 **Check** that a single content update appears in both interfaces and that a disconnected server still has useful projects and experience.
 
+[Architecture diagrams, billing benchmark and archived experience](https://github.com/gmovillanueva/portfolio/commit/de87bdeee932dd20f5de2375aa9463445a9723938ffb07c6e01e26ec9074b84c)
+
 ## 3. Project showcase
 
 [Case studies and browser tests](https://github.com/gmovillanueva/portfolio/commit/7901511bbbbc3156bec2c76c7735c7d139ba1db209c54c0250bb229139a4cbe3)
 
 - [x] Provide a searchable GUI gallery, technology labels, links and matching CLI project listings.
 - [x] Publish the willos, billing and agent verification studies at stable `/projects/{slug}` URLs with decisions, checks, results and interactive examples. Link to public source where available.
-- [ ] Add accessible image galleries with original screenshots, captions and architecture diagrams where useful.
+- [x] Restore captioned original screenshots with accessible full-size links in the gallery and add interactive architecture diagrams to all three case studies.
 - [ ] Add archive filters by category, technology and language. Source review completed for the showcase. Included sharp_boids with credit to Craig Reynolds for the model and 2D_FEM_Solver as a mesh and discretization project. Revisit react_puzzles after the starter app changes and recolor_deep once it has source.
 - [x] Add featured filtering in `projects --featured`, project search in the command palette and case study links in `project <name>` and virtual README files.
 - [ ] Explore GitHub activity integration with caching and a fallback. Consider a technical blog or development journal.

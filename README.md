@@ -46,11 +46,21 @@ After editing src/resume.ts, skills or contact details, run `node scripts/resume
 - Try `man grep`, `find agents`, `grep python skills.txt`, `ls ~/experience` and `font 18`. Tab completes commands, arguments and paths. On mobile, tap Tab and select a suggestion.
 - Try `coffee`, `sl` or `matrix`. Escape and the Close button dismiss the effects. All file operations are simulated.
 
+## Architecture diagrams and billing benchmark
+
+Each case study has a keyboard-accessible diagram at `#architecture`. Select a node to follow its connections and read the explanation. The billing chart at `/projects/billing#benchmark` displays a recorded run. The database engine is a development dependency and stays out of the visitor’s download.
+
+With Node 24, run `npm ci` and `npm run benchmark`. No database server, credentials or employer data are needed. To replace the displayed measurements deliberately, run `npm run benchmark -- --write`, inspect src/billing-results.json, run the tests and rebuild.
+
+The script uses an in-memory PGlite instance. For each dataset it creates a fresh unindexed table with deterministic invoice amounts, JSONB documents and a stored generated region. Every fourth invoice matches. An independent JavaScript calculation checks the result count and total in cents for both queries. After two warmups per query, ten pairs run in alternating order. The chart reports median PostgreSQL execution time from `EXPLAIN (ANALYZE, TIMING OFF, FORMAT JSON)`. Results vary with host load and WebAssembly performance. This experiment isolates the warm scan and filter cost. It does not estimate cold storage reads, migration cost, production savings or end-to-end latency.
+
 ## Content
 
 Edit src/content.ts, src/projects.json and src/skills.json for the local content. Texas Precious Metals roles appear newest first. Dates and responsibilities are pending confirmation. When available, Contentful startDate, endDate and currentlyHere fields populate both the timeline and the virtual experience files.
 
-To include the original Contentful project images and previous experience, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before starting the server. Use the delivery token. Never commit credentials. The server reads the projects and experience content types from the original GUI space, revalidates hourly and uses local entries if unavailable. See src/content.server.ts for field mappings.
+The January 29, 2024 GUI snapshot supplies the [earlier roles](https://github.com/gmovillanueva/gui_portfolio/blob/87ea0d6e9ede53f5c35e79741fce75db88670b39/src/api/cache/contentful/experienceSanitized.json) and [project image references](https://github.com/gmovillanueva/gui_portfolio/blob/87ea0d6e9ede53f5c35e79741fce75db88670b39/src/api/cache/contentful/projectsSanitized.json). The original five files are in public/images/archive. The senior Lykkå role was current at the time of the snapshot, so only its start date is displayed. The snapshot predates the Texas Precious Metals entries.
+
+To refresh experience and images from Contentful, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before starting the server. Use the delivery token. Never commit credentials. The server reads the projects and experience content types from the original GUI space, revalidates hourly and uses local entries if unavailable. See src/content.server.ts for field mappings.
 
 The portrait, wing logo and favicon come from [gui_portfolio](https://github.com/gmovillanueva/gui_portfolio). The ASCII artwork, themes and local project and skill lists come from [terminal_portfolio](https://github.com/gmovillanueva/terminal_portfolio).
 
