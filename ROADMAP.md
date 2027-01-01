@@ -24,13 +24,13 @@ Check an item when the feature is in main and its behavior has been verified. Li
 
 - [x] Migrate from Next.js to TanStack Start, TanStack Router and Vite. Keep the layout mounted when switching between /gui and /cli and render the portfolio on the server.
 - [x] Use Zustand for the active theme, portrait, project filter and terminal session. Keep URL navigation in the router.
-- [x] Validate Contentful responses, saved sessions and URL inputs with Zod. Support shareable links such as /cli?command=neofetch and /gui?theme=laserwave. Only allow read-only commands from links.
+- [x] Validate saved sessions and URL inputs with Zod. Support shareable links such as /cli?command=neofetch and /gui?theme=laserwave. Only allow read-only commands from links.
 - [x] Compare the original Vite and Next.js apps with the combined app at `/projects/willos`. Cover routing, server rendering, image delivery and hosting trade-offs.
 
 Revisit Astro if the site becomes primarily static editorial content.
 
-- [x] Benchmark prerendered snapshots against server rendering. Keep SSR because static snapshots required regeneration after a simulated CMS edit.
-- [x] Evaluate TanStack Query. Keep the shared root loader and server caches while GitHub activity has one client consumer.
+- [x] [Prerender all 15 public pages](https://github.com/gmovillanueva/portfolio/commit/635288cb7dcac032122c2cf1556afd87be7827fc66ffb9ce0d9f149d9160c3db) during the build. Render query links on demand and compare both handlers in CI.
+- [x] Evaluate TanStack Query. Keep shared content modules and the GitHub activity cache while GitHub activity has one client consumer.
 - [x] Review Tailwind CSS v4, Motion, Biome and pnpm. Keep plain CSS, native transitions, Prettier and npm.
 - [x] Add [self-hosted Docker packaging](https://github.com/gmovillanueva/portfolio/commit/b7238d7798fcb5e97aa5f54138cc773bcb226d3bb9bbc69f70c5a878a0953d0c) and verify both modes and assets with no external network, a read-only filesystem and a non-root user.
 
@@ -39,8 +39,8 @@ Revisit Astro if the site becomes primarily static editorial content.
 ## 2. Content and career history
 
 - [x] Show Texas Precious Metals roles in both modes, with Senior Software Engineer above Software Engineer.
-- [x] Load projects and experience on the server with local fallback content.
-- [ ] Configure the Contentful delivery credentials outside Git. Compare live entries with the restored January 2024 snapshot of three earlier roles, two company logos and three screenshots.
+- [x] Share the same Git-tracked projects and experience across the GUI and willos.
+- [x] [Remove the external content service](https://github.com/gmovillanueva/portfolio/commit/635288cb7dcac032122c2cf1556afd87be7827fc66ffb9ce0d9f149d9160c3db) and its credentials from the app. Publish content changes by building and deploying the Git revision.
 - [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. The Lykkå Village senior end date and Texas Precious Metals dates are still unknown.
 - [x] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
 - [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
@@ -48,11 +48,11 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Extend the synthetic invoice demo at `/projects/billing#benchmark` with a reproducible PostgreSQL comparison, raw samples and independent correctness checks.
 - [x] Prepare the [five-minute billing talk](https://github.com/gmovillanueva/portfolio/commit/673d843461c88642bb88d147842e333d7bfd82293271f7166eaa3689e4be1ce5) at `/talk` with speaker notes and the synthetic benchmark. Run `talk` in willos.
 - [ ] Confirm the résumé content and employment dates with Will before production. The one-page version at `/resume` includes a PDF, a contact link and matching `resume` and `resume --download` commands.
-- [ ] Compare the local archive with all published Contentful entries and assets, then save any missing public content. [Fallback checks](https://github.com/gmovillanueva/portfolio/commit/a6b16c8db4df3a45c1418a03dbdf447a74b0aa7b711945cccfa3dc65a50a5d61) cover missing credentials, slow requests, partial outages, stale snapshots, recovery and failed CDN images.
+- [x] [Verify the checked-in archive](https://github.com/gmovillanueva/portfolio/commit/635288cb7dcac032122c2cf1556afd87be7827fc66ffb9ce0d9f149d9160c3db) against the known January 2024 snapshot. Tests cover all five roles, two archived logos, three project screenshots and the résumé PDF. Later edits outside Git remain unverified.
 
 - [ ] Consider a contact form backed by a server function with input validation, spam protection and accessible success and error states. Keep the direct email option.
 
-**Check** that a single content update appears in both interfaces and that a disconnected server still has useful projects and experience.
+**Check** that a single content update appears after a rebuild in both interfaces and that a disconnected server still has useful projects and experience.
 
 [Architecture diagrams, billing benchmark and archived experience](https://github.com/gmovillanueva/portfolio/commit/de87bdeee932dd20f5de2375aa9463445a9723938ffb07c6e01e26ec9074b84c)
 
@@ -101,11 +101,11 @@ Revisit Astro if the site becomes primarily static editorial content.
 [Responsive images, search metadata and tests](https://github.com/gmovillanueva/portfolio/commit/671afd0d14f5933d658d351185a117ad2802145e39cad834d9c851a5208a2048) · [GitHub Actions checks](https://github.com/gmovillanueva/portfolio/commit/7c89421262adcfbe577773a1b655d44b39da394b85e3280400473714556040e0)
 
 - [x] Add Chromium tests for desktop and mobile covering mode changes, portrait toggle, projects, experience, themes, terminal commands and reloads.
-- [x] Cover the original terminal banner and prompt focus in Chromium. Add Vitest coverage for parsing, filesystem traversal, theme mapping and CMS fallback. Configure type checks, tests and production builds in GitHub Actions.
+- [x] Cover the original terminal banner and prompt focus in Chromium. Add Vitest coverage for parsing, filesystem traversal, theme mapping and local content assets. Configure type checks, tests and production builds in GitHub Actions.
 - [ ] Finish the accessibility and device audit. [Automated checks](https://github.com/gmovillanueva/portfolio/commit/c89a7ce0b29fde305018d4a902c7431f627a2d5bd209aa027445ac7ac6957085) cover the panel and terminal flows in Chromium, Firefox and WebKit, including 320px layouts, keyboard focus, reduced motion and theme text contrast against base backgrounds. Check physical phones, screen readers, zoom, remaining touch targets and contrast on layered surfaces.
-- [x] Generate five responsive portrait variants, compare them with the original and request sized Contentful thumbnails. Verify live CMS images during deployment checks.
+- [x] Generate five responsive portrait variants, compare them with the original and verify local thumbnails and full-size links.
 - [x] Review image sizes, particles, fonts and route bundles. Group the particles into six animated layers, preload the regular font and add search metadata, a sitemap, canonical URLs and seven social cards.
-- [ ] Set up Vercel preview deployments and verify CMS configuration, résumé downloads and internal links before production.
+- [ ] Set up Vercel preview deployments and verify prerendered routes, dynamic links, résumé downloads and internal links before production.
 - [ ] Plan a reversible domain cutover. Preserve existing willnewton.tech links and redirect gui.willnewton.tech to /gui. Verify HTTPS, redirects and rollback before retiring any deployment.
 
 **Check** the release candidate against the original sites, record any remaining gaps here and verify both entry points after deployment.
