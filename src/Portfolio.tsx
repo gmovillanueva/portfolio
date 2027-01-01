@@ -87,7 +87,10 @@ export default function Portfolio() {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [cli, go]);
-  const style = themePalette(themes[theme]) as React.CSSProperties;
+  const style = {
+    ...themePalette(themes[theme]),
+    "--peach": theme === "laserwave" ? themes[theme].color_04 : "var(--gold)",
+  } as React.CSSProperties;
   return (
     <div className="os" style={style}>
       <div className="dust" aria-hidden="true">
@@ -148,16 +151,19 @@ export default function Portfolio() {
           <button
             className="keys"
             aria-label="Command menu"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Control+k Meta+k"
             onClick={() => palette.current?.showModal()}
           >
-            ⌘ K
+            <span className="shortcut">⌘ K</span>
+            <span className="menu-label">☰ Menu</span>
           </button>
           <div className="switch">
             <button aria-pressed={!cli} onClick={() => cli && go(false)}>
               ⊞ GUI
             </button>
             <button aria-pressed={cli} onClick={() => !cli && go(true)}>
-              &gt;_ CLI
+              <span className="terminal-icon" aria-hidden="true" /> CLI
             </button>
           </div>
         </div>

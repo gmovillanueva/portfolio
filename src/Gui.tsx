@@ -87,7 +87,7 @@ export default function Gui() {
       <div className="hero" id="top">
         <div className="intro">
           <div className="prompt">
-            <b>❯</b> whoami
+            <b>❯</b> whoami <span className="greeting"># Hello, I’m</span>
           </div>
           <h1>
             William
@@ -110,6 +110,7 @@ export default function Gui() {
           <a href={github}>GitHub ↗</a>
           <a href={linkedin}>LinkedIn ↗</a>
           <a href={"mailto:" + email}>Email ↗</a>
+          <Link to="/resume">Résumé ↗</Link>
           <span />
           <a href="#about">Scroll ↓</a>
         </div>

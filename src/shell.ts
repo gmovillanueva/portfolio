@@ -21,7 +21,7 @@ export const manual: Record<string, string> = {
   github: "github — Show Will’s GitHub profile.",
   gui: "gui [section] — Return to the GUI or jump to a section, e.g. gui projects.",
   theme:
-    "theme [set <name>] — List themes or select one, e.g. theme set laserwave.",
+    "theme [ls | info [name] | set <name>] — List palettes, inspect colors or select one.",
   clear: "clear — Clear the visible output. History stays available.",
   history: "history — List previous commands in this tab.",
   echo: "echo <text> — Repeat your words.",

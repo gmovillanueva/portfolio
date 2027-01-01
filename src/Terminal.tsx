@@ -29,6 +29,7 @@ import {
   type Portfolio,
 } from "./content";
 import { useShell, useWorkspace, setDraft } from "./store";
+import { mapThemeInfo } from "./themeInterface";
 import { themes } from "./allThemes";
 import { heroASCII, nameASCII, willosASCII } from "./ascii";
 import {
@@ -163,7 +164,8 @@ export default function Terminal({
       notes: notes.map((n) => n.id),
       man: commands,
       which: commands,
-      theme: ["set "],
+      theme: ["ls", "info ", "set "],
+      "theme info": Object.keys(themes),
       "theme set": Object.keys(themes),
       banner: ["name"],
     });
@@ -179,15 +181,15 @@ export default function Terminal({
       switch (cmd) {
         case "help":
           return (
-            commands.join("   ") +
-            "\n\nTab completes names and paths. ↑ ↓ recall history. Use man <command> for help. Try “coffee”."
+            commands.map((c) => manual[c]).join("\n") +
+            "\n\nTab completes names and paths. ↑ ↓ recall history. Ctrl+L clears output. Ctrl+C cancels a draft. Use man <command> for help. Try “coffee”."
           );
         case "about":
           return (
             heroASCII + "\nHello, fellow coffee drinker!\n" + files["about.txt"]
           );
         case "whoami":
-          return "guest — curious human with excellent taste in terminals.";
+          return "That is a good question. Who are you?\nguest — curious human with excellent taste in terminals.";
         case "uses":
           return usesText;
         case "sysinfo":
@@ -315,8 +317,8 @@ export default function Terminal({
                   "\n" +
                   (p.link || p.repo || ""),
               )
-              .join("\n") || "No matching projects.") +
-            "\nTry project <name> or projects --personal"
+              .join("\n\n") || "No matching projects.") +
+            "\n\nTry project <name> or projects --personal"
           );
         }
         case "project":
@@ -372,6 +374,18 @@ export default function Terminal({
         case "echo":
           return arg;
         case "theme": {
+          if (args[0] === "info") {
+            const selected = args[1] ?? theme;
+            if (!Object.hasOwn(themes, selected) || args.length > 2)
+              return manual.theme;
+            return Object.entries(mapThemeInfo(themes[selected]))
+              .map(([label, value]) => label.padEnd(13) + " " + value)
+              .join("\n");
+          }
+          if (arg === "ls")
+            return Object.entries(themes)
+              .map(([id, t]) => id.padEnd(22) + t.name)
+              .join("\n");
           const key = args[0] === "set" ? args[1] : arg;
           if (key && Object.hasOwn(themes, key)) {
             changeTheme(key);
@@ -380,7 +394,7 @@ export default function Terminal({
           return (
             "Current theme: " +
             theme +
-            "\nUse theme set <name>\n" +
+            "\nUse theme ls, theme info or theme set <name>\n" +
             Object.keys(themes).join("  ")
           );
         }
@@ -474,33 +488,51 @@ export default function Terminal({
     .map((l) => l.command === "sysinfo" || l.command === "neofetch")
     .lastIndexOf(true);
   return (
-    <div className="shell" style={{ fontSize: font }}>
-      <pre className="banner" role="img" aria-label="willos">
-        {willosASCII}
-      </pre>
-      <p>
-        Welcome to willos. Type <em>help</em> or choose a command.
+    <div
+      className="shell"
+      style={{ fontSize: font }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !window.getSelection()?.toString())
+          field.current?.focus();
+      }}
+    >
+      <div className="shell-intro">
+        <pre className="banner" role="img" aria-label="willos">
+          {willosASCII}
+        </pre>
+        <div className="identity">
+          <strong>William Newton</strong>
+          <span>Senior Software Engineer</span>
+          <small>
+            <span aria-hidden="true">●</span> {themes[theme].name} ·{" "}
+            {font ? font + "px" : "JetBrains Mono"}
+          </small>
+        </div>
+      </div>
+      <p className="welcome">
+        <em>A wild user has appeared!</em> Welcome to willos.
       </p>
-      <div className="tags">
-        {[
-          "help",
-          "about",
-          "sysinfo",
-          "uses",
-          "experience",
-          "notes",
-          "projects",
-          "activity",
-          "contact",
-          "resume",
-          "theme",
-          "snake",
-          "clear",
-          "gui",
-        ].map((c) => (
-          <button key={c} onClick={() => run(c, false, true)}>
-            {c}
-          </button>
+      <div className="launchers">
+        {(
+          [
+            ["Profile", ["about", "experience", "resume", "contact"]],
+            ["Work", ["projects", "diagrams", "journal", "activity"]],
+            ["Toolkit", ["uses", "notes", "sysinfo", "theme"]],
+            ["Shell", ["help", "clear", "snake", "gui"]],
+          ] as const
+        ).map(([label, items]) => (
+          <div role="group" aria-label={label} key={label}>
+            <span>{label}</span>
+            {items.map((c) => (
+              <button
+                key={c}
+                title={manual[c]}
+                onClick={() => run(c, false, true)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
         ))}
       </div>
       {(playing || game === "snake") && (
@@ -537,7 +569,11 @@ export default function Terminal({
                 )}
                 <pre
                   className={
-                    l.out === nameASCII || l.out === willosASCII ? "art" : ""
+                    l.out === nameASCII
+                      ? "art name-art"
+                      : l.out === willosASCII
+                        ? "art"
+                        : ""
                   }
                 >
                   {(l.out.startsWith(heroASCII)
@@ -552,6 +588,18 @@ export default function Terminal({
                         <a key={j} href={piece}>
                           {piece}
                         </a>
+                      ) : /^projects(?:\s|$)/.test(l.command) ? (
+                        <span key={j}>
+                          {piece
+                            .split(/^([a-z0-9-]+ — )/gm)
+                            .map((segment, index) =>
+                              index % 2 ? (
+                                <b key={index}>{segment}</b>
+                              ) : (
+                                segment
+                              ),
+                            )}
+                        </span>
                       ) : (
                         piece
                       ),
@@ -576,6 +624,7 @@ export default function Terminal({
           ref={field}
           value={draft}
           onChange={(e) => type(e.target.value)}
+          placeholder="Type help to start"
           maxLength={300}
           autoCapitalize="off"
           autoComplete="off"
@@ -584,6 +633,31 @@ export default function Terminal({
           aria-describedby="completion-hint"
           onKeyDown={(e) => {
             const f = e.currentTarget;
+            if (e.ctrlKey && !e.altKey && !e.shiftKey && !e.metaKey) {
+              if (e.key === "l") {
+                e.preventDefault();
+                dismiss();
+                save({ ...session, lines: [] });
+                return;
+              }
+              if (
+                e.key === "c" &&
+                draft &&
+                f.selectionStart === f.selectionEnd &&
+                !window.getSelection()?.toString()
+              ) {
+                e.preventDefault();
+                save({
+                  ...session,
+                  lines: [...lines, { command: "^C", path, out: "" }].slice(
+                    -50,
+                  ),
+                });
+                type("");
+                index.current = history.length;
+                return;
+              }
+            }
             if (e.key === "Tab" && f.value && !e.shiftKey && !choices.length) {
               if (autocomplete()) e.preventDefault();
             }

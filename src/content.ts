@@ -2,9 +2,9 @@ import local from "./projects.json";
 export { default as skills } from "./skills.json";
 
 export const intro =
-  "I build software for the people using it and the teams shipping it, from customer portals to AWS platforms and tools for verifying AI-generated code.";
+  "I build software for people on both sides of a release, from customer portals to AWS platforms and tools that check AI-generated code.";
 export const bio =
-  "I grew up in Texas taking electronics apart. I still like following a problem through every layer of a system. On a slow billing screen, that meant tracking a single filter from a React grid to the way PostgreSQL read an invoice.";
+  "I grew up in Texas taking electronics apart. In 2003, I started wondering how a computer knew what I was doing. I still like following a question through every layer of a system. On a slow billing screen, that meant tracking a single filter from a React grid to the way PostgreSQL read an invoice.";
 export const background =
   "I got here by way of Texas A&M, a startup and some freelance work. At Texas Precious Metals, I went from modernizing a storefront to building the platform we use to ship software. I’m also part of basdiacorp, where I helped build a modular harness for AI tools.";
 export const review =

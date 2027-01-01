@@ -19,7 +19,13 @@ test("Journal, talk controls, synthetic measurements and willos return paths", a
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(new URL("/gui#experience", base).href);
+    // The section breadcrumb is set after hydration and initial hash scrolling.
+    await page
+      .locator(".crumbs [aria-current]")
+      .getByText("experience")
+      .waitFor();
     await page.locator('#experience a[href="/journal"]').click();
+    await page.waitForURL("**/journal");
     await page.locator('a[href="/journal?entry=checkout"]').click();
     const body = await page.locator(".journal article p").first().innerText();
     const cli = page.locator(".switch button").last(),
