@@ -12,6 +12,20 @@ Run `npm test` with the app running on port 3000. Install the three browser engi
 
 The production server uses Node and Hono to serve Vite assets and pass requests to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
 
+## Self-host with Docker
+
+Use Docker with BuildKit. Run these commands from the repository root.
+
+```sh
+docker build -t portfolio:local .
+./scripts/check-container.sh portfolio:local
+docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:3000:3000 portfolio:local
+```
+
+Visit http://localhost:3000/gui or http://localhost:3000/cli. The optional check starts a disposable container with no external network and probes the HTML routes, sitemap, portrait and PDF from inside it. The image runs as the Node user and checks `/robots.txt` for readiness. Changing `PORT` requires updating the container side of the port mapping too.
+
+For a different canonical origin, pass `--build-arg VITE_SITE_URL=https://your-domain.example` to the build. To use Contentful, pass `--env-file .env.local` to the run command before the image name. Keep that file limited to runtime settings. The build context excludes environment files and Git history. For a corporate registry proxy, Docker supports `--build-arg HTTPS_PROXY` and the install step accepts a trusted public CA bundle via `--secret id=ca,src=/path/to/ca.pem`.
+
 ## Checks and release assets
 
 Run `npm run test:unit` for Vitest. The GitHub Actions workflow uses Node 24, installs locked dependencies, runs Vitest, builds and type-checks the application, then runs the browser and HTTP checks against the production server. It runs on pull requests and pushes to main with read-only repository access.
@@ -87,7 +101,7 @@ Edit src/content.ts, src/projects.json and src/skills.json for the local content
 
 The January 29, 2024 GUI snapshot supplies the [earlier roles](https://github.com/gmovillanueva/gui_portfolio/blob/87ea0d6e9ede53f5c35e79741fce75db88670b39/src/api/cache/contentful/experienceSanitized.json) and [project image references](https://github.com/gmovillanueva/gui_portfolio/blob/87ea0d6e9ede53f5c35e79741fce75db88670b39/src/api/cache/contentful/projectsSanitized.json). The original five files are in public/images/archive. The senior Lykkå role was current at the time of the snapshot, so only its start date is displayed. The snapshot predates the Texas Precious Metals entries.
 
-To refresh experience and images from Contentful, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before starting the server. Use the delivery token. Never commit credentials. The server reads the projects and experience content types from the original GUI space, revalidates hourly and uses local entries if unavailable. See src/content.server.ts for field mappings.
+To refresh experience and images from Contentful, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before starting the server. Use the delivery token. Never commit credentials. Projects and experience refresh independently each hour. After an error, the server keeps the last usable collection in memory and retries on the next request after one minute. A successful empty response removes CMS-only entries. A cold start without Contentful uses the checked-in archive. Remote logos and screenshots that fail to load use a matching local image when available. CMS-only assets still need to be archived manually to survive a cold start offline. See src/content.server.ts for field mappings.
 
 The portrait, wing logo and favicon come from [gui_portfolio](https://github.com/gmovillanueva/gui_portfolio). The ASCII artwork, themes and local project and skill lists come from [terminal_portfolio](https://github.com/gmovillanueva/terminal_portfolio).
 
