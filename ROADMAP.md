@@ -32,7 +32,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [ ] Benchmark build-time prerendering for public pages against server rendering. Verify that any static pages stay current after CMS changes.
 - [ ] Evaluate TanStack Query if several features need shared client-side data fetching. Keep the existing server cache for the current portfolio feed.
 - [ ] Review optional tooling separately. Compare Tailwind CSS v4 with the current plain CSS, Motion with native transitions, Biome with Prettier, and pnpm with npm. Record decisions before changing tools or lockfiles.
-- [ ] Consider Docker packaging for a self-hosted deployment alongside the Vercel option.
+- [x] Add [self-hosted Docker packaging](https://github.com/gmovillanueva/portfolio/commit/b7238d7798fcb5e97aa5f54138cc773bcb226d3bb9bbc69f70c5a878a0953d0c) and verify both modes and assets with no external network, a read-only filesystem and a non-root user.
 
 ## 2. Content and career history
 
@@ -46,7 +46,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Extend the synthetic invoice demo at `/projects/billing#benchmark` with a reproducible PostgreSQL comparison, raw samples and independent correctness checks.
 - [x] Prepare the [five-minute billing talk](https://github.com/gmovillanueva/portfolio/commit/673d843461c88642bb88d147842e333d7bfd82293271f7166eaa3689e4be1ce5) at `/talk` with speaker notes and the synthetic benchmark. Run `talk` in willos.
 - [ ] Confirm the résumé content and employment dates with Will before production. The one-page version at `/resume` includes a PDF, a contact link and matching `resume` and `resume --download` commands.
-- [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
+- [ ] Compare the local archive with all published Contentful entries and assets, then save any missing public content. [Fallback checks](https://github.com/gmovillanueva/portfolio/commit/a6b16c8db4df3a45c1418a03dbdf447a74b0aa7b711945cccfa3dc65a50a5d61) cover missing credentials, slow requests, partial outages, stale snapshots, recovery and failed CDN images.
 
 - [ ] Consider a contact form backed by a server function with input validation, spam protection and accessible success and error states. Keep the direct email option.
 
