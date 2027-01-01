@@ -44,7 +44,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
 - [x] Show current learning and development tools at `/uses`, personal projects at `/gui#personal` and live willos session information via `sysinfo` or `neofetch`. Keep the main toolbox short.
 - [x] Extend the synthetic invoice demo at `/projects/billing#benchmark` with a reproducible PostgreSQL comparison, raw samples and independent correctness checks.
-- [ ] Prepare the proposed talk on the billing investigation using the synthetic benchmark.
+- [x] Prepare the [five-minute billing talk](https://github.com/gmovillanueva/portfolio/commit/673d843461c88642bb88d147842e333d7bfd82293271f7166eaa3689e4be1ce5) at `/talk` with speaker notes and the synthetic benchmark. Run `talk` in willos.
 - [ ] Confirm the résumé content and employment dates with Will before production. The one-page version at `/resume` includes a PDF, a contact link and matching `resume` and `resume --download` commands.
 - [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
 
@@ -64,7 +64,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Combine category, technology and language filters with project search and share selections between the GUI and willos. Source review completed for the showcase. Included sharp_boids with credit to Craig Reynolds for the model and 2D_FEM_Solver as a mesh and discretization project. Revisit react_puzzles after the starter app changes and recolor_deep once it has source.
 - [x] Add featured filtering in `projects --featured`, project search in the command palette and case study links in `project <name>` and virtual README files.
 - [x] Show public GitHub activity in the GUI and willos with cached results, failure recovery and labeled fallback commits.
-- [ ] Consider a technical blog or development journal.
+- [x] Add an [engineering journal](https://github.com/gmovillanueva/portfolio/commit/673d843461c88642bb88d147842e333d7bfd82293271f7166eaa3689e4be1ce5) at `/journal` and share entries with the willos `journal` command.
 
 **Check** that adding one project populates the gallery, archive, case study, palette, terminal and virtual filesystem without duplicate data entry.
 
