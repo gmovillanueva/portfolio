@@ -285,7 +285,7 @@ body:has(.window-panel dialog[open]) {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-.os :is(a, button, summary, input, select) {
+main :is(a, button, summary, input, select) {
   scroll-margin-top: 145px;
 }
 .window-panel button:focus-visible {
