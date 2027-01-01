@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { imageProps } from "./images";
 import { Activity } from "./Activity";
 import { choices, matches, keys, defaultFilters } from "./archive";
@@ -7,6 +8,8 @@ import { studies } from "./studies";
 import { Link, getRouteApi } from "@tanstack/react-router";
 import { Portrait } from "./Portrait";
 import {
+  fallback,
+  slug,
   background,
   bio,
   email,
@@ -23,6 +26,48 @@ import { usePreferences, useWorkspace, setExpanded } from "./store";
 export default function Gui() {
   const data = getRouteApi("__root__").useLoaderData();
   const { go } = useMode();
+  const [failed, setFailed] = useState<string[]>([]);
+  function recover(url: string) {
+    return (img: HTMLImageElement | null) => {
+      if (img?.complete && !img.naturalWidth)
+        setFailed((old) => (old.includes(url) ? old : [...old, url]));
+    };
+  }
+  function imageHandlers(url: string) {
+    const check = recover(url);
+    return {
+      ref: check,
+      onError: (e: React.SyntheticEvent<HTMLImageElement>) =>
+        check(e.currentTarget),
+    };
+  }
+  const jobs = data.jobs.map((j) =>
+    j.image && failed.includes(j.image)
+      ? {
+          ...j,
+          image: fallback.jobs.find(
+            (local) =>
+              local.company === j.company &&
+              local.title === j.title &&
+              local.image &&
+              !failed.includes(local.image),
+          )?.image,
+        }
+      : j,
+  );
+  const gallery = data.projects.map((p) =>
+    p.image && failed.includes(p.image)
+      ? {
+          ...p,
+          image: fallback.projects.find(
+            (local) =>
+              slug(local.name) === slug(p.name) &&
+              local.image &&
+              !failed.includes(local.image),
+          )?.image,
+        }
+      : p,
+  );
   const expanded = useWorkspace((s) => s.expanded);
   function disclosure(id: string) {
     return {
@@ -34,7 +79,7 @@ export default function Gui() {
   const { query, search, filters } = usePreferences();
   const options = choices([...studies, ...data.projects]);
   const featured = studies.filter((p) => matches(p, filters, query));
-  const projects = data.projects.filter((p) => matches(p, filters, query));
+  const projects = gallery.filter((p) => matches(p, filters, query));
   const count = featured.length + projects.length;
   const total = studies.length + data.projects.length;
   return (
@@ -95,7 +140,7 @@ export default function Gui() {
           <em>02.</em> Experience
         </h2>
         <div className="timeline">
-          {data.jobs.map((j, i) => {
+          {jobs.map((j, i) => {
             const key = j.company + j.title;
             const promoted =
               data.jobs[i + 1]?.company === j.company &&
@@ -114,6 +159,7 @@ export default function Gui() {
                     {j.image && (
                       <img
                         loading="lazy"
+                        {...imageHandlers(j.image)}
                         {...imageProps(j.image, "company")}
                         width={44}
                         height={44}
@@ -258,6 +304,7 @@ export default function Gui() {
                         >
                           <img
                             loading="lazy"
+                            {...imageHandlers(p.image)}
                             {...imageProps(p.image, "project")}
                             alt={p.caption ?? p.name}
                             width={1200}
