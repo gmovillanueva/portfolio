@@ -2,19 +2,34 @@ import local from "./projects.json";
 export { default as skills } from "./skills.json";
 
 export const intro =
-  "I build software from the React interface down to the PostgreSQL query, and I design the AWS infrastructure that keeps it running.";
+  "I build software for the people using it and the teams shipping it, from customer portals to AWS platforms and tools for verifying AI-generated code.";
 export const bio =
   "I grew up in Texas taking electronics apart. I still like following a problem through every layer of a system. On a slow billing screen, that meant tracking a single filter from a React grid to the way PostgreSQL read an invoice.";
 export const background =
-  "My path has taken me through university work, startup work and freelancing to senior engineering at Texas Precious Metals. I’m also part of basdiacorp, where I helped build a modular harness for AI tools.";
+  "I got here by way of Texas A&M, a startup and some freelance work. At Texas Precious Metals, I went from modernizing a storefront to building the platform we use to ship software. I’m also part of basdiacorp, where I helped build a modular harness for AI tools.";
 export const review =
-  "One question I bring to a design review is what happens when a request succeeds but the reply never arrives. For a payment, the answer determines what the operator sees, when a retry is safe and what evidence we need to reconcile the two systems.";
+  "In planning meetings, I ask what could go wrong even if the code change is tiny. A retry might take a line of code. Deciding what to show someone who clicked “Pay” and never got an answer takes a conversation with accounting.";
 
 export const notes = [
   {
     id: "billing",
     title: "Tracing a slow billing query",
     text: "I traced a filter through React, FastAPI and PostgreSQL. Even with the grid rendering only visible rows, the summary still read large invoice documents. I moved the filter value into a dedicated column and checked the migration against the original calculation.",
+  },
+  {
+    id: "releases",
+    title: "What did we actually deploy?",
+    text: "A release tag is easy to read, but someone can move it. I kept the tag for people and passed the image digest to the deployment workflow. That gives a reviewer a way to trace a running container back to the exact build we tested.",
+  },
+  {
+    id: "integration",
+    title: "What does “payment attempted” tell us?",
+    text: "I introduced a shared vocabulary for planning, code and documentation. An invoice records what someone owes. A payment attempt records what we tried. If the request times out, we still need evidence of the outcome before we decide whether to try again.",
+  },
+  {
+    id: "storefront",
+    title: "Building against an older GraphQL server",
+    text: "I moved storefront schema generation into CI and taught the build to recognize when an older server didn’t support a field in the schema query. Only that error triggers a simpler query. A missing schema still stops the build.",
   },
   {
     id: "workers",
@@ -63,13 +78,13 @@ export const fallback: Portfolio = {
       title: "Senior Software Engineer",
       company: "Texas Precious Metals",
       detail:
-        "I write architecture decisions, review changes across services and plan production rollouts. One example is a database connection budget that accounts for both generations of workers during a deployment.",
+        "I built a multi-account AWS platform and standardized releases across applications. I also wrote our SOC 2 system description, established common practices for incident response and Datadog monitoring, and mentored engineers through design reviews and sprint retrospectives.",
     },
     {
       title: "Software Engineer",
       company: "Texas Precious Metals",
       detail:
-        "My work at Texas Precious Metals spans React interfaces, Python APIs and PostgreSQL. I followed billing requests across those layers to isolate expensive reads and verify that changes preserved invoice totals.",
+        "I helped architect the move to a headless Magento storefront and modernized a Django and Next.js customer portal. I also consolidated the deployment pipelines for a legacy PHP application and changed its migration runner to reuse a single database connection.",
     },
     {
       company: "Lykkå Village",

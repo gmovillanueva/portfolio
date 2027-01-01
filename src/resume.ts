@@ -8,12 +8,13 @@ export const roles = fallback.jobs
   .reverse()
   .join(" → ");
 export const summary =
-  "I build full-stack applications and the infrastructure they run on. I specialize in PostgreSQL performance, background processing and release engineering across distributed services.";
+  "I build cloud platforms and business applications. My work spans modernizing storefronts, designing APIs and giving teams a reliable way to release software on AWS.";
 export const highlights = [
-  "Reduced cold reads on a PostgreSQL billing query by moving a filter out of large JSON documents. Updated ingestion, backfilled existing data in batches and verified every migrated value against the original expression.",
-  "Redesigned database connection management for background workers. Defined pool ownership and capacity limits for overlapping deployments, then verified available headroom during a production rollout.",
-  "Built a reusable Terraform module to schedule AWS ECS services in development and test environments. Added deployment holds and timed overrides so engineers could extend a session safely.",
-  "Authored architecture decisions on resource ownership and retry handling. Connected financial precision rules to regression tests so reviewers can trace a requirement to the code that enforces it.",
+  "Built a multi-account AWS organization with Terraform and Atmos. Standardized ECS deployments across repositories so teams could release and roll back independently.",
+  "Built a Python integration platform with shared retry and audit handling. Enforced domain boundaries with automated import checks.",
+  "Reduced manual card entry for accounting by building a monthly billing platform with batch review and stored payment methods. Tuned PostgreSQL queries while preserving invoice totals.",
+  "Helped architect a headless Magento storefront and added GraphQL compatibility tests for older servers. Modernized a Django and Next.js customer portal.",
+  "Mentored engineers, introduced sprint retrospectives and standardized incident response and monitoring. Wrote the SOC 2 system description.",
 ];
 export const builds = [
   [

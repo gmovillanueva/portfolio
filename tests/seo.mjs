@@ -24,6 +24,8 @@ test("Crawler files, canonical routes and share cards agree on the server", asyn
     "/uses",
     "/projects/billing",
     "/projects/agents",
+    "/projects/integration",
+    "/projects/releases",
     "/projects/willos",
   ];
   assert.deepEqual(urls.sort(), paths.map((p) => origin + p).sort());

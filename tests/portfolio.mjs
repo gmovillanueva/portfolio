@@ -90,8 +90,19 @@ for (const width of [1440, 390])
       );
       await run("projects --featured");
       const featured = log.locator("pre").last();
-      assert.equal(await featured.getByRole("link").count(), 3);
+      assert.equal(await featured.getByRole("link").count(), 5);
       assert.doesNotMatch(await featured.innerText(), /Capyba/i);
+      for (const id of ["integration", "releases"]) {
+        await run("project " + id);
+        assert.equal(
+          await log
+            .locator("pre")
+            .last()
+            .getByRole("link")
+            .getAttribute("href"),
+          "/projects/" + id,
+        );
+      }
       await run("project billing");
       assert.equal(
         await log.locator("pre").last().getByRole("link").getAttribute("href"),

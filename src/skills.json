@@ -1,6 +1,12 @@
 {
-  "Interfaces": ["TypeScript", "React", "TanStack"],
-  "APIs & data": ["Python", "FastAPI", "Node.js", "PostgreSQL"],
-  "Infrastructure": ["AWS ECS", "Terraform", "Docker", "OpenTelemetry"],
-  "Testing": ["pytest", "Playwright", "GitHub Actions"]
+  "Interfaces": ["TypeScript", "React", "Next.js", "TanStack", "GraphQL"],
+  "APIs & data": ["Python", "FastAPI", "Django", "Node.js", "PostgreSQL"],
+  "Infrastructure": ["AWS ECS", "Terraform", "Atmos", "Docker"],
+  "Delivery & monitoring": [
+    "pytest",
+    "Playwright",
+    "GitHub Actions",
+    "Datadog",
+    "OpenTelemetry"
+  ]
 }

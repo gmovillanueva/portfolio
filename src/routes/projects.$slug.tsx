@@ -49,7 +49,7 @@ function Study() {
         </>
       ) : study.id === "agents" ? (
         <Contract />
-      ) : (
+      ) : study.id === "willos" ? (
         <div className="experiment">
           <h2>Try the round trip</h2>
           <p>
@@ -62,7 +62,7 @@ function Study() {
           </Link>{" "}
           · <a href={study.repo}>View source ↗</a>
         </div>
-      )}
+      ) : null}
       <div className="more">
         <h2>More case studies</h2>
         {studies

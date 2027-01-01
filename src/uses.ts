@@ -16,8 +16,8 @@ export const tools = [
   ],
   [
     "Infrastructure",
-    "Terraform · AWS ECS · Docker",
-    "Before a rollout I budget database connections for the period when two versions of the service are running. Then I compare the estimate with live sessions.",
+    "Terraform · Atmos · AWS ECS",
+    "I use Atmos to give a service a common definition across environments. When I review a Terraform plan, I look for what needs to vary, like capacity, and what should stay consistent, like ownership tags.",
   ],
   [
     "Observability",
@@ -31,7 +31,7 @@ export const tools = [
   ],
 ];
 export const learning =
-  "I’m exploring how to verify work from coding agents when a change spans repositories. The question I keep coming back to is which checks need both applications running together.";
+  "I’m testing when an extra review step helps with coding agents. For a small, self-contained task I’m trying a single session. When a change crosses an API boundary, I want an independent check that runs the client against the proposed API.";
 export const usesText = [
   ...tools.map(([area, stack, detail]) => area + " · " + stack + "\n" + detail),
   learning,

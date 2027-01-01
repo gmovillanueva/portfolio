@@ -2,6 +2,48 @@ import { useState } from "react";
 type NodeInfo = [label: string, detail: string];
 type Flow = { title: string; nodes: [NodeInfo, NodeInfo, NodeInfo, NodeInfo] };
 const flows: Record<string, Flow> = {
+  releases: {
+    title: "What has to be ready for a release?",
+    nodes: [
+      [
+        "New service",
+        "Imagine launching a small inventory app. The team needs a reachable service and a tested build.",
+      ],
+      [
+        "Infrastructure",
+        "Serve a basic health response first. Can the load balancer reach it at the expected address?",
+      ],
+      [
+        "Application",
+        "Run the inventory tests and record the image digest. A tag can move between testing and deployment.",
+      ],
+      [
+        "Release",
+        "Deploy the verified image to the working target. Check service health and keep the previous digest available for rollback.",
+      ],
+    ],
+  },
+  integration: {
+    title: "Who decides whether to retry?",
+    nodes: [
+      [
+        "Lost response",
+        "Imagine a ticket booking that times out. The seat may already be yours.",
+      ],
+      [
+        "Shared worker",
+        "Keep a record of the attempt and its retry key. The worker can track elapsed time and enforce a retry budget.",
+      ],
+      [
+        "Booking rules",
+        "The booking code knows how to ask the venue whether a seat was reserved and what counts as a final answer.",
+      ],
+      [
+        "Next action",
+        "Show a confirmed reservation when the venue finds it. If the answer is still unknown, keep the booking pending while checking its status.",
+      ],
+    ],
+  },
   billing: {
     title: "One filter, two scopes",
     nodes: [

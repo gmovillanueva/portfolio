@@ -21,6 +21,42 @@ export const studies = [
       "Both interfaces now read the same project data. Visitors can return to a draft after switching modes and recover their history after a reload.",
   },
   {
+    id: "releases",
+    name: "Releases",
+    title: "Who owns the first deploy?",
+    description:
+      "I built a multi-account AWS platform and gave application teams control over releases and rollbacks.",
+    tech: ["AWS", "ECS", "Terraform", "Atmos", "GitHub Actions"],
+    problem:
+      "An empty ECS service poses a chicken-and-egg problem. The application team needs a working deployment target. The infrastructure team needs a running container to prove that traffic can reach it. I had to decide where one team’s job ended and the other’s began.",
+    decision:
+      "I built the AWS organization from scratch with Terraform and Atmos. I used a minimal image to get each service on its feet. Once I could reach it, the application pipeline took over image selection. Teams kept their own tests and release triggers while sharing the deployment workflow.",
+    tradeoff:
+      "A shared workflow gives a bad default a long reach. I made safeguards for services that can only run one instance at a time opt-in. Each team could choose the rollout behavior its application needed.",
+    check:
+      "I checked DNS, load balancing and health checks with the bootstrap image. For application releases, I verified the image digest and checked the exit code of the container running the migration. A task can start successfully and still fail its job.",
+    result:
+      "Teams can promote a tested image or roll back to a previous one without an infrastructure change. Terraform still manages the resources the application runs on.",
+  },
+  {
+    id: "integration",
+    name: "Integration",
+    title: "Keeping business rules in one place",
+    description:
+      "I built a Python integration platform and turned the boundaries between business domains into automated checks.",
+    tech: ["Python", "FastAPI", "Domain-driven design"],
+    problem:
+      "A customer portal and a background job can ask the same business question. If each implements the answer, the rules drift. I wanted a single place to change a rule while keeping related writes in one database transaction.",
+    decision:
+      "I chose a modular monolith. Each domain publishes a small API and keeps the implementation private. I separated the mechanics of retrying work from the business decision about whether it’s safe to try again.",
+    tradeoff:
+      "Keeping the code together simplifies transactions, but every domain shares a release schedule and a database connection budget. It also makes reaching into a neighboring package as easy as adding an import.",
+    check:
+      "I wrote import checks to enforce those boundaries. For example, a reusable worker can know how to record an attempt. If it imports a payment rule to decide what that attempt means, the check fails.",
+    result:
+      "Teams could reuse the same operations across applications. When I updated the customer portal, the browser could submit a registration in one request and show its status while the server coordinated the work.",
+  },
+  {
     id: "billing",
     name: "Billing",
     title: "Reducing database reads in a billing queue",
@@ -28,7 +64,7 @@ export const studies = [
       "I traced the cost of a filtered total to a single field inside an invoice document.",
     tech: ["React", "FastAPI", "PostgreSQL", "SQL"],
     problem:
-      "Finance staff needed a page of invoices and totals for the full filtered set. The React grid sometimes mounted every row because its parent had no fixed height. Bounding the viewport fixed that rendering problem, but the total still took too long.",
+      "I built a monthly billing platform so accounting could review eligible invoices in batches and use stored payment methods. That cut manual card entry. Staff still needed to see the total for every matching invoice while paging through the list. The React grid sometimes mounted every row because its parent had no fixed height. Bounding the viewport fixed that rendering problem, but the total still took too long.",
     decision:
       "I followed the FastAPI request into PostgreSQL and compared execution plans with buffer counts. A covering index barely changed cold reads. The database still had to unpack large documents to evaluate a filter. I added a dedicated column, updated the import path and backfilled existing rows in batches.",
     tradeoff:
@@ -36,7 +72,7 @@ export const studies = [
     check:
       "I compared every backfilled value with the original expression and kept the previous summary calculation as a reference. I deliberately omitted an outcome to confirm the tests caught it. The demo below illustrates a related failure with synthetic invoices.",
     result:
-      "The migrated query read fewer database pages and returned the same totals in the benchmark. The measurement covers SQL execution. Browser rendering and operator time would need separate measurements.",
+      "I kept document reads for the visible page and used the new column for the full total. The separate synthetic benchmark below measures the SQL trade-off. It doesn’t measure time saved by accounting.",
   },
   {
     id: "agents",
@@ -52,7 +88,7 @@ export const studies = [
     tradeoff:
       "Coordinating two working copies adds setup and review time. I reserve that work for changes that cross a service boundary. A change confined to one component can use its local checks.",
     check:
-      "I ran a compatible pair, removed a required field and repeated the check. I also replayed the regression suite independently. When an early run stopped at a permission prompt, I marked it incomplete and repeated it from a clean start.",
+      "I ran a compatible pair, removed a required field and repeated the check. I independently replayed 52 regression cases on the synthetic prototype and checked that each worker had read its own instructions. When an early run stopped at a permission prompt, I marked it incomplete and repeated it from a clean start.",
     result:
       "The paired check exposed the missing field even when the isolated tests passed. The prototype demonstrated contract verification across repositories. Its effect on delivery time remains unmeasured.",
   },

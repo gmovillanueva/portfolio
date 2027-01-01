@@ -40,7 +40,13 @@ test("Architecture diagrams, benchmark controls and recovered career history", a
     page.setDefaultTimeout(15000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    for (const slug of ["billing", "agents", "willos"]) {
+    for (const slug of [
+      "billing",
+      "agents",
+      "willos",
+      "integration",
+      "releases",
+    ]) {
       await page.goto(
         new URL("/projects/" + slug + "#architecture", base).href,
       );
