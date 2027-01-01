@@ -89,6 +89,10 @@ See the [original portfolio comparison](docs/comparison/README.md) for desktop a
 - Try `man grep`, `find agents`, `grep python skills.txt`, `ls ~/experience` and `font 18`. Tab completes commands, arguments and paths. On mobile, tap Tab and select a suggestion.
 - Try `coffee`, `sl` or `matrix`. Escape and the Close button dismiss the effects. All file operations are simulated.
 
+## Rendering benchmark
+
+Run `npm run build` and `npm run benchmark:render` to compare server responses with static snapshots and test a simulated CMS update. See [measurements and framework decisions](docs/framework.md).
+
 ## Architecture diagrams and billing benchmark
 
 Each case study has a keyboard-accessible diagram at `#architecture`. Select a node to follow its connections and read the explanation. The billing chart at `/projects/billing#benchmark` displays a recorded run. The database engine is a development dependency and stays out of the visitor’s download.
