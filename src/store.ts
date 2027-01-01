@@ -1,3 +1,4 @@
+import { defaultFilters, type Filters } from "./archive";
 import { create } from "zustand";
 import { z } from "zod";
 import { themes, DEFAULT_THEME } from "./allThemes";
@@ -9,6 +10,7 @@ type Preferences = {
   changeTheme: (name: string) => void;
   ascii: boolean;
   toggle: (value: boolean) => void;
+  filters: Filters;
   query: string;
   search: (value: string) => void;
 };
@@ -21,6 +23,7 @@ export const usePreferences = create<Preferences>((set) => ({
   },
   ascii: false,
   toggle: (ascii) => set({ ascii }),
+  filters: defaultFilters,
   query: "",
   search: (query) => set({ query }),
 }));

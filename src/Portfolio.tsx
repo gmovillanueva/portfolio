@@ -1,3 +1,4 @@
+import { defaultFilters } from "./archive";
 import { ModeScan } from "./Portrait";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { studies } from "./studies";
@@ -203,7 +204,10 @@ export default function Portfolio() {
                 key={p.name}
                 className="item"
                 onClick={() => {
-                  usePreferences.getState().search(p.name);
+                  usePreferences.setState({
+                    query: p.name,
+                    filters: defaultFilters,
+                  });
                   palette.current?.close();
                   go(false, "projects");
                 }}

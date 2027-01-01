@@ -1,3 +1,12 @@
+import { Activity } from "./Activity";
+import {
+  choices as archiveChoices,
+  keys,
+  matches,
+  parseFilters,
+  token,
+} from "./archive";
+import { usePreferences } from "./store";
 import { SystemInfo } from "./SystemInfo";
 import { usesText } from "./uses";
 import { resumeText } from "./resume";
@@ -104,6 +113,7 @@ export default function Terminal({
     ...studies.map((s) => ({ ...s, link: studyPath(s.id) })),
     ...data.projects,
   ];
+  const options = archiveChoices(projects);
   const names = projects.map((p) => slug(p.name));
   projects.forEach((p, i) => {
     files["projects/" + names[i] + "/README.md"] = [
@@ -129,7 +139,16 @@ export default function Terminal({
       gui: [...sections],
       open: [...sections],
       project: names,
-      projects: ["--featured", "--personal"],
+      projects: [
+        "--featured",
+        "--personal",
+        "--category ",
+        "--tech ",
+        "--language ",
+      ],
+      "projects --category": options.category.map(token),
+      "projects --tech": options.technology.map(token),
+      "projects --language": options.language.map(token),
       resume: ["--download"],
       notes: notes.map((n) => n.id),
       man: commands,
@@ -237,14 +256,25 @@ export default function Terminal({
         }
         case "github":
           return github;
-        case "projects":
+        case "activity":
+          return github;
+        case "projects": {
+          const stored = usePreferences.getState();
+          const filters =
+            automatic && !arg ? stored.filters : parseFilters(args, options);
+          if (!filters) return manual.projects;
+          const query = automatic && !arg ? stored.query : "";
+          if (!automatic) usePreferences.setState({ filters, query });
+          const visible = projects.filter((p) => matches(p, filters, query));
+          const description = [query, ...keys.map((k) => filters[k])]
+            .filter(Boolean)
+            .join(" · ");
+          const heading = description
+            ? description + " (" + visible.length + ")\n"
+            : "";
           return (
-            (arg === "--featured"
-              ? projects.slice(0, studies.length)
-              : arg === "--personal"
-                ? data.projects.filter((p) => p.personal)
-                : projects
-            )
+            heading +
+            (visible
               .map(
                 (p) =>
                   slug(p.name) +
@@ -253,8 +283,10 @@ export default function Terminal({
                   "\n" +
                   (p.link || p.repo || ""),
               )
-              .join("\n") + "\nTry project <name> or projects --personal"
+              .join("\n") || "No matching projects.") +
+            "\nTry project <name> or projects --personal"
           );
+        }
         case "project":
           return (
             files["projects/" + slug(arg) + "/README.md"] ??
@@ -359,6 +391,8 @@ export default function Terminal({
             : "Command not found. Try help.";
       }
     }
+    if (!automatic && cmd === "activity")
+      useWorkspace.setState({ spot: { section: "activity", y: 0 } });
     if (!automatic && sections.some((s) => s === cmd))
       useWorkspace.setState({ spot: { section: cmd, y: 0 } });
     if (!automatic && !arg && (cmd === "uses" || cmd === "resume"))
@@ -382,9 +416,16 @@ export default function Terminal({
   useEffect(() => {
     if (!ready || handled.current === initialCommand) return;
     handled.current = initialCommand;
-    if (initialCommand && lines.at(-1)?.command !== initialCommand)
+    if (
+      initialCommand &&
+      (initialCommand === "projects" ||
+        lines.at(-1)?.command !== initialCommand)
+    )
       run(initialCommand, true);
   }, [ready, initialCommand]);
+  const activity = lines
+    .map((l) => l.command.split(/\s+/)[0] === "activity")
+    .lastIndexOf(true);
   const panel = lines
     .map((l) => l.command === "sysinfo" || l.command === "neofetch")
     .lastIndexOf(true);
@@ -405,6 +446,7 @@ export default function Terminal({
           "experience",
           "notes",
           "projects",
+          "activity",
           "contact",
           "resume",
           "theme",
@@ -435,7 +477,9 @@ export default function Terminal({
             <strong>will@willos {l.path} ❯ </strong>
             <span className="token">{l.command.split(" ")[0]}</span>
             {l.command.slice(l.command.split(" ")[0].length)}
-            {i === panel ? (
+            {i === activity ? (
+              <Activity />
+            ) : i === panel ? (
               <SystemInfo theme={theme} path={path} font={font} />
             ) : (
               <>

@@ -16,6 +16,7 @@ const readOnly = z.enum([
   "contact",
   "resume",
   "github",
+  "activity",
   "banner",
   "whoami",
   "neofetch",

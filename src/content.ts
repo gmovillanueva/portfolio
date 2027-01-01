@@ -42,6 +42,7 @@ export type Portfolio = {
     description: string;
     tech: string[];
     personal?: boolean;
+    category?: string;
     caption?: string;
     repo?: string;
     image?: string;

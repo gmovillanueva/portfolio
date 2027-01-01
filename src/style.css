@@ -1644,3 +1644,118 @@ dialog.snake {
     margin-right: 10px;
   }
 }
+
+.archive-tools {
+  display: grid;
+  grid-template-columns: 1.65fr repeat(3, 1fr);
+  gap: 14px;
+}
+.archive-tools label {
+  min-width: 0;
+  color: var(--mint);
+  font-size: 13px;
+}
+.archive-tools :is(input, select) {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 46px;
+  margin-top: 6px;
+  padding: 0 12px;
+  color: var(--fg);
+  font-size: 14px;
+  background: var(--bg);
+}
+.archive-status,
+.activity-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.archive-status {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.archive-status button {
+  border: 0;
+  padding: 9px 0;
+  color: var(--gold);
+}
+.archive-status button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.activity {
+  margin: 46px 0 0;
+  scroll-margin-top: 150px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: clamp(16px, 3vw, 30px);
+  overflow-wrap: anywhere;
+  background: var(--panel);
+}
+.shell .activity {
+  margin: 12px 0 22px;
+}
+.activity-title a {
+  color: var(--gold);
+  font-size: 14px;
+}
+.activity small,
+.activity time {
+  color: var(--muted);
+  font-size: 12px;
+}
+.activity ul {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.activity li a {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.activity li strong {
+  color: var(--mint);
+  font-weight: 400;
+}
+.activity li a:hover strong,
+.activity-title a:hover {
+  text-decoration: underline;
+}
+.activity time {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .archive-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .archive-tools label:first-child {
+    grid-column: 1/-1;
+  }
+  .activity li a {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+@media (max-width: 600px) {
+  .archive-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .archive-tools label:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .archive-tools :is(input, select) {
+    font-size: 16px;
+    padding: 0 6px;
+  }
+}

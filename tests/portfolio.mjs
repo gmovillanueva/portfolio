@@ -106,6 +106,11 @@ for (const width of [1440, 390])
       await run("theme set dayTTF");
       await run("gui projects");
       await page.locator("#projects").waitFor();
+      assert.equal(
+        await page.getByLabel("Category").inputValue(),
+        "Case studies",
+      );
+      await page.getByRole("button", { name: /Clear filters/ }).click();
       await page.getByRole("searchbox").fill("ruby");
       assert.ok((await page.locator(".projects article").count()) >= 1);
       await page.locator(".switch button").last().click();

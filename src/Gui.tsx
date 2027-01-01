@@ -1,3 +1,5 @@
+import { Activity } from "./Activity";
+import { choices, matches, keys, defaultFilters } from "./archive";
 import { ProjectArt } from "./ProjectArt";
 import { Contact } from "./Contact";
 import { studies } from "./studies";
@@ -28,11 +30,12 @@ export default function Gui() {
         setExpanded(id, e.currentTarget.open),
     };
   }
-  const { query, search } = usePreferences();
-  const matches = (values: string[]) =>
-    values.join(" ").toLowerCase().includes(query.trim().toLowerCase());
-  const featured = studies.filter((s) => matches([s.title, s.name, ...s.tech]));
-  const projects = data.projects.filter((p) => matches([p.name, ...p.tech]));
+  const { query, search, filters } = usePreferences();
+  const options = choices([...studies, ...data.projects]);
+  const featured = studies.filter((p) => matches(p, filters, query));
+  const projects = data.projects.filter((p) => matches(p, filters, query));
+  const count = featured.length + projects.length;
+  const total = studies.length + data.projects.length;
   return (
     <>
       <div className="hero" id="top">
@@ -159,13 +162,49 @@ export default function Gui() {
         <h2>
           <em>03.</em> Projects
         </h2>
-        <input
-          type="search"
-          placeholder="Filter by project or technology"
-          aria-label="Filter projects"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
+        <div className="archive-tools">
+          <label>
+            Search
+            <input
+              type="search"
+              placeholder="Filter by project or technology"
+              aria-label="Filter projects"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          {keys.map((key) => (
+            <label key={key}>
+              {key[0].toUpperCase() + key.slice(1)}
+              <select
+                value={filters[key]}
+                onChange={(e) =>
+                  usePreferences.setState({
+                    filters: { ...filters, [key]: e.target.value },
+                  })
+                }
+              >
+                <option value="">All</option>
+                {options[key].map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+        <div className="archive-status">
+          <span role="status">
+            {count} of {total} projects
+          </span>
+          <button
+            disabled={!query && !keys.some((k) => filters[k])}
+            onClick={() =>
+              usePreferences.setState({ query: "", filters: defaultFilters })
+            }
+          >
+            Clear filters ×
+          </button>
+        </div>
         <div className="featured">
           <h3>Case studies</h3>
           {featured.map((s) => (
@@ -237,8 +276,9 @@ export default function Gui() {
           className="empty"
           hidden={Boolean(projects.length || featured.length)}
         >
-          No matching projects.
+          No matching projects. Try removing a filter.
         </p>
+        <Activity />
       </section>
       <Contact />
     </>

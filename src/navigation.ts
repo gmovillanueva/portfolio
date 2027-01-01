@@ -14,7 +14,7 @@ export function activeSection() {
   const top =
     (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) +
     window.innerHeight * 0.18;
-  return sections
+  return ([...sections.slice(0, 3), "activity", "contact"] as const)
     .filter(
       (id) =>
         (document.getElementById(id)?.getBoundingClientRect().top ??

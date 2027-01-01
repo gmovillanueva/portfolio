@@ -2,9 +2,9 @@
   "name": "portfolio",
   "private": true,
   "scripts": {
-    "dev": "node --env-file-if-exists=.env.local ./node_modules/vite/bin/vite.js dev --port 3000",
+    "dev": "node --use-env-proxy --env-file-if-exists=.env.local ./node_modules/vite/bin/vite.js dev --port 3000",
     "build": "vite build && tsc --noEmit",
-    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "start": "node --use-env-proxy --env-file-if-exists=.env.local server.mjs",
     "test": "node --test tests/*.mjs",
     "typecheck": "tsc --noEmit",
     "benchmark": "node scripts/benchmark.mjs"

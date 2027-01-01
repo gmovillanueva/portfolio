@@ -7,11 +7,13 @@ export const manual: Record<string, string> = {
   experience: "experience — Show career history. Try ls ~/experience.",
   notes: "notes [topic] — Read an engineering note, e.g. notes workers.",
   projects:
-    "projects [--featured | --personal] — Browse projects and case studies.",
+    "projects [--featured | --personal | --category <name>] [--tech <tool>] [--language <name>] — Try projects --personal --tech react --language typescript. Run projects to reset filters.",
   project: "project <name> — Read a project brief, e.g. project billing.",
   contact: "contact — Show email and social links.",
   resume: "resume [--download] — Read my résumé or download the PDF.",
   socials: "socials — GitHub and LinkedIn.",
+  activity:
+    "activity — Show recent public GitHub pushes, pull requests and releases.",
   github: "github — Show Will’s GitHub profile.",
   gui: "gui [section] — Return to the GUI or jump to a section, e.g. gui projects.",
   theme:
