@@ -77,7 +77,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Add a contact section with a live email subject prompt, copyable address and résumé link.
 - [x] Refine startup and loading screens with mode-specific sequences and real loading states for slow routes. Keep skip controls and avoid delaying repeat visits.
 - [x] Animate the portrait to ASCII and back during switches. Keep the outer frame stable and transitions interruptible, under one second and optional.
-- [ ] Evaluate optional desktop window controls after core navigation works well on small screens.
+- [x] Add [window controls](https://github.com/gmovillanueva/portfolio/commit/c89a7ce0b29fde305018d4a902c7431f627a2d5bd209aa027445ac7ac6957085) to the portrait and mail panels. Support closing, reopening, minimizing and expanding with keyboard focus restoration.
 
 **Check** with keyboard, touch and reduced motion. Rapid mode changes should preserve focus and never strand visitors behind a loader.
 
@@ -100,7 +100,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 
 - [x] Add Chromium tests for desktop and mobile covering mode changes, portrait toggle, projects, experience, themes, terminal commands and reloads.
 - [x] Cover the original terminal banner and prompt focus in Chromium. Add Vitest coverage for parsing, filesystem traversal, theme mapping and CMS fallback. Configure type checks, tests and production builds in GitHub Actions.
-- [ ] Test Firefox, WebKit and physical phones. Audit screen reader output, contrast, focus, zoom, motion and touch targets.
+- [ ] Finish the accessibility and device audit. [Automated checks](https://github.com/gmovillanueva/portfolio/commit/c89a7ce0b29fde305018d4a902c7431f627a2d5bd209aa027445ac7ac6957085) cover the panel and terminal flows in Chromium, Firefox and WebKit, including 320px layouts, keyboard focus, reduced motion and theme text contrast against base backgrounds. Check physical phones, screen readers, zoom, remaining touch targets and contrast on layered surfaces.
 - [x] Generate five responsive portrait variants, compare them with the original and request sized Contentful thumbnails. Verify live CMS images during deployment checks.
 - [x] Review image sizes, particles, fonts and route bundles. Group the particles into six animated layers, preload the regular font and add search metadata, a sitemap, canonical URLs and seven social cards.
 - [ ] Set up Vercel preview deployments and verify CMS configuration, résumé downloads and internal links before production.
