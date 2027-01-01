@@ -24,6 +24,20 @@ export const pages: Record<string, Page> = {
     card: "cli",
     headline: "willos",
   },
+  "/journal": {
+    title: "Engineering journal • William Newton",
+    description:
+      "Short notes from William Newton on debugging React, checking API contracts and getting invoice totals right.",
+    card: "journal",
+    headline: "Engineering journal",
+  },
+  "/talk": {
+    title: "One page, two queries • William Newton",
+    description:
+      "A five-minute talk about tracing a slow billing screen from a React grid to a PostgreSQL filter, with reproducible synthetic measurements.",
+    card: "talk",
+    headline: "One page, two queries",
+  },
   "/diagrams": {
     title: "Architecture diagrams • William Newton",
     description:

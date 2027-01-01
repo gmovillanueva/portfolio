@@ -146,6 +146,9 @@ export default function Gui() {
           })}
         </div>
         <p>{review}</p>
+        <Link className="uses-link" to="/journal">
+          Read my engineering journal →
+        </Link>
         <h3 className="notes-heading">Engineering decisions</h3>
         {notes.map(({ id, title, text }) => (
           <details className="note" key={id} {...disclosure(id)}>

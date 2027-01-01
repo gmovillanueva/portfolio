@@ -34,21 +34,18 @@ export function useMode() {
         const study = studies.find(
           (s) => location.pathname === "/projects/" + s.id,
         )?.id;
-        const page =
-          location.pathname === "/diagrams"
-            ? "diagrams"
-            : location.pathname === "/resume"
-              ? "resume"
-              : location.pathname === "/uses"
-                ? "uses"
-                : undefined;
+        const page = (
+          ["diagrams", "journal", "talk", "resume", "uses"] as const
+        ).find((name) => location.pathname === "/" + name);
+        const params = new URLSearchParams(location.search);
         const command =
           page ?? sections.find((s) => s === section) ?? activeSection();
         useWorkspace.setState({
           spot: {
             page,
-            example:
-              new URLSearchParams(location.search).get("example") ?? undefined,
+            example: params.get("example") ?? undefined,
+            entry: params.get("entry") ?? undefined,
+            slide: Number(params.get("slide")) || undefined,
             section: command,
             study,
             y: window.scrollY,
@@ -59,7 +56,11 @@ export function useMode() {
       }
       const spot = useWorkspace.getState().spot;
       if (!section && spot?.page) {
-        if (spot.page === "diagrams")
+        if (spot.page === "talk")
+          await navigate({ to: "/talk", search: { slide: spot.slide } });
+        else if (spot.page === "journal")
+          await navigate({ to: "/journal", search: { entry: spot.entry } });
+        else if (spot.page === "diagrams")
           await navigate({
             to: "/diagrams",
             search: { example: spot.example },

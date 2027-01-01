@@ -8,6 +8,7 @@ import {
 } from "./archive";
 import { usePreferences } from "./store";
 import { SystemInfo } from "./SystemInfo";
+import { entries } from "./journal";
 import { usesText } from "./uses";
 import { resumeText } from "./resume";
 import Snake from "./Snake";
@@ -157,6 +158,7 @@ export default function Terminal({
       "projects --tech": options.technology.map(token),
       "projects --language": options.language.map(token),
       resume: ["--download"],
+      journal: entries.map((e) => e.id),
       diagrams: studies.map((s) => s.id),
       notes: notes.map((n) => n.id),
       man: commands,
@@ -191,6 +193,21 @@ export default function Terminal({
         case "sysinfo":
         case "neofetch":
           return "willos · " + themes[theme].name + " · " + path + " · /uses";
+        case "talk":
+          return "One page, two queries · 5 min\nA billing investigation with synthetic PostgreSQL measurements.\n/talk";
+        case "journal": {
+          const entry = entries.find((e) => e.id === arg);
+          if (entry)
+            return [
+              entry.title,
+              ...entry.paragraphs,
+              "/journal?entry=" + entry.id,
+            ].join("\n\n");
+          return (
+            entries.map((e) => e.id + " — " + e.title).join("\n") +
+            "\nTry journal checkout or talk\n/journal"
+          );
+        }
         case "diagrams": {
           const example = studies.find((s) => s.id === arg);
           if (example)
@@ -412,6 +429,10 @@ export default function Terminal({
       useWorkspace.setState({ spot: { section: cmd, y: 0 } });
     if (!automatic && !arg && (cmd === "uses" || cmd === "resume"))
       useWorkspace.setState({ spot: { page: cmd, y: 0 } });
+    if (!automatic && (cmd === "journal" || cmd === "talk"))
+      useWorkspace.setState({
+        spot: { page: cmd, entry: entries.find((e) => e.id === arg)?.id, y: 0 },
+      });
     if (!automatic && cmd === "diagrams")
       useWorkspace.setState({
         spot: {
@@ -524,7 +545,7 @@ export default function Terminal({
                     : l.out
                   )
                     .split(
-                      /((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$|^\/diagrams(?:\?example=[a-z-]+)?$|^\/uses$|^\/resume(?:\.pdf)?$)/m,
+                      /((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$|^\/diagrams(?:\?example=[a-z-]+)?$|^\/journal(?:\?entry=[a-z-]+)?$|^\/talk$|^\/uses$|^\/resume(?:\.pdf)?$)/m,
                     )
                     .map((piece, j) =>
                       j % 2 ? (

@@ -6,6 +6,9 @@ export const manual: Record<string, string> = {
   skills: "skills — Show the toolbox by topic.",
   experience: "experience — Show career history. Try ls ~/experience.",
   diagrams: "diagrams [name] — Browse interactive flows. Try diagrams workers.",
+  journal:
+    "journal [entry] — Browse engineering stories. Try journal checkout.",
+  talk: "talk — Open the five-minute PostgreSQL walkthrough.",
   notes: "notes [topic] — Read an engineering note, e.g. notes workers.",
   projects:
     "projects [--featured | --personal | --category <name>] [--tech <tool>] [--language <name>] — Try projects --personal --tech react --language typescript. Run projects to reset filters.",

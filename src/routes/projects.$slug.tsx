@@ -48,6 +48,7 @@ function Study() {
       {study.id === "billing" ? (
         <>
           <Billing />
+          <Link to="/talk">Open the five-minute talk →</Link>
           <Benchmark />
         </>
       ) : study.id === "agents" ? (

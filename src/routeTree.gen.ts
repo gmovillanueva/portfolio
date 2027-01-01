@@ -13,9 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CliRouteImport } from './routes/cli'
 import { Route as DiagramsRouteImport } from './routes/diagrams'
 import { Route as GuiRouteImport } from './routes/gui'
+import { Route as JournalRouteImport } from './routes/journal'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TalkRouteImport } from './routes/talk'
 import { Route as UsesRouteImport } from './routes/uses'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
@@ -39,6 +41,11 @@ const GuiRoute = GuiRouteImport.update({
   path: '/gui',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
@@ -52,6 +59,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalkRoute = TalkRouteImport.update({
+  id: '/talk',
+  path: '/talk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UsesRoute = UsesRouteImport.update({
@@ -70,9 +82,11 @@ export interface FileRoutesByFullPath {
   '/cli': typeof CliRoute
   '/diagrams': typeof DiagramsRoute
   '/gui': typeof GuiRoute
+  '/journal': typeof JournalRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/talk': typeof TalkRoute
   '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
@@ -81,9 +95,11 @@ export interface FileRoutesByTo {
   '/cli': typeof CliRoute
   '/diagrams': typeof DiagramsRoute
   '/gui': typeof GuiRoute
+  '/journal': typeof JournalRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/talk': typeof TalkRoute
   '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
@@ -93,9 +109,11 @@ export interface FileRoutesById {
   '/cli': typeof CliRoute
   '/diagrams': typeof DiagramsRoute
   '/gui': typeof GuiRoute
+  '/journal': typeof JournalRoute
   '/resume': typeof ResumeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/talk': typeof TalkRoute
   '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
@@ -106,9 +124,11 @@ export interface FileRouteTypes {
     | '/cli'
     | '/diagrams'
     | '/gui'
+    | '/journal'
     | '/resume'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/talk'
     | '/uses'
     | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -117,9 +137,11 @@ export interface FileRouteTypes {
     | '/cli'
     | '/diagrams'
     | '/gui'
+    | '/journal'
     | '/resume'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/talk'
     | '/uses'
     | '/projects/$slug'
   id:
@@ -128,9 +150,11 @@ export interface FileRouteTypes {
     | '/cli'
     | '/diagrams'
     | '/gui'
+    | '/journal'
     | '/resume'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/talk'
     | '/uses'
     | '/projects/$slug'
   fileRoutesById: FileRoutesById
@@ -140,9 +164,11 @@ export interface RootRouteChildren {
   CliRoute: typeof CliRoute
   DiagramsRoute: typeof DiagramsRoute
   GuiRoute: typeof GuiRoute
+  JournalRoute: typeof JournalRoute
   ResumeRoute: typeof ResumeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TalkRoute: typeof TalkRoute
   UsesRoute: typeof UsesRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
 }
@@ -177,6 +203,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resume': {
       id: '/resume'
       path: '/resume'
@@ -196,6 +229,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talk': {
+      id: '/talk'
+      path: '/talk'
+      fullPath: '/talk'
+      preLoaderRoute: typeof TalkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/uses': {
@@ -220,9 +260,11 @@ const rootRouteChildren: RootRouteChildren = {
   CliRoute: CliRoute,
   DiagramsRoute: DiagramsRoute,
   GuiRoute: GuiRoute,
+  JournalRoute: JournalRoute,
   ResumeRoute: ResumeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TalkRoute: TalkRoute,
   UsesRoute: UsesRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
 }

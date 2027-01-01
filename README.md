@@ -53,6 +53,8 @@ Requests share a 15-minute cache per server process and a four-second timeout ac
 - Run `sysinfo` or `neofetch` to inspect the active willos session. The latest panel follows directory, theme and font changes and shows page uptime. It reads no host or hardware information.
 - Visit `/gui#personal` or run `projects --personal` to explore personal builds. The `personal` flag in src/projects.json controls inclusion. For matching project names, the local description and technology list take priority and a Contentful image takes precedence over the decorative illustration.
 
+- Read `/journal` or run `journal checkout` in willos. Add entries in `src/journal.ts` with a stable ID and a related study.
+- Open `/talk` or run `talk` in willos for the five-minute billing walkthrough. Use the left and right arrows or the slide controls, expand speaker notes as needed and share the current slide URL. Slide four reads the same synthetic measurements as the interactive benchmark.
 - Explore `/diagrams` or run `diagrams workers` in willos. Select a node to inspect it and share the URL to link to the current example.
 - Read the case studies at `/projects/storefront`, `/projects/workers`, `/projects/willos`, `/projects/releases`, `/projects/integration`, `/projects/billing` and `/projects/agents`. Run `projects --featured`, `project billing` or `cat projects/agents/README.md` for their links in willos.
 - The gallery, command menu and terminal share the featured entries in src/studies.ts. The billing and contract demos use fictional data and run in the browser.

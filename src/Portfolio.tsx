@@ -191,6 +191,20 @@ export default function Portfolio() {
         >
           Architecture diagrams ↗
         </Link>
+        <Link
+          className="item"
+          to="/journal"
+          onClick={() => palette.current?.close()}
+        >
+          Engineering journal ↗
+        </Link>
+        <Link
+          className="item"
+          to="/talk"
+          onClick={() => palette.current?.close()}
+        >
+          Billing talk ↗
+        </Link>
         <input
           type="search"
           placeholder="Find a project…"

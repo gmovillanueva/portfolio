@@ -23,6 +23,8 @@ test("Crawler files, canonical routes and share cards agree on the server", asyn
     "/resume",
     "/uses",
     "/diagrams",
+    "/journal",
+    "/talk",
     "/projects/workers",
     "/projects/storefront",
     "/projects/billing",

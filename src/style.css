@@ -1849,3 +1849,79 @@ dialog.snake {
     display: none;
   }
 }
+.journal a.entry {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+.journal a.entry:hover {
+  text-decoration: none;
+}
+.journal a.entry:hover h2 {
+  text-decoration: underline;
+}
+.journal .entry small,
+.deck-meta {
+  color: var(--mint);
+}
+.journal .entry h2 {
+  margin: 0.35rem 0;
+}
+.journal .entry p {
+  color: var(--fg);
+  margin: 0;
+}
+.deck {
+  padding: clamp(16px, 4vw, 40px);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  margin: 1rem 0;
+}
+.deck-meta,
+.deck-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.deck progress {
+  width: 100%;
+  height: 5px;
+  accent-color: var(--mint);
+}
+.deck h1 {
+  font-size: clamp(1.65rem, 4vw, 2.8rem);
+  margin: 1.4rem 0 0;
+}
+.deck pre,
+.deck table {
+  width: 100%;
+  background: var(--bg);
+  font: inherit;
+  font-size: clamp(12px, 2vw, 16px);
+  color: var(--mint);
+  white-space: pre-wrap;
+  text-align: center;
+  border-radius: 8px;
+  padding: 1.1em 0.3em;
+  line-height: 2;
+}
+.deck caption {
+  font-size: 13px;
+  color: var(--muted);
+}
+.deck th {
+  color: var(--fg);
+}
+.deck-controls {
+  margin: 1.5rem 0;
+}
+.deck-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.deck summary {
+  cursor: pointer;
+  color: var(--gold);
+}

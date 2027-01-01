@@ -26,7 +26,7 @@ test("Personal gallery, tools and live willos session", async () => {
     await page.getByRole("searchbox").fill("PETSc");
     assert.equal(await gallery.locator("article").count(), 1);
     assert.match(await gallery.innerText(), /triangular mesh/);
-    await page.locator(".uses-link").click();
+    await page.locator('.uses-link[href="/uses"]').click();
     await page.waitForURL("**/uses");
     await page.locator(".uses").screenshot({ path: "/tmp/tools-page.png" });
     await page.locator(".switch button").last().click();
