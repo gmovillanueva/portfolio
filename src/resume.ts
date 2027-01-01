@@ -5,20 +5,22 @@ export const roles = fallback.jobs
   .map((job) => job.title)
   .reverse()
   .join(" → ");
+export const summary =
+  "I build full-stack applications and the infrastructure they run on. I specialize in PostgreSQL performance, background processing and release engineering across distributed services.";
 export const highlights = [
-  "Traced a slow billing screen from React through FastAPI to PostgreSQL. Separated the work of loading one page from calculating totals across all matches, then checked the numbers against the original results.",
-  "Scheduled development and test services with Terraform on AWS. Accounted for late work, deployments and daylight saving changes.",
-  "Linked rounding rules to the tests that check them so the next engineer can trace a decimal place back to a decision.",
+  "Reduced cold reads on a PostgreSQL billing query by moving a filter out of large JSON documents. Updated ingestion, backfilled existing data in batches and verified every migrated value against the original expression.",
+  "Redesigned database connection management for background workers. Defined pool ownership and capacity limits for overlapping deployments, then verified available headroom during a production rollout.",
+  "Built a reusable Terraform module to schedule AWS ECS services in development and test environments. Added deployment holds and timed overrides so engineers could extend a session safely.",
+  "Authored architecture decisions on resource ownership and retry handling. Connected financial precision rules to regression tests so reviewers can trace a requirement to the code that enforces it.",
 ];
 export const builds = [
-  ["basdiacorp", "Helped build a modular harness for AI tools."],
   [
-    "Cross-repository checks",
-    "Built a prototype that checks changes across two repositories by testing what happens when one app drops a field the other needs.",
+    "AI developer tooling · basdiacorp",
+    "Helped build a modular harness for AI tools so developers can swap individual components without rewriting the workflow.",
   ],
   [
-    "willos",
-    "Combined two portfolios in one TypeScript app with TanStack Start and Zustand. Visitors can switch between a graphical site and a terminal without losing their place or an unfinished command.",
+    "Cross-repository verification",
+    "Built a Python prototype to validate agent changes across an API and its client. Reproduced a contract failure that isolated test suites missed and independently replayed the regression suite.",
   ],
 ];
 export const resumeText = [
@@ -26,6 +28,7 @@ export const resumeText = [
   "mailto:" + email,
   github,
   linkedin,
+  summary,
   employer,
   roles,
   ...highlights,

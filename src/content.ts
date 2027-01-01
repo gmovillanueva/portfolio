@@ -2,34 +2,34 @@ import local from "./projects.json";
 export { default as skills } from "./skills.json";
 
 export const intro =
-  "I build software and the cloud infrastructure it runs on. Raised in Texas. Usually running Linux.";
+  "I build software from the React interface down to the PostgreSQL query, and I design the AWS infrastructure that keeps it running.";
 export const bio =
-  "I grew up taking electronics apart to see how they worked. These days I can lose an afternoon following a slow click from a React table down to a PostgreSQL query. Fewer tiny screws to lose.";
+  "I grew up in Texas taking electronics apart. I still like following a problem through every layer of a system. On a slow billing screen, that meant tracking a single filter from a React grid to the way PostgreSQL read an invoice.";
 export const background =
-  "I’ve worked at a university, at a startup, and as a freelancer. I’m also part of basdiacorp, where I helped build a modular harness for AI tools. Another rabbit hole I enjoy is figuring out how to check a coding agent’s work.";
+  "My path has taken me through university work, startup work and freelancing to senior engineering at Texas Precious Metals. I’m also part of basdiacorp, where I helped build a modular harness for AI tools.";
 export const review =
-  "When I review payment code, I like to ask what happens if someone clicks Pay twice. I’ve also linked financial precision rules to the tests that check them, so the next person can see why a decimal place matters.";
+  "One question I bring to a design review is what happens when a request succeeds but the reply never arrives. For a payment, the answer determines what the operator sees, when a retry is safe and what evidence we need to reconcile the two systems.";
 
 export const notes = [
   {
     id: "billing",
-    title: "Why is this table so slow?",
-    text: "I traced a billing screen through React, FastAPI, and PostgreSQL. The browser needed one page of invoices. The totals needed every matching invoice. I worked on both, then checked the new math against the old math. Faster is nice. The pennies still have to agree.",
+    title: "Tracing a slow billing query",
+    text: "I traced a filter through React, FastAPI and PostgreSQL. Even with the grid rendering only visible rows, the summary still read large invoice documents. I moved the filter value into a dedicated column and checked the migration against the original calculation.",
   },
   {
     id: "workers",
-    title: "Is the worker actually working?",
-    text: "A running process can sit there doing a whole lot of nothing. When I’m checking background jobs, I want to know when the last one finished. I also keep an eye on database connections during deploys, when the old and new workers can be around at the same time.",
+    title: "Budgeting connections during a rollout",
+    text: "A worker can run one task at a time and still reserve a whole pool of connections. I sized pools around actual concurrency and accounted for old and new workers running together. During rollout I checked the budget against live database sessions.",
   },
   {
     id: "cloud",
-    title: "Does the test environment need a night shift?",
-    text: "I used Terraform and AWS to schedule when development and test services run. The fun part was figuring out what should happen when someone’s working late, a deploy is in progress, or the clocks change on Sunday.",
+    title: "Scheduling AWS services around deployments",
+    text: "I built a Terraform module to schedule development and test services. A deployment can hold a service open, and a developer can request more time. I tested overlapping requests and daylight saving changes, where a simple weekday schedule can give the wrong answer.",
   },
   {
     id: "agents",
-    title: "Can two green test suites disagree?",
-    text: "Yep. I built a prototype to check an AI coding agent’s changes across two repos. One app supplied data and the other used it. I deliberately took out a field the second app needed to make sure the check caught the break.",
+    title: "Verifying changes across two repositories",
+    text: "Two repositories can pass their own tests while disagreeing about an API. I built a prototype that runs the consumer against the proposed response and verifies that removing a required field breaks the check.",
   },
 ];
 
@@ -41,6 +41,7 @@ export type Portfolio = {
     name: string;
     description: string;
     tech: string[];
+    personal?: boolean;
     repo?: string;
     image?: string;
     link?: string;
@@ -60,13 +61,13 @@ export const fallback: Portfolio = {
       title: "Senior Software Engineer",
       company: "Texas Precious Metals",
       detail:
-        "I moved into this role after starting here as a Software Engineer.",
+        "I write architecture decisions, review changes across services and plan production rollouts. One example is a database connection budget that accounts for both generations of workers during a deployment.",
     },
     {
       title: "Software Engineer",
       company: "Texas Precious Metals",
       detail:
-        "My first role at Texas Precious Metals. Next up, Senior Software Engineer.",
+        "My work at Texas Precious Metals spans React interfaces, Python APIs and PostgreSQL. I followed billing requests across those layers to isolate expensive reads and verify that changes preserved invoice totals.",
     },
   ],
 };

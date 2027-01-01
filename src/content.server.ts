@@ -86,8 +86,8 @@ async function readContent(): Promise<Portfolio> {
           projects[i < 0 ? projects.length : i] = {
             ...projects[i],
             name: title,
-            description: p.description ?? "",
-            tech: p.technology ?? [],
+            description: projects[i]?.description || p.description || "",
+            tech: projects[i]?.tech ?? p.technology ?? [],
             image: image(p.projectImage),
           };
         }

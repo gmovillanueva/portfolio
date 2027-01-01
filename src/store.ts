@@ -68,7 +68,12 @@ type Workspace = {
   draft: string;
   subject: string;
   expanded: Record<string, boolean>;
-  spot?: { resume?: boolean; section?: string; y: number; study?: string };
+  spot?: {
+    page?: "uses" | "resume";
+    section?: string;
+    y: number;
+    study?: string;
+  };
 };
 export const useWorkspace = create<Workspace>(() => ({
   draft: "",

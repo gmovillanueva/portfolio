@@ -35,7 +35,7 @@ for (const width of [1440, 390])
       const billing = page.locator("#experience details").first();
       await billing.locator("summary").click();
       const story = await billing.locator("p").innerText();
-      assert.match(story, /pennies/);
+      assert.match(story, /dedicated column/);
       assert.ok(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -73,10 +73,10 @@ for (const width of [1440, 390])
       await run("notes billing");
       assert.equal(
         await log.locator("pre").last().innerText(),
-        "Why is this table so slow?\n" + story,
+        "Tracing a slow billing query\n" + story,
       );
       await run("cat notes/agents.txt");
-      assert.match(await log.innerText(), /two repos/);
+      assert.match(await log.innerText(), /required field/);
       await run("project basdiacorp");
       assert.match(
         await log.locator("pre").last().innerText(),
@@ -253,7 +253,7 @@ test("Career timeline, contextual switches, drafts and shell helpers", async () 
       await page.getByRole("button", { name: "Tab", exact: true }).click();
       await page.getByText("cat ~/notes/cloud.txt", { exact: true }).click();
       await field.press("Enter");
-      assert.match(await last.innerText(), /night shift/);
+      assert.match(await last.innerText(), /daylight saving/);
       await field.fill("cat experience/texas-precious-metals-sen");
       await field.press("Tab");
       assert.equal(

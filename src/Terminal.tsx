@@ -1,3 +1,5 @@
+import { SystemInfo } from "./SystemInfo";
+import { usesText } from "./uses";
 import { resumeText } from "./resume";
 import Snake from "./Snake";
 import { studies, studyPath } from "./studies";
@@ -81,7 +83,8 @@ export default function Terminal({
         .join("\n\n") +
       "\n\n" +
       review +
-      "\n\nTry notes for a few rabbit holes.",
+      "\n\nRun notes to explore the engineering decisions.",
+    "uses.txt": usesText,
     "resume.txt": resumeText,
     "resume.pdf": "/resume.pdf",
     "contact.txt": ["mailto:" + email, github, linkedin, "/resume"].join("\n"),
@@ -126,7 +129,7 @@ export default function Terminal({
       gui: [...sections],
       open: [...sections],
       project: names,
-      projects: ["--featured"],
+      projects: ["--featured", "--personal"],
       resume: ["--download"],
       notes: notes.map((n) => n.id),
       man: commands,
@@ -158,12 +161,11 @@ export default function Terminal({
           );
         case "whoami":
           return "guest — curious human with excellent taste in terminals.";
+        case "uses":
+          return usesText;
+        case "sysinfo":
         case "neofetch":
-          return (
-            heroASCII +
-            "\nOS: willos\nWilliam Newton • Texas • " +
-            themes[theme].name
-          );
+          return "willos · " + themes[theme].name + " · " + path + " · /uses";
         case "notes":
           return files["notes/" + arg + ".txt"] ?? files["notes.txt"];
         case "skills":
@@ -239,17 +241,19 @@ export default function Terminal({
           return (
             (arg === "--featured"
               ? projects.slice(0, studies.length)
-              : projects
+              : arg === "--personal"
+                ? data.projects.filter((p) => p.personal)
+                : projects
             )
               .map(
-                (p, i) =>
-                  names[i] +
+                (p) =>
+                  slug(p.name) +
                   " — " +
                   p.description +
                   "\n" +
                   (p.link || p.repo || ""),
               )
-              .join("\n") + "\nTry project <name> or projects --featured"
+              .join("\n") + "\nTry project <name> or projects --personal"
           );
         case "project":
           return (
@@ -357,6 +361,8 @@ export default function Terminal({
     }
     if (!automatic && sections.some((s) => s === cmd))
       useWorkspace.setState({ spot: { section: cmd, y: 0 } });
+    if (!automatic && !arg && (cmd === "uses" || cmd === "resume"))
+      useWorkspace.setState({ spot: { page: cmd, y: 0 } });
     const out = output();
     const saved = {
       lines:
@@ -379,6 +385,9 @@ export default function Terminal({
     if (initialCommand && lines.at(-1)?.command !== initialCommand)
       run(initialCommand, true);
   }, [ready, initialCommand]);
+  const panel = lines
+    .map((l) => l.command === "sysinfo" || l.command === "neofetch")
+    .lastIndexOf(true);
   return (
     <div className="shell" style={{ fontSize: font }}>
       <pre className="banner" role="img" aria-label="willos">
@@ -391,6 +400,8 @@ export default function Terminal({
         {[
           "help",
           "about",
+          "sysinfo",
+          "uses",
           "experience",
           "notes",
           "projects",
@@ -424,36 +435,42 @@ export default function Terminal({
             <strong>will@willos {l.path} ❯ </strong>
             <span className="token">{l.command.split(" ")[0]}</span>
             {l.command.slice(l.command.split(" ")[0].length)}
-            {l.out.startsWith(heroASCII) && (
-              <pre
-                className="art"
-                aria-label="ASCII portrait of William Newton"
-              >
-                {heroASCII}
-              </pre>
-            )}
-            <pre
-              className={
-                l.out === nameASCII || l.out === willosASCII ? "art" : ""
-              }
-            >
-              {(l.out.startsWith(heroASCII)
-                ? l.out.slice(heroASCII.length).trimStart()
-                : l.out
-              )
-                .split(
-                  /((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$|^\/resume(?:\.pdf)?$)/m,
-                )
-                .map((piece, j) =>
-                  j % 2 ? (
-                    <a key={j} href={piece}>
-                      {piece}
-                    </a>
-                  ) : (
-                    piece
-                  ),
+            {i === panel ? (
+              <SystemInfo theme={theme} path={path} font={font} />
+            ) : (
+              <>
+                {l.out.startsWith(heroASCII) && (
+                  <pre
+                    className="art"
+                    aria-label="ASCII portrait of William Newton"
+                  >
+                    {heroASCII}
+                  </pre>
                 )}
-            </pre>
+                <pre
+                  className={
+                    l.out === nameASCII || l.out === willosASCII ? "art" : ""
+                  }
+                >
+                  {(l.out.startsWith(heroASCII)
+                    ? l.out.slice(heroASCII.length).trimStart()
+                    : l.out
+                  )
+                    .split(
+                      /((?:https:\/\/|mailto:)[^\s]+|^\/projects\/[a-z-]+$|^\/uses$|^\/resume(?:\.pdf)?$)/m,
+                    )
+                    .map((piece, j) =>
+                      j % 2 ? (
+                        <a key={j} href={piece}>
+                          {piece}
+                        </a>
+                      ) : (
+                        piece
+                      ),
+                    )}
+                </pre>
+              </>
+            )}
           </div>
         ))}
       </div>

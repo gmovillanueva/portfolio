@@ -1,3 +1,4 @@
+import { ProjectArt } from "./ProjectArt";
 import { Contact } from "./Contact";
 import { studies } from "./studies";
 import { Link, getRouteApi } from "@tanstack/react-router";
@@ -28,6 +29,10 @@ export default function Gui() {
     };
   }
   const { query, search } = usePreferences();
+  const matches = (values: string[]) =>
+    values.join(" ").toLowerCase().includes(query.trim().toLowerCase());
+  const featured = studies.filter((s) => matches([s.title, s.name, ...s.tech]));
+  const projects = data.projects.filter((p) => matches([p.name, ...p.tech]));
   return (
     <>
       <div className="hero" id="top">
@@ -66,6 +71,9 @@ export default function Gui() {
         </h2>
         <p>{bio}</p>
         <p>{background}</p>
+        <Link className="uses-link" to="/uses">
+          Tools I use and what I’m exploring →
+        </Link>
         <details className="note" {...disclosure("toolbox")}>
           <summary>What’s in my toolbox?</summary>
           <dl className="toolbox">
@@ -134,7 +142,7 @@ export default function Gui() {
           })}
         </div>
         <p>{review}</p>
-        <h3 className="notes-heading">A few rabbit holes</h3>
+        <h3 className="notes-heading">Engineering decisions</h3>
         {notes.map(({ id, title, text }) => (
           <details className="note" key={id} {...disclosure(id)}>
             <summary>{title}</summary>
@@ -160,54 +168,65 @@ export default function Gui() {
         />
         <div className="featured">
           <h3>Case studies</h3>
-          {studies
-            .filter((s) =>
-              [s.title, s.name, ...s.tech]
-                .join(" ")
-                .toLowerCase()
-                .includes(query.trim().toLowerCase()),
-            )
-            .map((s) => (
-              <Link to="/projects/$slug" params={{ slug: s.id }} key={s.id}>
-                <small>~/{s.id}</small>
-                <div>
-                  <h4>{s.title}</h4>
-                  <p>{s.description}</p>
-                </div>
-                <em>↗</em>
-              </Link>
-            ))}
+          {featured.map((s) => (
+            <Link to="/projects/$slug" params={{ slug: s.id }} key={s.id}>
+              <small>~/{s.id}</small>
+              <div>
+                <h4>{s.title}</h4>
+                <p>{s.description}</p>
+              </div>
+              <em>↗</em>
+            </Link>
+          ))}
         </div>
-        <div className="projects">
-          {data.projects
-            .filter((p) =>
-              [p.name, ...p.tech]
-                .join(" ")
-                .toLowerCase()
-                .includes(query.trim().toLowerCase()),
-            )
-            .map((p) => (
-              <article key={p.name}>
-                {p.image && (
-                  <img
-                    loading="lazy"
-                    src={p.image}
-                    alt={p.name}
-                    width={700}
-                    height={360}
-                  />
-                )}
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-                <small>{p.tech.join(" · ")}</small>
-                <div>
-                  {p.repo && <a href={p.repo}>Source ↗</a>}{" "}
-                  {p.link && <a href={p.link}>Website ↗</a>}
-                </div>
-              </article>
-            ))}
-          <p className="empty">No matching projects.</p>
-        </div>
+        {[true, false].map((personal) => {
+          const group = projects.filter(
+            (p) => Boolean(p.personal) === personal,
+          );
+          if (!group.length) return null;
+          return (
+            <div
+              key={String(personal)}
+              id={personal ? "personal" : undefined}
+              className="collection"
+            >
+              <h3>
+                {personal
+                  ? "Personal projects"
+                  : "Collaborations and earlier work"}
+              </h3>
+              <div className="projects">
+                {group.map((p) => (
+                  <article key={p.name}>
+                    {personal && !p.image && <ProjectArt name={p.name} />}
+                    {p.image && (
+                      <img
+                        loading="lazy"
+                        src={p.image}
+                        alt={p.name}
+                        width={700}
+                        height={360}
+                      />
+                    )}
+                    <h3>{p.name}</h3>
+                    <p>{p.description}</p>
+                    <small>{p.tech.join(" · ")}</small>
+                    <div>
+                      {p.repo && <a href={p.repo}>Source ↗</a>}{" "}
+                      {p.link && <a href={p.link}>Website ↗</a>}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+        <p
+          className="empty"
+          hidden={Boolean(projects.length || featured.length)}
+        >
+          No matching projects.
+        </p>
       </section>
       <Contact />
     </>

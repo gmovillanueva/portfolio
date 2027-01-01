@@ -34,19 +34,23 @@ export function useMode() {
         const study = studies.find(
           (s) => location.pathname === "/projects/" + s.id,
         )?.id;
-        const resume = location.pathname === "/resume";
-        const command = resume
-          ? "resume"
-          : (sections.find((s) => s === section) ?? activeSection());
+        const page =
+          location.pathname === "/resume"
+            ? "resume"
+            : location.pathname === "/uses"
+              ? "uses"
+              : undefined;
+        const command =
+          page ?? sections.find((s) => s === section) ?? activeSection();
         useWorkspace.setState({
-          spot: { resume, section: command, study, y: window.scrollY },
+          spot: { page, section: command, study, y: window.scrollY },
         });
         await navigate({ to: "/cli", search: { command, study } });
         return;
       }
       const spot = useWorkspace.getState().spot;
-      if (!section && spot?.resume) {
-        await navigate({ to: "/resume" });
+      if (!section && spot?.page) {
+        await navigate({ to: spot.page === "uses" ? "/uses" : "/resume" });
         requestAnimationFrame(() =>
           window.scrollTo({ top: spot.y, behavior: "instant" }),
         );

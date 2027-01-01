@@ -1,39 +1,49 @@
 {
   "projects": [
     {
-      "name": "basdiacorp",
-      "description": "I helped build a modular harness for AI tools with the folks at basdiacorp. The idea was to swap out one piece without having to rebuild the whole thing.",
-      "tech": ["AI tooling", "Modular harness"]
+      "name": "Sharp Boids",
+      "description": "A C# exploration of Craig Reynolds’ flocking model. Each agent steers using nearby positions and velocities. The simulator supports predators and a fixed random seed so I can compare runs from the same starting positions.",
+      "tech": ["C#", "Windows Forms", "Simulation"],
+      "personal": true,
+      "repo": "https://github.com/gmovillanueva/sharp_boids"
     },
     {
       "name": "Capyba-UI",
-      "description": "A Collection of UI Elements",
+      "description": "I turned the UI elements I reused in prototypes into a React component collection. Buttons, navigation, cards and a carousel share a Tailwind foundation so I can assemble a new screen from familiar parts.",
       "repo": "https://github.com/gmovillanueva/capyba-ui",
-      "tech": ["React", "TypeScript", "TailwindCSS"]
+      "tech": ["React", "TypeScript", "TailwindCSS"],
+      "personal": true
     },
     {
-      "name": "Portfolio",
-      "description": "Terminal style portfolio",
-      "link": "https://www.willnewton.tech/",
-      "repo": "https://github.com/gmovillanueva/terminal_portfolio",
-      "tech": ["Next.js", "TypeScript","Vite","ViTest"]
+      "name": "2D FEM Solver",
+      "description": "A C++ finite element project focused on mesh handling and discretization. The example program loads a triangular mesh from an OBJ file and exports it again. The repository includes piecewise linear elements and quadrature routines.",
+      "tech": ["C++", "PETSc", "CMake", "Numerical methods"],
+      "personal": true,
+      "repo": "https://github.com/gmovillanueva/2D_FEM_Solver"
     },
     {
       "name": "The DooList",
-      "description": "Simple TODO List used to learn Ruby on Rails",
+      "description": "I built a React client against a Rails JSON API to explore the boundary between local UI state and persisted tasks. The client handles editing and filtering while Rails manages updates and returns the newest tasks first.",
       "link": "https://thedoolist-client.vercel.app/",
       "repo": "https://github.com/gmovillanueva/thedolist",
-      "tech": [
-        "React",
-        "Vite",
-        "ViTest",
-        "TailwindCSS",
-        "Ruby on Rails"
-      ]
+      "tech": ["Ruby on Rails", "React", "JavaScript", "Vite", "PostgreSQL"],
+      "personal": true
+    },
+    {
+      "name": "basdiacorp",
+      "description": "At basdiacorp I helped build a modular harness for AI tools. The design lets developers replace an individual tool while keeping the rest of the workflow intact.",
+      "tech": ["AI tooling", "Modular harness"]
+    },
+    {
+      "name": "Portfolio",
+      "description": "My original command-line portfolio. Its simulated filesystem and command history became the starting point for willos.",
+      "link": "https://www.willnewton.tech/",
+      "repo": "https://github.com/gmovillanueva/terminal_portfolio",
+      "tech": ["React", "TypeScript", "Vite"]
     },
     {
       "name": "CHI_TECH",
-      "description": "A Scientific Simulation Engine",
+      "description": "An open-source scientific simulation framework that combines C++ numerical methods with Lua scripting. Explore the project and its contributors in the upstream repository.",
       "link": "https://chi-tech.github.io/",
       "repo": "https://github.com/chi-tech/chi-tech",
       "tech": ["C++", "Python", "LUA", "VTK"]

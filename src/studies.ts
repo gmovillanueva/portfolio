@@ -4,57 +4,57 @@ export const studies = [
   {
     id: "willos",
     name: "willos",
-    title: "Two portfolios, one source of truth",
+    title: "Keeping a terminal session intact across two interfaces",
     description:
-      "What happens to a half-finished terminal session when you switch to the GUI?",
+      "I merged two portfolio apps and separated shareable URLs from the state of a visitor’s session.",
     tech: ["TypeScript", "React", "TanStack Start", "Zustand"],
     repo: github + "/portfolio",
     problem:
-      "My terminal portfolio had a gui command. It worked beautifully, provided you were happy to leave the app entirely. The terminal ran on React and Vite, the visual site ran on Next.js, and each had its own idea of what belonged on my projects list.",
+      "The original terminal and graphical portfolio had separate builds, project lists and navigation. Running gui left the terminal app. A visitor who returned had to reconstruct the session.",
     decision:
-      "I put both views under one TanStack Router layout. The URL decides which view you see. Zustand holds things you’d expect to find where you left them, like the project filter and terminal history. A server function reads Contentful and supplies the same data to both views, with a local copy for days when the CMS is out to lunch.",
+      "I moved both interfaces under a persistent TanStack Start layout. Routes identify the view and the content someone can share. Zustand holds unfinished commands, open panels and scroll position. Session storage keeps command history available after a reload.",
     tradeoff:
-      "Server rendering gives a direct link a readable first page. It also means running a server. I use Node and Hono to serve the Vite build, and the original WebP portrait ships as a static file. I gave up automatic image resizing in that move. Responsive versions are still on my list.",
+      "A shared URL can request a case study or a read-only command. I restricted that list so opening a link cannot clear a session or start a download. Server rendering also moved hosting to Node and Hono, where I handle static image delivery explicitly.",
     check:
-      "I tested the trip in Chromium at desktop and phone widths. I opened the terminal, changed directories, read a project file, switched to the GUI and came back. The history survived the switch and a reload. A separate test checks that a shared URL can show a note without letting a link clear the session.",
+      "I tested the same sequence at desktop and phone widths in Chromium. The tests change directories, switch views with an unfinished command, return to the prompt and reload. A separate test opens a URL that attempts to clear the session.",
     result:
-      "The two views share a project list, and switching modes keeps the session intact.",
+      "Both interfaces now read the same project data. Visitors can return to a draft after switching modes and recover their history after a reload.",
   },
   {
     id: "billing",
     name: "Billing",
-    title: "The table got smaller. Why was it still slow?",
+    title: "Reducing database reads in a billing queue",
     description:
-      "A page of invoices and a total for the whole month are two very different requests.",
+      "I traced the cost of a filtered total to a single field inside an invoice document.",
     tech: ["React", "FastAPI", "PostgreSQL", "SQL"],
     problem:
-      "A billing screen has two jobs. Show the invoices I can see, and tell me how much I owe across every invoice that matches my filters. One of those jobs gets cheaper when I shrink the page. Guess which one.",
+      "Finance staff needed a page of invoices and totals for the full filtered set. The React grid sometimes mounted every row because its parent had no fixed height. Bounding the viewport fixed that rendering problem, but the total still took too long.",
     decision:
-      "I followed a request from the React grid through FastAPI to PostgreSQL. I checked how many rows the browser mounted, then compared query plans and the number of database pages read. The useful clue was how much data the summary still had to inspect for a single filter.",
+      "I followed the FastAPI request into PostgreSQL and compared execution plans with buffer counts. A covering index barely changed cold reads. The database still had to unpack large documents to evaluate a filter. I added a dedicated column, updated the import path and backfilled existing rows in batches.",
     tradeoff:
-      "I worked on the grid and the summary separately. Keeping fewer rows on screen helped the browser. For the summary, I had to weigh the cost of doing extra work when invoices come in against paying for the same work on every read.",
+      "That choice added storage and work on writes. It also preserved the meaning of the filter. An existing column with a similar name represented a different business value and would have silently changed which invoices qualified.",
     check:
-      "I kept the previous calculation around as a reference. Then I deliberately left out one outcome to make sure the comparison failed. Once the totals agreed again, I could look at query performance without wondering whether I’d just made some money disappear.",
+      "I compared every backfilled value with the original expression and kept the previous summary calculation as a reference. I deliberately omitted an outcome to confirm the tests caught it. The demo below illustrates a related failure with synthetic invoices.",
     result:
-      "The revised calculation matched the reference on the cases I checked. I didn’t measure how much time people saved at the screen.",
+      "The migrated query read fewer database pages and returned the same totals in the benchmark. The measurement covers SQL execution. Browser rendering and operator time would need separate measurements.",
   },
   {
     id: "agents",
     name: "Agents",
-    title: "Two green test suites and one broken app",
+    title: "Checking an AI-generated change across repositories",
     description:
-      "How I checked an AI coding agent’s changes across two repositories by breaking the one thing they shared.",
+      "I built a verification workflow that tests an API producer and its consumer at the proposed revisions.",
     tech: ["Python", "API contracts", "Regression testing"],
     problem:
-      "One repository produces an API response. Another reads it. An agent can change the first one, see a passing test suite and call it a day. Meanwhile, the second repo is happily testing against yesterday’s example.",
+      "The API and its client lived in separate repositories. The client tested against a fixture that could outlive the field it described. Both suites could pass while the proposed pair failed in use.",
     decision:
-      "I built a local prototype that checked both sides of the change together. I wanted to see what the consumer did with the actual candidate response. I also wanted proof that the check could fail, so I removed a field the consumer needed.",
+      "I built a local workflow that records the candidate revisions and runs the consumer against the response from the candidate producer. I tied the test results and independent review to those revisions so a later commit could not inherit an earlier result.",
     tradeoff:
-      "Checking both repos takes more setup than running one suite. I’d spend that effort on changes that cross a boundary. For a typo in a button label, I’m willing to live dangerously.",
+      "Coordinating two working copies adds setup and review time. I reserve that work for changes that cross a service boundary. A change confined to one component can use its local checks.",
     check:
-      "I ran the compatible pair first, then the deliberately broken pair. The missing field tripped the check. I also replayed the regression tests independently. That gave me a way to check the agent’s work without taking its word for it.",
+      "I ran a compatible pair, removed a required field and repeated the check. I also replayed the regression suite independently. When an early run stopped at a permission prompt, I marked it incomplete and repeated it from a clean start.",
     result:
-      "The prototype caught the incompatible change. I’d need a separate study to say whether it helps a team ship faster.",
+      "The paired check exposed the missing field even when the isolated tests passed. The prototype demonstrated contract verification across repositories. Its effect on delivery time remains unmeasured.",
   },
 ];
 

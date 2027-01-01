@@ -12,12 +12,15 @@ const readOnly = z.enum([
   "experience",
   "notes",
   "projects",
+  "projects --personal",
   "contact",
   "resume",
   "github",
   "banner",
   "whoami",
   "neofetch",
+  "sysinfo",
+  "uses",
 ]);
 export const Route = createFileRoute("/cli")({
   validateSearch: z.object({

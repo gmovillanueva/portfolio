@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CliRouteImport } from './routes/cli'
 import { Route as GuiRouteImport } from './routes/gui'
 import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as UsesRouteImport } from './routes/uses'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const ResumeRoute = ResumeRouteImport.update({
   path: '/resume',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsesRoute = UsesRouteImport.update({
+  id: '/uses',
+  path: '/uses',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   id: '/projects/$slug',
   path: '/projects/$slug',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/cli': typeof CliRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
+  '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/cli': typeof CliRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
+  '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,16 @@ export interface FileRoutesById {
   '/cli': typeof CliRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
+  '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cli' | '/gui' | '/resume' | '/projects/$slug'
+  fullPaths: '/' | '/cli' | '/gui' | '/resume' | '/uses' | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cli' | '/gui' | '/resume' | '/projects/$slug'
-  id: '__root__' | '/' | '/cli' | '/gui' | '/resume' | '/projects/$slug'
+  to: '/' | '/cli' | '/gui' | '/resume' | '/uses' | '/projects/$slug'
+  id:
+    '__root__' | '/' | '/cli' | '/gui' | '/resume' | '/uses' | '/projects/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +86,7 @@ export interface RootRouteChildren {
   CliRoute: typeof CliRoute
   GuiRoute: typeof GuiRoute
   ResumeRoute: typeof ResumeRoute
+  UsesRoute: typeof UsesRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
 }
 
@@ -109,6 +120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResumeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uses': {
+      id: '/uses'
+      path: '/uses'
+      fullPath: '/uses'
+      preLoaderRoute: typeof UsesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/$slug': {
       id: '/projects/$slug'
       path: '/projects/$slug'
@@ -124,6 +142,7 @@ const rootRouteChildren: RootRouteChildren = {
   CliRoute: CliRoute,
   GuiRoute: GuiRoute,
   ResumeRoute: ResumeRoute,
+  UsesRoute: UsesRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
 }
 export const routeTree = rootRouteImport

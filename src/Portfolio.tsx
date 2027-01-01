@@ -168,6 +168,13 @@ export default function Portfolio() {
             {s} ↗
           </button>
         ))}
+        <Link
+          className="item"
+          to="/uses"
+          onClick={() => palette.current?.close()}
+        >
+          Tools I use ↗
+        </Link>
         <input
           type="search"
           placeholder="Find a project…"

@@ -37,10 +37,10 @@ function Study() {
         ))}
       </div>
       <p>{study.problem}</p>
-      <h2>What I tried</h2>
+      <h2>Approach and trade-offs</h2>
       <p>{study.decision}</p>
       <p>{study.tradeoff}</p>
-      <h2>How I checked it</h2>
+      <h2>Verification</h2>
       <p>{study.check}</p>
       <p className="outcome">{study.result}</p>
       {study.id === "billing" ? (
