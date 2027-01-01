@@ -4,7 +4,7 @@ One server-rendered TanStack Start application with a graphical portfolio and an
 
 ## Run locally
 
-Use Node 24 and npm. Run `npm ci` and `npm run dev`, then visit http://localhost:3000. For a production build, run `npm run build` and `npm start`.
+Use Node 24.5 or later in the Node 24 series and npm. Run `npm ci` and `npm run dev`, then visit http://localhost:3000. For a production build, run `npm run build` and `npm start`.
 
 Run `npm test` with the app running on port 3000. The tests use system Chromium at /usr/bin/chromium or Playwright’s Chromium installation (`npx playwright install chromium`).
 
@@ -24,6 +24,18 @@ At `/gui#contact`, the optional subject lives in memory until a reload. Enter or
 Visit `/resume` or run `resume` in willos. Try `cat ~/resume.txt`, `open ~/resume.pdf` or `resume --download`. The shared link `/cli?command=resume` only displays the résumé.
 
 After editing src/resume.ts, skills or contact details, run `node scripts/resume.mjs` against the updated local dev server. It prints the résumé to public/resume.pdf with Chromium. Check the page count and links, then rebuild to include the new file in dist/client.
+
+## Project archive and GitHub activity
+
+At `/gui#projects`, combine a text search with category, technology and language. The count includes case studies. The GUI and willos share the current selection in memory. Switching to the terminal from Projects shows the current matches. Entering a new `projects` command replaces the selection. Run `projects` alone or choose Clear filters to reset it.
+
+- `projects --personal --tech react --language typescript`
+- `projects --category case-studies --language python`
+- `projects --language c++ --tech petsc`
+
+Open `/gui#activity`, visit `/cli?command=activity` or run `activity`. GitHub’s public event stream may lag. The server reads up to 100 public events for gmovillanueva, then shows up to five distinct pushes, opened or merged pull requests and published releases. Pushes link to the head commit and show its subject when available. No token is required. The dev and start scripts honor the host’s HTTP proxy configuration.
+
+Requests share a 15-minute cache per server process and a four-second timeout across the feed and commit metadata requests. After a failure the server reuses the last successful result and retries on the next request after five minutes. With no usable history the interface labels a curated set of portfolio commits. GitHub loads separately from the portfolio content.
 
 ## Explore
 
