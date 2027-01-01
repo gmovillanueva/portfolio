@@ -65,6 +65,8 @@ Requests share a 15-minute cache per server process and a four-second timeout ac
 
 ## Explore
 
+See the [original portfolio comparison](docs/comparison/README.md) for desktop and mobile screenshots and a feature inventory. In willos, run `theme ls`, `theme info laserwave` or `banner name`. With the prompt focused, Ctrl+L clears the output and Ctrl+C cancels an unselected draft. Select text first to copy it.
+
 - Open `/uses` or run `uses` or `cat ~/uses.txt` for the tools and workflows in src/uses.ts. Switching to willos from this page runs `uses`.
 - Run `sysinfo` or `neofetch` to inspect the active willos session. The latest panel follows directory, theme and font changes and shows page uptime. It reads no host or hardware information.
 - Visit `/gui#personal` or run `projects --personal` to explore personal builds. The `personal` flag in src/projects.json controls inclusion. For matching project names, the local description and technology list take priority and a Contentful image takes precedence over the decorative illustration.

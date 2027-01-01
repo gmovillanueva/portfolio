@@ -14,7 +14,7 @@ Check an item when the feature is in main and its behavior has been verified. Li
 - [x] Carry over the original logo, portrait, ASCII artwork, typography and colors. Add a portrait toggle, particles, cursor and entrance motion.
 - [x] Use plain CSS. Remove SCSS from the shared skills listing.
 - [x] Brand the boot prompt, CLI header, page title, welcome message, banner, shell prompts and neofetch output as willos. Keep the original name banner available through `banner name`.
-- [ ] Compare both interfaces with the original sites. Inventory missing images, commands and test cases. Capture reference screenshots for desktop and mobile.
+- [x] Compare both interfaces with local renders of the original repositories. [Desktop and phone captures and inventory](docs/comparison/README.md) · [GUI and willos updates](https://github.com/gmovillanueva/portfolio/commit/61e8cbd00e386f6eb8b4c49cf365a573c5482ef835dc8ce8f99b898458d23ca1). Live domains were inaccessible from the comparison environment.
 
 **Check** that the GUI and CLI both work from a fresh tab, retain the selected theme after switching and preserve readable colors across every theme.
 
