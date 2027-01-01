@@ -27,6 +27,10 @@ After editing src/resume.ts, skills or contact details, run `node scripts/resume
 
 ## Explore
 
+- Open `/uses` or run `uses` or `cat ~/uses.txt` for the tools and workflows in src/uses.ts. Switching to willos from this page runs `uses`.
+- Run `sysinfo` or `neofetch` to inspect the active willos session. The latest panel follows directory, theme and font changes and shows page uptime. It reads no host or hardware information.
+- Visit `/gui#personal` or run `projects --personal` to explore personal builds. The `personal` flag in src/projects.json controls inclusion. For matching project names, the local description and technology list take priority and a Contentful image takes precedence over the decorative illustration.
+
 - Read the case studies at `/projects/willos`, `/projects/billing` and `/projects/agents`. Run `projects --featured`, `project billing` or `cat projects/agents/README.md` for their links in willos.
 - The gallery, command menu and terminal share the featured entries in src/studies.ts. The billing and contract demos use fictional data and run in the browser.
 
@@ -36,7 +40,7 @@ After editing src/resume.ts, skills or contact details, run `node scripts/resume
 - The breadcrumb tracks the visible section, case study or shell directory. Select a parent directory to move up in willos.
 - Run `snake` or visit `/cli?game=snake`. Use arrows, WASD, swipes or the direction buttons to collect pink bytes. Space pauses or resumes. Escape returns to the prompt. Your best score stays in this browser.
 - The startup screen runs once per tab. Escape skips it. Reduced motion skips animations.
-- Open “A few rabbit holes” under Experience, or try `notes`, `notes billing` and `cat notes/agents.txt` in willos. Both interfaces read the same stories in src/content.ts.
+- Open “Engineering decisions” under Experience, or try `notes`, `notes billing` and `cat notes/agents.txt` in willos. Both interfaces read the same stories in src/content.ts.
 - Try `help`, `tree`, `cd projects`, `ls`, `cat capyba-ui/README.md`, and `gui experience`. The filesystem is simulated. No commands run on the host.
 - Switch to the CLI from a section or case study to see the corresponding command. Switch back to restore your place. Draft input and expanded panels stay in memory during navigation. Terminal output and history stay in session storage. Theme, font size and mode preferences use local storage.
 - Try `man grep`, `find agents`, `grep python skills.txt`, `ls ~/experience` and `font 18`. Tab completes commands, arguments and paths. On mobile, tap Tab and select a suggestion.

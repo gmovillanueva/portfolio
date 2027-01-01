@@ -4,7 +4,7 @@ The GUI and the willos terminal share one TanStack Start application. Keep both 
 
 Check an item when the feature is in main and its behavior has been verified. Link the implementing commit or PR when closing a task. Leave partial work open and note what remains. Each phase lists a check to run before moving on.
 
-[Career timeline, navigation and terminal commands](https://github.com/gmovillanueva/portfolio/commit/b275f2f6ff91f65c2a215a059009813c4e94c480a85c1ffa27deb6d7a6abd6a6) · [Startup and shell effects](https://github.com/gmovillanueva/portfolio/commit/edb42f88826c960e0a3de2d93c689ce281a21263b46bacecc9b3e5bdfc1ff15d) · [Portrait scans, animated breadcrumbs and Snake](https://github.com/gmovillanueva/portfolio/commit/977580033ae712cd5d67b45531f00761798aa28d9f2b8a647d0bf1af3483d9ae) · [Contact prompt and résumé](https://github.com/gmovillanueva/portfolio/commit/3333f47f3d1a2aedf7c1d94f8998d62caeec75ad6e63606ac777250fecaec106)
+[Career timeline, navigation and terminal commands](https://github.com/gmovillanueva/portfolio/commit/b275f2f6ff91f65c2a215a059009813c4e94c480a85c1ffa27deb6d7a6abd6a6) · [Startup and shell effects](https://github.com/gmovillanueva/portfolio/commit/edb42f88826c960e0a3de2d93c689ce281a21263b46bacecc9b3e5bdfc1ff15d) · [Portrait scans, animated breadcrumbs and Snake](https://github.com/gmovillanueva/portfolio/commit/977580033ae712cd5d67b45531f00761798aa28d9f2b8a647d0bf1af3483d9ae) · [Contact prompt and résumé](https://github.com/gmovillanueva/portfolio/commit/3333f47f3d1a2aedf7c1d94f8998d62caeec75ad6e63606ac777250fecaec106) · [Tools, personal projects and system information](https://github.com/gmovillanueva/portfolio/commit/42a48467799476cb0191f4c3a983a1f062de02ad9c0a21e840c25b5055bd55ec)
 
 ## 1. Foundation and identity
 
@@ -42,7 +42,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [ ] Confirm employment dates, responsibilities, technologies and measurable outcomes for each role. Both views can display dates once supplied.
 - [x] Build a Git-inspired career timeline with expandable positions and visible progression between the Texas Precious Metals roles.
 - [x] Update the introduction and biography, group the toolbox by topic and share short engineering stories between Experience and the willos `notes` command.
-- [ ] Add current learning and personal projects, a system information panel and a /uses page for favorite tools. Keep the main toolbox short.
+- [x] Show current learning and development tools at `/uses`, personal projects at `/gui#personal` and live willos session information via `sysinfo` or `neofetch`. Keep the main toolbox short.
 - [ ] Extend the synthetic invoice demo at `/projects/billing` with a reproducible database benchmark. It already demonstrates an incorrect total and a false pass. Query measurements and the proposed talk remain open.
 - [ ] Confirm the résumé content and employment dates with Will before production. The one-page version at `/resume` includes a PDF, a contact link and matching `resume` and `resume --download` commands.
 - [ ] Extend the local fallback to cover all published content and assets. Test missing credentials, slow requests and partial CMS failures.
@@ -58,7 +58,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [x] Provide a searchable GUI gallery, technology labels, links and matching CLI project listings.
 - [x] Publish the willos, billing and agent verification studies at stable `/projects/{slug}` URLs with decisions, checks, results and interactive examples. Link to public source where available.
 - [ ] Add accessible image galleries with original screenshots, captions and architecture diagrams where useful.
-- [ ] Add archive filters by category, technology and language. Review sharp_boids, react_puzzles, recolor_deep and 2D_FEM_Solver for inclusion and confirm attribution.
+- [ ] Add archive filters by category, technology and language. Source review completed for the showcase. Included sharp_boids with credit to Craig Reynolds for the model and 2D_FEM_Solver as a mesh and discretization project. Revisit react_puzzles after the starter app changes and recolor_deep once it has source.
 - [x] Add featured filtering in `projects --featured`, project search in the command palette and case study links in `project <name>` and virtual README files.
 - [ ] Explore GitHub activity integration with caching and a fallback. Consider a technical blog or development journal.
 
