@@ -10,6 +10,8 @@ The portrait and mail windows have close, minimize and expand buttons. Use Escap
 
 Run `npm test` with the app running on port 3000. Install the three browser engines with `npx playwright install --with-deps chromium firefox webkit`. The full suite uses Chromium, with additional window and keyboard coverage in Firefox and WebKit. Run `node --test tests/windows.mjs` for those cross-browser checks alone.
 
+See [accessibility checks](docs/accessibility.md) for the optional axe scan, reflow tests and manual phone and screen reader checklist.
+
 The production server uses Node and Hono to serve Vite assets and prerendered pages. Requests with search parameters and server functions go to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
 
 ## Self-host with Docker

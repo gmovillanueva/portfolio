@@ -128,8 +128,9 @@ export default function Portfolio() {
       </a>
       <header>
         <div className="wrap bar">
-          <Link className="brand" to="/gui" aria-label="William Newton home">
-            <Logo width={38} />{" "}
+          <Link className="brand" to="/gui">
+            <Logo width={38} />
+            <b className="sr-only">William Newton home</b>{" "}
             <span>
               will<em>@</em>
               {cli ? "willos" : "newton"}
@@ -151,13 +152,16 @@ export default function Portfolio() {
           </nav>
           <button
             className="keys"
-            aria-label="Command menu"
             aria-haspopup="dialog"
             aria-keyshortcuts="Control+k Meta+k"
             onClick={() => palette.current?.showModal()}
           >
-            <span className="shortcut">⌘ K</span>
-            <span className="menu-label">☰ Menu</span>
+            <span className="shortcut">
+              <span className="sr-only">Command menu </span>⌘ K
+            </span>
+            <span className="menu-label">
+              ☰ <span className="sr-only">Command </span>Menu
+            </span>
           </button>
           <div className="switch">
             <button aria-pressed={!cli} onClick={() => cli && go(false)}>

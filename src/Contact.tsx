@@ -20,7 +20,7 @@ export function Contact() {
     }
   }
   return (
-    <section id="contact">
+    <section tabIndex={-1} id="contact">
       <h2>
         <em>04.</em> Get in touch
       </h2>

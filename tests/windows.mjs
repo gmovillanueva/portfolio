@@ -39,7 +39,9 @@ for (const engine of [chromium, firefox, webkit]) {
         await button("Restore portrait").click();
         await button("Expand portrait").click();
         await page.getByRole("dialog", { name: "Expanded portrait" }).waitFor();
-        await button("Toggle ASCII portrait").press("Enter");
+        await page
+          .getByRole("button", { name: /Toggle ASCII portrait/ })
+          .press("Enter");
         await page.locator(".photo[data-ascii=true]").waitFor();
         await page.keyboard.press("Escape");
         await page.locator(".portrait-window .expand:focus").waitFor();

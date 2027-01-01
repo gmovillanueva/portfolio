@@ -16,30 +16,39 @@ export function contrast(a: string, b: string) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-// Retain the theme's original color whenever it already meets AA on its base.
-function readable(color: string, base: string) {
-  if (contrast(color, base) >= 4.5) return color;
-  const target =
-    contrast("#ffffff", base) > contrast("#000000", base) ? 255 : 0;
-  const rgb = channels(color);
-  for (let step = 1; step < 20; step++) {
-    const candidate =
-      "#" +
-      rgb
-        .map((n) =>
-          Math.round(n + ((target - n) * step) / 20)
-            .toString(16)
-            .padStart(2, "0"),
-        )
-        .join("");
-    if (contrast(candidate, base) >= 4.5) return candidate;
-  }
-  return target ? "#ffffff" : "#000000";
+function mix(color: string, base: string, amount: number) {
+  const bg = channels(base);
+  return (
+    "#" +
+    channels(color)
+      .map((n, i) =>
+        Math.round(bg[i] + (n - bg[i]) * amount)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
 }
+
+// Use one text palette across the page and raised panels.
 export function palette(t: ThemeInterface) {
-  const text = (color: string) => readable(color, t.background);
+  const bg = t.background;
+  const target =
+    contrast("#ffffff", bg) > contrast("#000000", bg) ? "#ffffff" : "#000000";
+  const tint = mix(t.foreground, bg, 0.04);
+  const panel = contrast(target, tint) >= 4.5 ? tint : bg;
+  function text(color: string) {
+    for (let step = 0; step < 20; step++) {
+      const candidate = step ? mix(target, color, step / 20) : color;
+      if (contrast(candidate, bg) >= 4.5 && contrast(candidate, panel) >= 4.5)
+        return candidate;
+    }
+    return target;
+  }
   return {
-    "--bg": t.background,
+    "--bg": bg,
+    "--panel": panel,
+    "--muted": text(mix(t.foreground, bg, 0.78)),
     "--fg": text(t.foreground),
     "--gold": text(t.color_12),
     "--pink": text(t.color_02),

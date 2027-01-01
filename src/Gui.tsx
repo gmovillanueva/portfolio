@@ -93,7 +93,7 @@ export default function Gui() {
           <a href="#about">Scroll ↓</a>
         </div>
       </div>
-      <section id="about">
+      <section tabIndex={-1} id="about">
         <h2>
           <em>01.</em> About me
         </h2>
@@ -114,7 +114,7 @@ export default function Gui() {
           </dl>
         </details>
       </section>
-      <section id="experience">
+      <section tabIndex={-1} id="experience">
         <h2>
           <em>02.</em> Experience
         </h2>
@@ -187,7 +187,7 @@ export default function Gui() {
           </details>
         ))}
       </section>
-      <section id="projects">
+      <section tabIndex={-1} id="projects">
         <h2>
           <em>03.</em> Projects
         </h2>
@@ -292,7 +292,13 @@ export default function Gui() {
                         </a>
                         {p.caption && (
                           <figcaption>
-                            {p.caption} · <a href={p.image}>Full size ↗</a>
+                            {p.caption} ·{" "}
+                            <a
+                              href={p.image}
+                              aria-label={"Full size image of " + p.name}
+                            >
+                              Full size ↗
+                            </a>
                           </figcaption>
                         )}
                       </figure>
@@ -301,8 +307,16 @@ export default function Gui() {
                     <p>{p.description}</p>
                     <small>{p.tech.join(" · ")}</small>
                     <div>
-                      {p.repo && <a href={p.repo}>Source ↗</a>}{" "}
-                      {p.link && <a href={p.link}>Website ↗</a>}
+                      {p.repo && (
+                        <a href={p.repo} aria-label={"Source for " + p.name}>
+                          Source ↗
+                        </a>
+                      )}{" "}
+                      {p.link && (
+                        <a href={p.link} aria-label={"Website for " + p.name}>
+                          Website ↗
+                        </a>
+                      )}
                     </div>
                   </article>
                 ))}

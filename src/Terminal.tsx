@@ -501,7 +501,9 @@ export default function Terminal({
           {willosASCII}
         </pre>
         <div className="identity">
-          <strong>William Newton</strong>
+          <h1>
+            William Newton<span className="sr-only"> — willos terminal</span>
+          </h1>
           <span>Senior Software Engineer</span>
           <small>
             <span aria-hidden="true">●</span> {themes[theme].name} ·{" "}
@@ -627,6 +629,8 @@ export default function Terminal({
           placeholder="Type help to start"
           maxLength={300}
           autoCapitalize="off"
+          autoCorrect="off"
+          enterKeyHint="send"
           autoComplete="off"
           spellCheck={false}
           aria-label="Terminal command"

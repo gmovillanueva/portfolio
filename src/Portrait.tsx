@@ -35,7 +35,6 @@ export function Portrait() {
     >
       <button
         className="photo"
-        aria-label="Toggle ASCII portrait"
         aria-pressed={ascii}
         data-ascii={show}
         onPointerEnter={(e) => {
@@ -54,6 +53,7 @@ export function Portrait() {
         }}
       >
         <PortraitLayers />
+        <span className="sr-only">Toggle ASCII portrait</span>
         <span className="caption">
           <span>{ascii ? "[ IMG ]" : "[ ASCII ]"}</span>
           {preview && !ascii ? "Click to keep ASCII" : "Click to switch ↻"}

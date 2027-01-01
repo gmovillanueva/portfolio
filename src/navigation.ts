@@ -74,6 +74,7 @@ export function useMode() {
       if (!section && spot?.section && spot.y === 0) section = spot.section;
       if (section) {
         await navigate({ to: "/gui", hash: section });
+        document.getElementById(section)?.focus({ preventScroll: true });
         return;
       }
       if (spot?.study)
