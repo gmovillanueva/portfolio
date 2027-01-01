@@ -1,3 +1,4 @@
+import { imageProps } from "./images";
 import { Activity } from "./Activity";
 import { choices, matches, keys, defaultFilters } from "./archive";
 import { ProjectArt } from "./ProjectArt";
@@ -113,7 +114,7 @@ export default function Gui() {
                     {j.image && (
                       <img
                         loading="lazy"
-                        src={j.image}
+                        {...imageProps(j.image, "company")}
                         width={44}
                         height={44}
                         alt=""
@@ -246,7 +247,7 @@ export default function Gui() {
                         >
                           <img
                             loading="lazy"
-                            src={p.image}
+                            {...imageProps(p.image, "project")}
                             alt={p.caption ?? p.name}
                             width={1200}
                             height={800}

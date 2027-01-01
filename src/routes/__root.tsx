@@ -1,3 +1,4 @@
+import regular from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
 import "../style.css";
@@ -19,14 +20,17 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "William Newton • Software Engineer" },
+    ],
+    links: [
+      { rel: "icon", href: "/favicon.ico" },
       {
-        name: "description",
-        content:
-          "William Newton builds software, cloud infrastructure, and tools for checking AI coding agents. Explore his work in the GUI or the willos terminal.",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: regular,
+        crossOrigin: "anonymous",
       },
     ],
-    links: [{ rel: "icon", href: "/favicon.ico" }],
   }),
   shellComponent: Document,
   component: Portfolio,

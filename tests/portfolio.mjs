@@ -18,6 +18,10 @@ for (const width of [1440, 390])
       await page.locator(".boot").waitFor({ state: "hidden" });
       await page.evaluate(() => document.fonts.ready);
       await page.locator(".photo img").evaluate((i) => i.decode());
+      assert.match(
+        await page.locator(".photo img").evaluate((i) => i.currentSrc),
+        /portrait\/will-(320|400)\.webp$/,
+      );
       await page.screenshot({ path: "/tmp/portfolio-" + width + ".png" });
       assert(
         await page.evaluate(
@@ -53,6 +57,8 @@ for (const width of [1440, 390])
         await input.press("Enter");
       }
       await page.getByRole("img", { name: "willos" }).waitFor();
+      await input.click();
+      assert(await input.evaluate((el) => document.activeElement === el));
       assert.match(await page.title(), /willos/);
       assert.match(await page.locator("form label").innerText(), /will@willos/);
       await run("banner");

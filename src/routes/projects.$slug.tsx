@@ -1,3 +1,4 @@
+import { pageHead } from "../seo";
 import { Architecture } from "../Architecture";
 import { Benchmark } from "../Benchmark";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -10,12 +11,7 @@ export const Route = createFileRoute("/projects/$slug")({
     if (!study) throw notFound();
     return study;
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: loaderData?.title + " • William Newton" },
-      { name: "description", content: loaderData?.description },
-    ],
-  }),
+  head: ({ loaderData }) => pageHead("/projects/" + loaderData?.id),
   component: Study,
   notFoundComponent: () => (
     <Link to="/gui" hash="projects">

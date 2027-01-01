@@ -30,7 +30,14 @@ import {
 import { useShell, useWorkspace, setDraft } from "./store";
 import { themes } from "./allThemes";
 import { heroASCII, nameASCII, willosASCII } from "./ascii";
-import { commands, manual, complete, resolvePath, suggest } from "./shell";
+import {
+  parseCommand,
+  commands,
+  manual,
+  complete,
+  resolvePath,
+  suggest,
+} from "./shell";
 import { sections } from "./navigation";
 
 export default function Terminal({
@@ -162,10 +169,8 @@ export default function Terminal({
     return items.length > 0;
   }
   function run(raw: string, automatic = false, keepDraft = false) {
-    const command = raw.trim();
+    const { command, cmd, args, arg } = parseCommand(raw);
     if (!command) return;
-    const [cmd, ...args] = command.split(/\s+/),
-      arg = args.join(" ");
     let next = path;
     function output(): string {
       switch (cmd) {

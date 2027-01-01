@@ -1,3 +1,4 @@
+import { pageHead } from "../seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { email, github, linkedin, skills } from "../content";
 import {
@@ -10,7 +11,7 @@ import {
 } from "../resume";
 
 export const Route = createFileRoute("/resume")({
-  head: () => ({ meta: [{ title: "William Newton • Résumé" }] }),
+  head: () => pageHead("/resume"),
   component: Resume,
 });
 

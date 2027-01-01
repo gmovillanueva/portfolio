@@ -364,15 +364,14 @@ select {
 }
 .dust i {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 2px;
   height: 2px;
-  background: var(--gold);
   opacity: 0.3;
   animation: float 6s infinite alternate;
 }
-.dust i:nth-child(3n) {
-  background: var(--mint);
-}
+
 .shell {
   padding: 38px 0 20vh;
   overflow-wrap: anywhere;

@@ -15,6 +15,21 @@ import Logo from "./logo";
 import { useMode } from "./navigation";
 import { usePreferences } from "./store";
 
+// Animate six layers instead of assigning a compositor layer to every particle.
+const dustLayers = Array.from({ length: 6 }, (_, layer) =>
+  Array.from({ length: 15 }, (_, n) => 6 * n + layer)
+    .filter((i) => i < 86)
+    .map(
+      (i) =>
+        ((i * 73.17) % 100).toFixed(2) +
+        "vw " +
+        ((i * i * 1.61) % 100).toFixed(2) +
+        "vh var(--" +
+        (i % 3 === 2 ? "mint" : "gold") +
+        ")",
+    )
+    .join(","),
+);
 const sections = ["About", "Experience", "Projects", "Contact"];
 export default function Portfolio() {
   const { cli, go } = useMode();
@@ -84,15 +99,8 @@ export default function Portfolio() {
   return (
     <div className="os" style={style}>
       <div className="dust" aria-hidden="true">
-        {Array.from({ length: 86 }, (_, i) => (
-          <i
-            key={i}
-            style={{
-              left: ((i * 73.17) % 100) + "%",
-              top: ((i * i * 1.61) % 100) + "%",
-              animationDelay: -i * 0.37 + "s",
-            }}
-          />
+        {dustLayers.map((boxShadow, i) => (
+          <i key={i} style={{ boxShadow, animationDelay: -i * 1.9 + "s" }} />
         ))}
       </div>
       {boot && (

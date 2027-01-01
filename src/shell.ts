@@ -110,3 +110,9 @@ export function suggest(word: string) {
     );
   });
 }
+
+export function parseCommand(raw: string) {
+  const command = raw.trim();
+  const [cmd, ...args] = command.split(/\s+/);
+  return { command, cmd, args, arg: args.join(" ") };
+}

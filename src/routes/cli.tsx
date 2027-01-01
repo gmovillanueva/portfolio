@@ -1,3 +1,4 @@
+import { pageHead } from "../seo";
 import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { z } from "zod";
 import { studies } from "../studies";
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/cli")({
       .optional()
       .catch(undefined),
   }),
-  head: () => ({ meta: [{ title: "willos • William Newton" }] }),
+  head: () => pageHead("/cli"),
   component: Cli,
 });
 function Cli() {

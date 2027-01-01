@@ -1,3 +1,4 @@
+import { portraitSources } from "./images";
 import { useEffect, useRef, useState } from "react";
 import { heroASCII } from "./ascii";
 import { usePreferences } from "./store";
@@ -6,7 +7,9 @@ function PortraitLayers() {
   return (
     <span className="picture">
       <img
-        src="/images/heroimage.webp"
+        src="/images/portrait/will-400.webp"
+        srcSet={portraitSources}
+        sizes="(max-width: 490px) 81vw, (max-width: 760px) 395px, (max-width: 1220px) 33vw, 395px"
         alt="William Newton"
         width={3816}
         height={3816}

@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CliRouteImport } from './routes/cli'
 import { Route as GuiRouteImport } from './routes/gui'
 import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as UsesRouteImport } from './routes/uses'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 
@@ -36,6 +38,16 @@ const ResumeRoute = ResumeRouteImport.update({
   path: '/resume',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UsesRoute = UsesRouteImport.update({
   id: '/uses',
   path: '/uses',
@@ -52,6 +64,8 @@ export interface FileRoutesByFullPath {
   '/cli': typeof CliRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
@@ -60,6 +74,8 @@ export interface FileRoutesByTo {
   '/cli': typeof CliRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
@@ -69,16 +85,42 @@ export interface FileRoutesById {
   '/cli': typeof CliRoute
   '/gui': typeof GuiRoute
   '/resume': typeof ResumeRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/uses': typeof UsesRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cli' | '/gui' | '/resume' | '/uses' | '/projects/$slug'
+  fullPaths:
+    | '/'
+    | '/cli'
+    | '/gui'
+    | '/resume'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/uses'
+    | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cli' | '/gui' | '/resume' | '/uses' | '/projects/$slug'
+  to:
+    | '/'
+    | '/cli'
+    | '/gui'
+    | '/resume'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/uses'
+    | '/projects/$slug'
   id:
-    '__root__' | '/' | '/cli' | '/gui' | '/resume' | '/uses' | '/projects/$slug'
+    | '__root__'
+    | '/'
+    | '/cli'
+    | '/gui'
+    | '/resume'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/uses'
+    | '/projects/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -86,6 +128,8 @@ export interface RootRouteChildren {
   CliRoute: typeof CliRoute
   GuiRoute: typeof GuiRoute
   ResumeRoute: typeof ResumeRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   UsesRoute: typeof UsesRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
 }
@@ -120,6 +164,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResumeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uses': {
       id: '/uses'
       path: '/uses'
@@ -142,6 +200,8 @@ const rootRouteChildren: RootRouteChildren = {
   CliRoute: CliRoute,
   GuiRoute: GuiRoute,
   ResumeRoute: ResumeRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   UsesRoute: UsesRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
 }

@@ -1,7 +1,8 @@
+import { pageHead } from "../seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { tools, learning } from "../uses";
 export const Route = createFileRoute("/uses")({
-  head: () => ({ meta: [{ title: "Tools I use • William Newton" }] }),
+  head: () => pageHead("/uses"),
   component: Uses,
 });
 function Uses() {
