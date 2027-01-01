@@ -6,7 +6,9 @@ One server-rendered TanStack Start application with a graphical portfolio and an
 
 Use Node 24.5 or later in the Node 24 series and npm. Run `npm ci` and `npm run dev`, then visit http://localhost:3000. For a production build, run `npm run build` and `npm start`.
 
-Run `npm test` with the app running on port 3000. The tests use system Chromium at /usr/bin/chromium or Playwright’s Chromium installation (`npx playwright install chromium`).
+The portrait and mail windows have close, minimize and expand buttons. Use Escape to exit an expanded window. Reopening a window keeps the selected portrait style and email subject within the current session. In willos, Tab shows completions and another Tab moves focus out of the input.
+
+Run `npm test` with the app running on port 3000. Install the three browser engines with `npx playwright install --with-deps chromium firefox webkit`. The full suite uses Chromium, with additional window and keyboard coverage in Firefox and WebKit. Run `node --test tests/windows.mjs` for those cross-browser checks alone.
 
 The production server uses Node and Hono to serve Vite assets and pass requests to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
 

@@ -515,7 +515,7 @@ export default function Terminal({
         />
       )}
       {effect && <ShellEffect effect={effect} dismiss={dismiss} />}
-      <div role="log">
+      <div role="log" aria-label="Terminal output">
         {lines.map((l, i) => (
           <div key={i}>
             <strong>will@willos {l.path} ❯ </strong>
@@ -581,9 +581,10 @@ export default function Terminal({
           autoComplete="off"
           spellCheck={false}
           aria-label="Terminal command"
+          aria-describedby="completion-hint"
           onKeyDown={(e) => {
             const f = e.currentTarget;
-            if (e.key === "Tab" && f.value && !e.shiftKey) {
+            if (e.key === "Tab" && f.value && !e.shiftKey && !choices.length) {
               if (autocomplete()) e.preventDefault();
             }
             if (e.key === "Escape") setChoices([]);
@@ -611,8 +612,15 @@ export default function Terminal({
           Tab
         </button>
       </form>
+      <span id="completion-hint" className="sr-only">
+        Tab completes commands. When suggestions appear, press Tab again to move
+        to the controls.
+      </span>
+      <span className="sr-only" role="status">
+        {choices.length ? choices.length + " suggestions available" : ""}
+      </span>
       {choices.length > 0 && (
-        <div className="tags" aria-label="Completions">
+        <div className="tags" role="group" aria-label="Completions">
           {choices.map((choice) => (
             <button
               key={choice}

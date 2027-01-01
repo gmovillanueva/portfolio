@@ -1,3 +1,4 @@
+import { WindowPanel } from "./WindowPanel";
 import { portraitSources } from "./images";
 import { useEffect, useRef, useState } from "react";
 import { heroASCII } from "./ascii";
@@ -27,37 +28,38 @@ export function Portrait() {
   const [preview, setPreview] = useState(false);
   const show = ascii || preview;
   return (
-    <button
-      className="photo"
-      aria-label="Toggle ASCII portrait"
-      aria-pressed={ascii}
-      data-ascii={show}
-      onPointerEnter={(e) => {
-        if (
-          e.pointerType === "mouse" &&
-          matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)")
-            .matches
-        )
-          setPreview(true);
-      }}
-      onPointerLeave={() => setPreview(false)}
-      onClick={() => {
-        setPreview(false);
-        toggle(!ascii);
-      }}
+    <WindowPanel
+      name="portrait"
+      title={show ? "will.txt" : "will.webp"}
+      className="portrait-window"
     >
-      <span className="titlebar">
-        <i />
-        <i />
-        <i />
-        <span>{show ? "will.txt" : "will.webp"}</span>
-      </span>
-      <PortraitLayers />
-      <span className="caption">
-        <span>{ascii ? "[ IMG ]" : "[ ASCII ]"}</span>
-        {preview && !ascii ? "Click to keep ASCII" : "Click to switch ↻"}
-      </span>
-    </button>
+      <button
+        className="photo"
+        aria-label="Toggle ASCII portrait"
+        aria-pressed={ascii}
+        data-ascii={show}
+        onPointerEnter={(e) => {
+          if (
+            e.pointerType === "mouse" &&
+            matchMedia(
+              "(hover:hover) and (prefers-reduced-motion:no-preference)",
+            ).matches
+          )
+            setPreview(true);
+        }}
+        onPointerLeave={() => setPreview(false)}
+        onClick={() => {
+          setPreview(false);
+          toggle(!ascii);
+        }}
+      >
+        <PortraitLayers />
+        <span className="caption">
+          <span>{ascii ? "[ IMG ]" : "[ ASCII ]"}</span>
+          {preview && !ascii ? "Click to keep ASCII" : "Click to switch ↻"}
+        </span>
+      </button>
+    </WindowPanel>
   );
 }
 

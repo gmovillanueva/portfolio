@@ -10,6 +10,7 @@ import {
   useNavigate,
   getRouteApi,
 } from "@tanstack/react-router";
+import { palette as themePalette } from "./contrast";
 import { themes } from "./allThemes";
 import Logo from "./logo";
 import { useMode } from "./navigation";
@@ -70,7 +71,7 @@ export default function Portfolio() {
   }, []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (document.querySelector("dialog.snake[open]")) return;
+      if (document.querySelector("dialog[open]")) return;
       if (e.key === "Escape") setBoot(false);
       if (e.ctrlKey || e.metaKey) {
         if (e.key.toLowerCase() === "k") {
@@ -86,16 +87,7 @@ export default function Portfolio() {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [cli, go]);
-  const t = themes[theme];
-  const style = {
-    "--bg": t.background,
-    "--fg": t.foreground,
-    "--gold": t.color_12,
-    "--pink": t.color_02,
-    "--mint": t.color_13,
-    "--green": t.color_03,
-    "--white": t.color_16,
-  } as React.CSSProperties;
+  const style = themePalette(themes[theme]) as React.CSSProperties;
   return (
     <div className="os" style={style}>
       <div className="dust" aria-hidden="true">
@@ -120,6 +112,16 @@ export default function Portfolio() {
           Loading…
         </div>
       )}
+      <a
+        className="skip"
+        href="#content"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById(cli ? "cmd" : "content")?.focus();
+        }}
+      >
+        Skip to {cli ? "terminal" : "content"}
+      </a>
       <header>
         <div className="wrap bar">
           <Link className="brand" to="/gui" aria-label="William Newton home">
@@ -129,7 +131,7 @@ export default function Portfolio() {
               {cli ? "willos" : "newton"}
             </span>
           </Link>
-          <nav>
+          <nav aria-label="Portfolio sections">
             {sections.map((s, i) => (
               <a
                 key={s}
@@ -162,7 +164,11 @@ export default function Portfolio() {
         <Breadcrumbs />
       </header>
       <ModeScan cli={cli} />
-      <dialog ref={palette} onClose={() => setFilter("")}>
+      <dialog
+        aria-label="Command menu"
+        ref={palette}
+        onClose={() => setFilter("")}
+      >
         <button onClick={() => palette.current?.close()}>Close ×</button>
         <h2>Go to</h2>
         {[...sections, cli ? "GUI" : "Terminal"].map((s, i) => (
@@ -256,7 +262,7 @@ export default function Portfolio() {
           </select>
         </label>
       </dialog>
-      <main className="wrap" key={String(cli)}>
+      <main id="content" tabIndex={-1} className="wrap" key={String(cli)}>
         <Outlet />
       </main>
     </div>

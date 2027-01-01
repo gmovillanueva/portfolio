@@ -190,14 +190,15 @@ p {
   background: var(--mint);
   transform: translateY(-3px);
 }
-.photo {
+.portrait-window {
   width: 91%;
   max-width: 395px;
   justify-self: center;
   position: relative;
   background: var(--panel);
   padding: 0;
-  border-color: var(--muted);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
   box-shadow:
     10px 10px 0 var(--bg),
     11px 11px 0 var(--pink);
@@ -210,17 +211,95 @@ p {
   color: var(--muted);
   gap: 7px;
 }
-.titlebar i {
-  width: 10px;
-  height: 10px;
-  border-radius: 100%;
-  background: var(--pink);
+.photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
 }
-.titlebar i:nth-child(2) {
-  background: var(--gold);
+.window-panel .titlebar {
+  gap: 2px;
+  padding: 4px 10px;
 }
-.titlebar i:nth-child(3) {
-  background: var(--mint);
+.titlebar button {
+  padding: 0;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--bg);
+  font-weight: bold;
+  font-size: 14px;
+  background: radial-gradient(circle, var(--dot) 9px, transparent 10px);
+}
+.titlebar button:hover {
+  background: radial-gradient(circle, var(--dot) 12px, transparent 13px);
+}
+.titlebar .close {
+  --dot: var(--pink);
+}
+.titlebar .minimize {
+  --dot: var(--gold);
+}
+.titlebar .expand {
+  --dot: var(--mint);
+}
+.window-panel .reopen {
+  width: 100%;
+  border: 0;
+  color: var(--mint);
+}
+.window-panel dialog {
+  padding: 0;
+  width: min(92vw, 880px);
+  max-height: 90dvh;
+}
+.portrait-window dialog {
+  width: min(92vw, 76dvh, 820px);
+}
+body:has(.window-panel dialog[open]) {
+  overflow: hidden;
+}
+.skip,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  background: var(--bg);
+  color: var(--gold);
+  padding: 12px;
+  z-index: 20;
+}
+.os :is(a, button, summary, input, select):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.os :is(a, button, summary, input, select) {
+  scroll-margin-top: 145px;
+}
+.window-panel button:focus-visible {
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  .titlebar button,
+  .switch button,
+  .keys,
+  .shell .complete,
+  .shell .tags button {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 .titlebar span {
   margin-left: auto;
@@ -510,7 +589,7 @@ main {
   .shell input {
     font-size: 16px;
   }
-  .photo {
+  .portrait-window {
     width: 94%;
   }
 }

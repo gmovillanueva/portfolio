@@ -1,3 +1,4 @@
+import { WindowPanel } from "./WindowPanel";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { email } from "./content";
@@ -24,13 +25,7 @@ export function Contact() {
         <em>04.</em> Get in touch
       </h2>
       <p>Have a project in mind or a favorite Linux distro to defend?</p>
-      <div className="mailbox">
-        <div className="titlebar">
-          <i />
-          <i />
-          <i />
-          willos / mail
-        </div>
+      <WindowPanel name="mail" title="willos / mail" className="mailbox">
         <div className="mail-body">
           <div className="mail-row">
             <a href={"mailto:" + email}>{email}</a>
@@ -63,7 +58,7 @@ export function Contact() {
             <Link to="/resume">View résumé →</Link>
           </div>
         </div>
-      </div>
+      </WindowPanel>
     </section>
   );
 }
