@@ -1,3 +1,5 @@
+import { Architecture } from "../Architecture";
+import { Benchmark } from "../Benchmark";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { studies } from "../studies";
@@ -37,6 +39,7 @@ function Study() {
         ))}
       </div>
       <p>{study.problem}</p>
+      <Architecture key={study.id} id={study.id} />
       <h2>Approach and trade-offs</h2>
       <p>{study.decision}</p>
       <p>{study.tradeoff}</p>
@@ -44,7 +47,10 @@ function Study() {
       <p>{study.check}</p>
       <p className="outcome">{study.result}</p>
       {study.id === "billing" ? (
-        <Billing />
+        <>
+          <Billing />
+          <Benchmark />
+        </>
       ) : study.id === "agents" ? (
         <Contract />
       ) : (

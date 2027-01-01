@@ -1,7 +1,9 @@
 import { email, github, linkedin, skills, fallback } from "./content";
 
 export const employer = fallback.jobs[0].company;
+export const earlier = fallback.jobs.filter((j) => j.company !== employer);
 export const roles = fallback.jobs
+  .filter((j) => j.company === employer)
   .map((job) => job.title)
   .reverse()
   .join(" → ");
@@ -32,6 +34,7 @@ export const resumeText = [
   employer,
   roles,
   ...highlights,
+  ...earlier.map((j) => [j.company, j.title, j.period, j.detail].join(" · ")),
   ...builds.map(([title, body]) => title + " — " + body),
   ...Object.entries(skills).map(
     ([title, items]) => title + " — " + items.join(", "),

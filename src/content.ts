@@ -42,6 +42,7 @@ export type Portfolio = {
     description: string;
     tech: string[];
     personal?: boolean;
+    caption?: string;
     repo?: string;
     image?: string;
     link?: string;
@@ -68,6 +69,30 @@ export const fallback: Portfolio = {
       company: "Texas Precious Metals",
       detail:
         "My work at Texas Precious Metals spans React interfaces, Python APIs and PostgreSQL. I followed billing requests across those layers to isolate expensive reads and verify that changes preserved invoice totals.",
+    },
+    {
+      company: "Lykkå Village",
+      title: "Senior Fullstack Engineer",
+      period: "Started Jun 2021",
+      image: "/images/archive/Logo_001.webp",
+      detail:
+        "I addressed client-side rendering bottlenecks with Next.js and led the adoption of CircleCI and Harness for continuous integration and delivery.",
+    },
+    {
+      company: "Lykkå Village",
+      title: "Fullstack Software Engineer",
+      period: "Jun 2018 – Jun 2021",
+      image: "/images/archive/Logo_001.webp",
+      detail:
+        "I led accessibility improvements, built the mobile interface and established a shared style guide for design and engineering.",
+    },
+    {
+      company: "Texas A&M University",
+      title: "Junior Software Engineer",
+      period: "Jun 2016 – Jun 2018",
+      image: "/images/archive/tam-logo.png",
+      detail:
+        "I extended a monorepo to support private and public libraries, separated application logic into modules and documented the components for other engineers.",
     },
   ],
 };

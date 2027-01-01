@@ -1,6 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { email, github, linkedin, skills } from "../content";
-import { summary, employer, roles, highlights, builds } from "../resume";
+import {
+  earlier,
+  summary,
+  employer,
+  roles,
+  highlights,
+  builds,
+} from "../resume";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({ meta: [{ title: "William Newton • Résumé" }] }),
@@ -40,6 +47,15 @@ function Resume() {
           <li key={line}>{line}</li>
         ))}
       </ul>
+      {earlier.map((j) => (
+        <div key={j.title} className="prior-role">
+          <h3>
+            {j.company} · {j.title}
+          </h3>
+          <strong>{j.period}</strong>
+          <p>{j.detail}</p>
+        </div>
+      ))}
       <h2>Selected projects</h2>
       {builds.map(([title, body]) => (
         <div key={title}>

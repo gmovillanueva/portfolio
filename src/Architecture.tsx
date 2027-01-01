@@ -1,0 +1,130 @@
+import { useState } from "react";
+type NodeInfo = [label: string, detail: string];
+type Flow = { title: string; nodes: [NodeInfo, NodeInfo, NodeInfo, NodeInfo] };
+const flows: Record<string, Flow> = {
+  billing: {
+    title: "One filter, two scopes",
+    nodes: [
+      [
+        "Filter request",
+        "React sends the selected filters and page bounds to FastAPI. Changing page size should have no effect on the amount owed.",
+      ],
+      [
+        "Page query",
+        "PostgreSQL applies the filters and returns a bounded set of invoices. The browser only mounts the rows needed for the viewport.",
+      ],
+      [
+        "Summary query",
+        "The aggregate uses the same filters across all matches. A stored field avoids extracting the value from every JSON document during the scan.",
+      ],
+      [
+        "Billing view",
+        "The grid shows one page alongside the full total. The example below demonstrates how using a page subtotal can pass a small test and fail on a larger dataset.",
+      ],
+    ],
+  },
+  agents: {
+    title: "Verifying a change across repositories",
+    nodes: [
+      [
+        "Revision pair",
+        "Pin the proposed API and client revisions together. A result from another pair cannot certify this change.",
+      ],
+      [
+        "API producer",
+        "Run the proposed API and capture the response. Checking only the ID can miss a field that the client relies on.",
+      ],
+      [
+        "Client code",
+        "Load the candidate client and its expectations. A local test using a saved fixture can still pass after the API has changed.",
+      ],
+      [
+        "Contract check",
+        "Feed the real candidate response to the candidate client. Remove a required field as a negative control to confirm the test detects the break.",
+      ],
+    ],
+  },
+  willos: {
+    title: "What survives a mode switch?",
+    nodes: [
+      [
+        "Mode switch",
+        "TanStack Router changes the active route under a shared application layout. The selected section determines which terminal command to display.",
+      ],
+      [
+        "URL state",
+        "A shared link identifies a case study, a theme or an allowed read-only command. Anyone opening that URL can see this part of the state.",
+      ],
+      [
+        "Local state",
+        "Zustand keeps scrolling position and unfinished commands in memory. Session storage keeps terminal history through reloads in this tab.",
+      ],
+      [
+        "Active view",
+        "The route selects the GUI or terminal. Both views use the same portfolio data. Returning to the GUI restores the location saved before the switch.",
+      ],
+    ],
+  },
+};
+export function Architecture({ id }: { id: string }) {
+  const [selected, select] = useState(0);
+  const flow = flows[id];
+  if (!flow) return null;
+  function node(i: number) {
+    return (
+      <button
+        type="button"
+        aria-pressed={i === selected}
+        aria-controls="node-detail"
+        onClick={() => select(i)}
+      >
+        <small>0{i + 1}</small>
+        {flow.nodes[i][0]}
+      </button>
+    );
+  }
+  function wires(reverse: boolean) {
+    return (
+      <svg
+        className={reverse ? "join" : ""}
+        aria-hidden="true"
+        viewBox="0 0 100 12"
+        preserveAspectRatio="none"
+      >
+        {[1, 2].map((i) => (
+          <path
+            key={i}
+            className={
+              selected === 3 || selected === i || (selected === 0 && !reverse)
+                ? "active"
+                : ""
+            }
+            d={`M50 0 V3 Q50 6 ${i === 1 ? 46 : 54} 6 H${i === 1 ? 28 : 72} Q${i === 1 ? 24 : 76} 6 ${i === 1 ? 24 : 76} 9 V12`}
+          />
+        ))}
+      </svg>
+    );
+  }
+  return (
+    <figure className="architecture" id="architecture">
+      <figcaption>
+        <em>Architecture</em>
+        <h2>{flow.title}</h2>Select a step to inspect the flow.
+      </figcaption>
+      <div className="flow">
+        {node(0)}
+        {wires(false)}
+        <div>
+          {node(1)}
+          {node(2)}
+        </div>
+        {wires(true)}
+        {node(3)}
+      </div>
+      <div id="node-detail" aria-live="polite">
+        <strong>{flow.nodes[selected][0]}</strong>
+        <p>{flow.nodes[selected][1]}</p>
+      </div>
+    </figure>
+  );
+}

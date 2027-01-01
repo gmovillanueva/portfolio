@@ -88,7 +88,7 @@ async function readContent(): Promise<Portfolio> {
             name: title,
             description: projects[i]?.description || p.description || "",
             tech: projects[i]?.tech ?? p.technology ?? [],
-            image: image(p.projectImage),
+            image: image(p.projectImage) ?? projects[i]?.image,
           };
         }
       })
@@ -106,8 +106,8 @@ async function readContent(): Promise<Portfolio> {
             title: j.jobTitle,
             company: j.companyName,
             detail: j.bulletPoints || jobs[index]?.detail,
-            period: jobPeriod(j),
-            image: image(j.companyImage),
+            period: jobPeriod(j) ?? jobs[index]?.period,
+            image: image(j.companyImage) ?? jobs[index]?.image,
           };
         }
       })

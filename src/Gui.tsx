@@ -95,8 +95,8 @@ export default function Gui() {
             const key = j.company + j.title;
             const promoted =
               data.jobs[i + 1]?.company === j.company &&
-              j.title === "Senior Software Engineer" &&
-              data.jobs[i + 1]?.title === "Software Engineer";
+              j.title.startsWith("Senior ") &&
+              !data.jobs[i + 1]?.title.startsWith("Senior ");
             const open = expanded[key] ?? false;
             return (
               <article key={key}>
@@ -200,13 +200,25 @@ export default function Gui() {
                   <article key={p.name}>
                     {personal && !p.image && <ProjectArt name={p.name} />}
                     {p.image && (
-                      <img
-                        loading="lazy"
-                        src={p.image}
-                        alt={p.name}
-                        width={700}
-                        height={360}
-                      />
+                      <figure className="archive-shot">
+                        <a
+                          href={p.image}
+                          aria-label={"Open full image of " + p.name}
+                        >
+                          <img
+                            loading="lazy"
+                            src={p.image}
+                            alt={p.caption ?? p.name}
+                            width={1200}
+                            height={800}
+                          />
+                        </a>
+                        {p.caption && (
+                          <figcaption>
+                            {p.caption} · <a href={p.image}>Full size ↗</a>
+                          </figcaption>
+                        )}
+                      </figure>
                     )}
                     <h3>{p.name}</h3>
                     <p>{p.description}</p>
