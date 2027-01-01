@@ -10,12 +10,22 @@ Run `npm test` with the app running on port 3000. The tests use system Chromium 
 
 The production server uses Node and Hono to serve Vite assets and pass requests to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
 
+## Checks and release assets
+
+Run `npm run test:unit` for Vitest. The GitHub Actions workflow uses Node 24, installs locked dependencies, runs Vitest, builds and type-checks the application, then runs the browser and HTTP checks against the production server. It runs on pull requests and pushes to main with read-only repository access.
+
+The canonical origin defaults to `https://willnewton.tech`. Set `VITE_SITE_URL` to a public origin before building to override it. The homepage and `/gui` share one canonical URL. Theme, game and command parameters stay out of canonical URLs and the sitemap. The server serves `/robots.txt` and `/sitemap.xml` from the same configuration as the page metadata.
+
+- Regenerate the five portrait sizes with `npm run images` after replacing public/images/heroimage.webp.
+- Run `npm run cards` with Chromium installed after changing a title, portrait, domain or branding. The script renders 1200 × 630 cards from the route data and local assets.
+- Commit the generated files under public/images and rebuild. The HTTP tests verify each canonical route and card. Verify external link previews again after the production domain cutover.
+
 ## Architecture
 
 - TanStack Router generates src/routeTree.gen.ts from src/routes. Edit the route files and run the dev server or build to refresh the generated tree.
 - The root route loads portfolio data through a server function. The persistent layout contains the boot screen, navigation and command palette.
 - Zustand manages GUI preferences and the terminal session. The router owns the active interface. Zod validates deep links, saved terminal sessions and Contentful responses.
-- The original portrait is served directly from public/images. Contentful assets load on demand.
+- The original portrait stays in public/images. The browser picks a responsive WebP derivative. Contentful thumbnails load on demand and full-size gallery links preserve the original URL.
 
 ## Contact and résumé
 

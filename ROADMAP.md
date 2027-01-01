@@ -96,11 +96,13 @@ Revisit Astro if the site becomes primarily static editorial content.
 
 ## 6. Quality and release
 
+[Responsive images, search metadata and tests](https://github.com/gmovillanueva/portfolio/commit/671afd0d14f5933d658d351185a117ad2802145e39cad834d9c851a5208a2048) · [GitHub Actions checks](https://github.com/gmovillanueva/portfolio/commit/7c89421262adcfbe577773a1b655d44b39da394b85e3280400473714556040e0)
+
 - [x] Add Chromium tests for desktop and mobile covering mode changes, portrait toggle, projects, experience, themes, terminal commands and reloads.
-- [ ] Port relevant original unit tests. Add Vitest coverage for parsing, filesystem traversal, theme mapping and CMS fallback. Run type checks, tests and production builds in CI.
+- [x] Cover the original terminal banner and prompt focus in Chromium. Add Vitest coverage for parsing, filesystem traversal, theme mapping and CMS fallback. Configure type checks, tests and production builds in GitHub Actions.
 - [ ] Test Firefox, WebKit and physical phones. Audit screen reader output, contrast, focus, zoom, motion and touch targets.
-- [ ] Generate responsive portrait variants and request appropriately sized Contentful images. Compare visual quality with the originals.
-- [ ] Review performance, image sizes, particle cost, font loading and route bundles. Add SEO metadata, sitemap, canonical URLs and social preview images.
+- [x] Generate five responsive portrait variants, compare them with the original and request sized Contentful thumbnails. Verify live CMS images during deployment checks.
+- [x] Review image sizes, particles, fonts and route bundles. Group the particles into six animated layers, preload the regular font and add search metadata, a sitemap, canonical URLs and seven social cards.
 - [ ] Set up Vercel preview deployments and verify CMS configuration, résumé downloads and internal links before production.
 - [ ] Plan a reversible domain cutover. Preserve existing willnewton.tech links and redirect gui.willnewton.tech to /gui. Verify HTTPS, redirects and rollback before retiring any deployment.
 
