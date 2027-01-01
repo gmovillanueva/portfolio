@@ -1,6 +1,6 @@
 # William Newton’s portfolio
 
-One server-rendered TanStack Start application with a graphical portfolio and an interactive terminal. The first visit opens the GUI. The home page remembers the mode selected with the switch. Direct links to /gui and /cli always open the requested interface.
+One TanStack Start application with a graphical portfolio and an interactive terminal. The first visit opens the GUI. The home page remembers the mode selected with the switch. Direct links to /gui and /cli always open the requested interface.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ The portrait and mail windows have close, minimize and expand buttons. Use Escap
 
 Run `npm test` with the app running on port 3000. Install the three browser engines with `npx playwright install --with-deps chromium firefox webkit`. The full suite uses Chromium, with additional window and keyboard coverage in Firefox and WebKit. Run `node --test tests/windows.mjs` for those cross-browser checks alone.
 
-The production server uses Node and Hono to serve Vite assets and pass requests to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
+The production server uses Node and Hono to serve Vite assets and prerendered pages. Requests with search parameters and server functions go to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
 
 ## Self-host with Docker
 
@@ -24,7 +24,7 @@ docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges -p 1
 
 Visit http://localhost:3000/gui or http://localhost:3000/cli. The optional check starts a disposable container with no external network and probes the HTML routes, sitemap, portrait and PDF from inside it. The image runs as the Node user and checks `/robots.txt` for readiness. Changing `PORT` requires updating the container side of the port mapping too.
 
-For a different canonical origin, pass `--build-arg VITE_SITE_URL=https://your-domain.example` to the build. To use Contentful, pass `--env-file .env.local` to the run command before the image name. Keep that file limited to runtime settings. The build context excludes environment files and Git history. For a corporate registry proxy, Docker supports `--build-arg HTTPS_PROXY` and the install step accepts a trusted public CA bundle via `--secret id=ca,src=/path/to/ca.pem`.
+For a different canonical origin, pass `--build-arg VITE_SITE_URL=https://your-domain.example` to the build. The build context excludes environment files and Git history. For a corporate registry proxy, Docker supports `--build-arg HTTPS_PROXY` and the install step accepts a trusted public CA bundle via `--secret id=ca,src=/path/to/ca.pem`.
 
 ## Checks and release assets
 
@@ -39,9 +39,9 @@ The canonical origin defaults to `https://willnewton.tech`. Set `VITE_SITE_URL` 
 ## Architecture
 
 - TanStack Router generates src/routeTree.gen.ts from src/routes. Edit the route files and run the dev server or build to refresh the generated tree.
-- The root route loads portfolio data through a server function. The persistent layout contains the boot screen, navigation and command palette.
-- Zustand manages GUI preferences and the terminal session. The router owns the active interface. Zod validates deep links, saved terminal sessions and Contentful responses.
-- The original portrait stays in public/images. The browser picks a responsive WebP derivative. Contentful thumbnails load on demand and full-size gallery links preserve the original URL.
+- The GUI, résumé and willos import the same versioned portfolio data. The persistent layout contains the boot screen, navigation and command palette.
+- Zustand manages GUI preferences and the terminal session. The router owns the active interface. Zod validates deep links and saved terminal sessions.
+- The original portrait stays in public/images. The browser picks a responsive WebP derivative. Gallery thumbnails and full-size links use the archived images in Git.
 
 ## Contact and résumé
 
@@ -69,7 +69,7 @@ See the [original portfolio comparison](docs/comparison/README.md) for desktop a
 
 - Open `/uses` or run `uses` or `cat ~/uses.txt` for the tools and workflows in src/uses.ts. Switching to willos from this page runs `uses`.
 - Run `sysinfo` or `neofetch` to inspect the active willos session. The latest panel follows directory, theme and font changes and shows page uptime. It reads no host or hardware information.
-- Visit `/gui#personal` or run `projects --personal` to explore personal builds. The `personal` flag in src/projects.json controls inclusion. For matching project names, the local description and technology list take priority and a Contentful image takes precedence over the decorative illustration.
+- Visit `/gui#personal` or run `projects --personal` to explore personal builds. The `personal` flag in src/projects.json controls inclusion. Add a local image path to show a screenshot in place of the illustration.
 
 - Read `/journal` or run `journal checkout` in willos. Add entries in `src/journal.ts` with a stable ID and a related study.
 - Open `/talk` or run `talk` in willos for the five-minute billing walkthrough. Use the left and right arrows or the slide controls, expand speaker notes as needed and share the current slide URL. Slide four reads the same synthetic measurements as the interactive benchmark.
@@ -91,7 +91,7 @@ See the [original portfolio comparison](docs/comparison/README.md) for desktop a
 
 ## Rendering benchmark
 
-Run `npm run build` and `npm run benchmark:render` to compare server responses with static snapshots and test a simulated CMS update. See [measurements and framework decisions](docs/framework.md).
+Run `npm run build` and `npm run benchmark:render` to compare prerendered pages with per-request rendering and check dynamic links. See [measurements and framework decisions](docs/framework.md).
 
 ## Architecture diagrams and billing benchmark
 
@@ -103,11 +103,9 @@ The script uses an in-memory PGlite instance. For each dataset it creates a fres
 
 ## Content
 
-Edit src/content.ts, src/projects.json and src/skills.json for the local content. Texas Precious Metals roles appear newest first. Dates and responsibilities are pending confirmation. When available, Contentful startDate, endDate and currentlyHere fields populate both the timeline and the virtual experience files.
+GitHub is the source of truth. Edit `src/content.ts` for the timeline and profile, `src/projects.json` for the archive, `src/studies.ts` for case studies and `src/skills.json` for the toolbox. Store images under `public/images` and reference them from `/images/`. Regenerate the résumé PDF and social cards when their inputs change. Commit the changes together, then build and deploy that revision. No delivery credentials or publish webhooks are needed.
 
-The January 29, 2024 GUI snapshot supplies the [earlier roles](https://github.com/gmovillanueva/gui_portfolio/blob/87ea0d6e9ede53f5c35e79741fce75db88670b39/src/api/cache/contentful/experienceSanitized.json) and [project image references](https://github.com/gmovillanueva/gui_portfolio/blob/87ea0d6e9ede53f5c35e79741fce75db88670b39/src/api/cache/contentful/projectsSanitized.json). The original five files are in public/images/archive. The senior Lykkå role was current at the time of the snapshot, so only its start date is displayed. The snapshot predates the Texas Precious Metals entries.
-
-To refresh experience and images from Contentful, set CONTENTFUL_SPACE_ID and CONTENTFUL_ACCESS_TOKEN in .env.local or the deployment environment before starting the server. Use the delivery token. Never commit credentials. Projects and experience refresh independently each hour. After an error, the server keeps the last usable collection in memory and retries on the next request after one minute. A successful empty response removes CMS-only entries. A cold start without Contentful uses the checked-in archive. Remote logos and screenshots that fail to load use a matching local image when available. CMS-only assets still need to be archived manually to survive a cold start offline. See src/content.server.ts for field mappings.
+The [January 2024 GUI snapshot](https://github.com/gmovillanueva/gui_portfolio/tree/87ea0d6e9ede53f5c35e79741fce75db88670b39) supplied three earlier roles, two company logos and three screenshots. All five images are in `public/images/archive`. The senior Lykkå role was current at the time, so only its start date is displayed. Its end date and both Texas Precious Metals dates still need confirmation.
 
 The portrait, wing logo and favicon come from [gui_portfolio](https://github.com/gmovillanueva/gui_portfolio). The ASCII artwork, themes and local project and skill lists come from [terminal_portfolio](https://github.com/gmovillanueva/terminal_portfolio).
 

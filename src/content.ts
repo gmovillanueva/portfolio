@@ -71,7 +71,7 @@ export type Portfolio = {
     period?: string;
   }[];
 };
-export const fallback: Portfolio = {
+export const portfolio: Portfolio = {
   projects: local.projects,
   jobs: [
     {

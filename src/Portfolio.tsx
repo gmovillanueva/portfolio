@@ -1,3 +1,4 @@
+import { portfolio } from "./content";
 import { defaultFilters } from "./archive";
 import { ModeScan } from "./Portrait";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -37,7 +38,7 @@ export default function Portfolio() {
   const { theme, changeTheme } = usePreferences();
   const loading = useRouterState({ select: (s) => s.isLoading });
   const [boot, setBoot] = useState(true);
-  const { projects } = getRouteApi("__root__").useLoaderData();
+  const { projects } = portfolio;
   const [filter, setFilter] = useState("");
   const matches = (text: string) =>
     text.toLowerCase().includes(filter.trim().toLowerCase());

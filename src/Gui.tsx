@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { imageProps } from "./images";
+
 import { Activity } from "./Activity";
 import { choices, matches, keys, defaultFilters } from "./archive";
 import { ProjectArt } from "./ProjectArt";
 import { Contact } from "./Contact";
 import { studies } from "./studies";
-import { Link, getRouteApi } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Portrait } from "./Portrait";
 import {
-  fallback,
-  slug,
+  portfolio as data,
   background,
   bio,
   email,
@@ -24,7 +23,6 @@ import { useMode } from "./navigation";
 import { usePreferences, useWorkspace, setExpanded } from "./store";
 
 export default function Gui() {
-  const data = getRouteApi("__root__").useLoaderData();
   const { go } = useMode();
   const [failed, setFailed] = useState<string[]>([]);
   function recover(url: string) {
@@ -41,33 +39,13 @@ export default function Gui() {
         check(e.currentTarget),
     };
   }
-  const jobs = data.jobs.map((j) =>
-    j.image && failed.includes(j.image)
-      ? {
-          ...j,
-          image: fallback.jobs.find(
-            (local) =>
-              local.company === j.company &&
-              local.title === j.title &&
-              local.image &&
-              !failed.includes(local.image),
-          )?.image,
-        }
-      : j,
-  );
-  const gallery = data.projects.map((p) =>
-    p.image && failed.includes(p.image)
-      ? {
-          ...p,
-          image: fallback.projects.find(
-            (local) =>
-              slug(local.name) === slug(p.name) &&
-              local.image &&
-              !failed.includes(local.image),
-          )?.image,
-        }
-      : p,
-  );
+  function available<T extends { image?: string }>(item: T) {
+    return item.image && failed.includes(item.image)
+      ? { ...item, image: undefined }
+      : item;
+  }
+  const jobs = data.jobs.map(available);
+  const gallery = data.projects.map(available);
   const expanded = useWorkspace((s) => s.expanded);
   function disclosure(id: string) {
     return {
@@ -161,7 +139,7 @@ export default function Gui() {
                       <img
                         loading="lazy"
                         {...imageHandlers(j.image)}
-                        {...imageProps(j.image, "company")}
+                        src={j.image}
                         width={44}
                         height={44}
                         alt=""
@@ -306,7 +284,7 @@ export default function Gui() {
                           <img
                             loading="lazy"
                             {...imageHandlers(p.image)}
-                            {...imageProps(p.image, "project")}
+                            src={p.image}
                             alt={p.caption ?? p.name}
                             width={1200}
                             height={800}

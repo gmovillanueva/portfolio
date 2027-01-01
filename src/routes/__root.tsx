@@ -3,19 +3,12 @@ import "@fontsource/jetbrains-mono/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-700.css";
 import "../style.css";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
+
 import { z } from "zod";
 import Portfolio from "../Portfolio";
 
-const getContent = createServerFn({ method: "GET" }).handler(async () => {
-  const { load } = await import("../content.server");
-  return load();
-});
-
 export const Route = createRootRoute({
   validateSearch: z.object({ theme: z.string().optional().catch(undefined) }),
-  loader: () => getContent(),
-  staleTime: 3600000,
   head: () => ({
     meta: [
       { charSet: "utf-8" },

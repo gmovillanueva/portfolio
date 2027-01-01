@@ -1,29 +1,31 @@
 # Rendering and tooling decisions
 
-## Keep server rendering
+## Prerender public pages and render shared parameters on demand
 
-The root loader embeds portfolio data in every page, including the journal and résumé. With the current one-hour server cache, the first request after expiry can pick up a published change. A static build would need a reliable publish **and unpublish** trigger, regeneration, cache invalidation and a recovery path for failed builds. Revisit that trade-off if measured server time becomes a bottleneck or the editorial pages stop sharing the portfolio loader.
+Portfolio content now changes with a Git revision. A single build produces the HTML, JavaScript and local images together. Deploy the whole build and restart the Node process to publish edits. Redeploy a previous build to roll back. No runtime content refresh is needed.
+
+After Vite and type checking, `scripts/prerender.mjs` renders the sitemap routes and `/gui` through TanStack Start. The build fails on missing pages or incomplete HTML. Hono loads `dist/server/pages.json` once and serves exact page paths with `X-Render-Mode: prerender` and `Cache-Control: no-cache` so browsers revalidate across deployments. Hashed assets retain immutable caching.
+
+Search parameters bypass the snapshot so command, game, filter and theme links keep their route validation. React still hydrates both interfaces. GitHub activity loads separately with a server cache and checked-in highlights during outages. A Node server is still required.
 
 ### Repeat the experiment
 
-Use Node 24 and run `npm ci`, `npm run build` and `npm run benchmark:render`. The script replaces Contentful with an in-process fixture and writes temporary HTML outside the build. It doesn't read production credentials or change the served site.
+Use Node 24 and run `npm ci`, `npm run build` and `npm run benchmark:render`. The benchmark checks route titles, the rendering header and query bypass. It alternates the two handlers for each route, discards two warm-up rounds and measures 20 rounds per route through complete response reads.
 
-One local run on Node 24.22.3 generated and verified 15 pages in 607 ms after the Vite build. Each path in the sitemap plus `/gui` received two warm-up requests and 20 measured requests per strategy. The script alternates which strategy goes first and reads each response to completion.
+One local Node 24.22.3 build generated 15 pages in 400 ms after compilation. The combined JSON file was 316,114 bytes.
 
 | In-process Hono handler | Samples | Median | 95th percentile |
 | --- | ---: | ---: | ---: |
-| TanStack Start with warm content cache | 300 | 8.00 ms | 25.33 ms |
-| HTML read from disk | 300 | 1.74 ms | 12.29 ms |
+| TanStack Start per request | 300 | 4.11 ms | 11.58 ms |
+| Production prerender handler | 300 | 0.25 ms | 0.89 ms |
 
-These timings cover local request handling. Network transit, CDN caching, real CMS latency, browser hydration and cold starts are outside the measurement. The static handler serves exact snapshots from the built server. It models prerendering without enabling it in Vite. Timings vary by host and are informational.
-
-The script changes a project title, advances the clock past cache expiry and checks the serialized content on every route. All server responses picked up the new title. Every static file retained the old title until regenerated. This checks fresh requests only. An already open tab has its own router cache.
+Network transit, browser hydration and process startup are outside this measurement. CI checks correctness without timing thresholds.
 
 ## Keep the current tools
 
 | Choice | Reason and trigger for a change |
 | --- | --- |
-| Router loaders and server caches over TanStack Query | The root loader shares Contentful data across routes. GitHub activity has one client consumer and its server cache already coalesces requests. Query would help if multiple independent views needed the same paginated data, background refetches or mutation invalidation. Keep Zustand for interface and session state. |
+| Shared modules and server caching over TanStack Query | Both views import the same local data. GitHub activity has one client consumer and its server cache already coalesces requests. Query would help if multiple independent views needed the same paginated data, background refetches or mutation invalidation. Keep Zustand for interface and session state. |
 | Plain CSS over Tailwind CSS v4 | The 43 terminal themes supply runtime custom properties. Tailwind utilities can reference those variables, but converting existing selectors adds build configuration and markup churn. Revisit utilities if repeated layouts become hard to keep consistent. |
 | Native transitions over Motion | CSS handles the entrance, cursor and loading effects with a shared reduced-motion rule. Consider Motion for coordinated layout or gesture animations that would otherwise need custom tracking. |
 | Prettier over Biome | Biome combines linting and formatting. Prettier already formats the project. Revisit if adopting a linter, first checking the diff on TSX, CSS and JSON and excluding generated files. |

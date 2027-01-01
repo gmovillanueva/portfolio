@@ -7,6 +7,7 @@ RUN --mount=type=secret,id=ca \
 COPY tsconfig.json vite.config.ts ./
 COPY src ./src
 COPY public ./public
+COPY scripts/prerender.mjs ./scripts/
 ARG VITE_SITE_URL
 RUN npm run build && npm prune --offline --omit=dev --no-audit --no-fund
 

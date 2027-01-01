@@ -1,7 +1,8 @@
 import { pageHead } from "../seo";
-import { createFileRoute, getRouteApi } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { studies } from "../studies";
+import { portfolio } from "../content";
 import Terminal from "../Terminal";
 import { useMode } from "../navigation";
 import { usePreferences } from "../store";
@@ -41,7 +42,6 @@ export const Route = createFileRoute("/cli")({
   component: Cli,
 });
 function Cli() {
-  const data = getRouteApi("__root__").useLoaderData();
   const { command, study, game } = Route.useSearch();
   const navigate = Route.useNavigate();
   const { theme, changeTheme } = usePreferences();
@@ -55,7 +55,7 @@ function Cli() {
           replace: true,
         })
       }
-      data={data}
+      data={portfolio}
       theme={theme}
       changeTheme={changeTheme}
       gui={(s) => go(false, s)}

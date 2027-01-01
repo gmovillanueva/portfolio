@@ -24,6 +24,7 @@ jobs:
       - run: npm run test:unit
       - name: Build and type-check
         run: npm run build
+      - run: npm run benchmark:render
       - run: npx playwright install --with-deps chromium firefox webkit
       - name: Check the production server
         env:

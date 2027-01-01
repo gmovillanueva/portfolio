@@ -1,8 +1,8 @@
-import { email, github, linkedin, skills, fallback } from "./content";
+import { email, github, linkedin, skills, portfolio } from "./content";
 
-export const employer = fallback.jobs[0].company;
-export const earlier = fallback.jobs.filter((j) => j.company !== employer);
-export const roles = fallback.jobs
+export const employer = portfolio.jobs[0].company;
+export const earlier = portfolio.jobs.filter((j) => j.company !== employer);
+export const roles = portfolio.jobs
   .filter((j) => j.company === employer)
   .map((job) => job.title)
   .reverse()
