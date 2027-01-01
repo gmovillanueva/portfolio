@@ -29,10 +29,12 @@ Check an item when the feature is in main and its behavior has been verified. Li
 
 Revisit Astro if the site becomes primarily static editorial content.
 
-- [ ] Benchmark build-time prerendering for public pages against server rendering. Verify that any static pages stay current after CMS changes.
-- [ ] Evaluate TanStack Query if several features need shared client-side data fetching. Keep the existing server cache for the current portfolio feed.
-- [ ] Review optional tooling separately. Compare Tailwind CSS v4 with the current plain CSS, Motion with native transitions, Biome with Prettier, and pnpm with npm. Record decisions before changing tools or lockfiles.
+- [x] Benchmark prerendered snapshots against server rendering. Keep SSR because static snapshots required regeneration after a simulated CMS edit.
+- [x] Evaluate TanStack Query. Keep the shared root loader and server caches while GitHub activity has one client consumer.
+- [x] Review Tailwind CSS v4, Motion, Biome and pnpm. Keep plain CSS, native transitions, Prettier and npm.
 - [x] Add [self-hosted Docker packaging](https://github.com/gmovillanueva/portfolio/commit/b7238d7798fcb5e97aa5f54138cc773bcb226d3bb9bbc69f70c5a878a0953d0c) and verify both modes and assets with no external network, a read-only filesystem and a non-root user.
+
+[Benchmark and tooling decisions](docs/framework.md) · [Implementation](https://github.com/gmovillanueva/portfolio/commit/c1fe852161c7cc2e9769b2fa663aa3b4fb179e6c0072c766f3230073b0a97e6e)
 
 ## 2. Content and career history
 
