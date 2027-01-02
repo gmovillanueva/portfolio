@@ -50,7 +50,7 @@ Revisit Astro if the site becomes primarily static editorial content.
 - [ ] Confirm the résumé content and employment dates with Will before production. The one-page version at `/resume` includes a PDF, a contact link and matching `resume` and `resume --download` commands.
 - [x] [Verify the checked-in archive](https://github.com/gmovillanueva/portfolio/commit/635288cb7dcac032122c2cf1556afd87be7827fc66ffb9ce0d9f149d9160c3db) against the known January 2024 snapshot. Tests cover all five roles, two archived logos, three project screenshots and the résumé PDF. Later edits outside Git remain unverified.
 
-- [ ] Consider a contact form backed by a server function with input validation, spam protection and accessible success and error states. Keep the direct email option.
+- [x] Share a [mail composer](https://github.com/gmovillanueva/portfolio/commit/1279b32be38966838f6274488dde22d5f744b46c5968c881f84e3958d7639217) between `/gui#contact` and `mail` in willos. Keep direct email available. The optional server function validates input, filters spam and announces submission results. [Server sending](README.md#optional-server-sending) stays disabled without credentials. Automated tests use a fake provider. Verify inbox delivery separately if enabled.
 
 **Check** that a single content update appears after a rebuild in both interfaces and that a disconnected server still has useful projects and experience.
 
