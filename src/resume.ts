@@ -8,13 +8,13 @@ export const roles = portfolio.jobs
   .reverse()
   .join(" → ");
 export const summary =
-  "I build cloud platforms and business applications. My work spans modernizing storefronts, designing APIs and giving teams a reliable way to release software on AWS.";
+  "I build software for the people who use it and the engineers who run it. At Texas Precious Metals, I moved from customer portals and storefronts to building the AWS platform behind them.";
 export const highlights = [
-  "Built a multi-account AWS organization with Terraform and Atmos. Standardized ECS deployments across repositories so teams could release and roll back independently.",
-  "Built a Python integration platform with shared retry and audit handling. Enforced domain boundaries with automated import checks.",
+  "Built a multi-account AWS platform with Terraform and Atmos. Gave teams a shared ECS workflow to deploy and roll back services independently.",
+  "Centralized retries, validation and reconciliation in a Python integration platform so each application could use the same rules. Added automated checks for imports across domain boundaries.",
   "Reduced manual card entry for accounting by building a monthly billing platform with batch review and stored payment methods. Tuned PostgreSQL queries while preserving invoice totals.",
   "Helped architect a headless Magento storefront and added GraphQL compatibility tests for older servers. Modernized a Django and Next.js customer portal.",
-  "Mentored engineers, introduced sprint retrospectives and standardized incident response and monitoring. Wrote the SOC 2 system description.",
+  "Mentored engineers through design reviews and sprint retrospectives. Standardized incident response and Datadog monitoring, and wrote the SOC 2 system description.",
 ];
 export const builds = [
   [
@@ -23,7 +23,7 @@ export const builds = [
   ],
   [
     "Cross-repository verification",
-    "Built a Python prototype to validate agent changes across an API and its client. Reproduced a contract failure that isolated test suites missed and independently replayed the regression suite.",
+    "Built a Python prototype that caught a missing API field when the client and server both passed their own tests. Independently replayed 52 regression cases on the synthetic project.",
   ],
 ];
 export const resumeText = [
