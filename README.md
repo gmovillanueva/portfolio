@@ -6,7 +6,7 @@ One TanStack Start application with a graphical portfolio and an interactive ter
 
 Use Node 24.5 or later in the Node 24 series and npm. Run `npm ci` and `npm run dev`, then visit http://localhost:3000. For a production build, run `npm run build` and `npm start`.
 
-The portrait and mail windows have close, minimize and expand buttons. Use Escape to exit an expanded window. Reopening a window keeps the selected portrait style and email subject within the current session. In willos, Tab shows completions and another Tab moves focus out of the input.
+The portrait and mail windows have close, minimize and expand buttons. Use Escape to exit an expanded window. Reopening a window keeps the selected portrait style and mail draft within the current session. In willos, Tab shows completions and another Tab moves focus out of the input.
 
 Run `npm test` with the app running on port 3000. Install the three browser engines with `npx playwright install --with-deps chromium firefox webkit`. The full suite uses Chromium, with additional window and keyboard coverage in Firefox and WebKit. Run `node --test tests/windows.mjs` for those cross-browser checks alone.
 
@@ -47,7 +47,24 @@ The canonical origin defaults to `https://willnewton.tech`. Set `VITE_SITE_URL` 
 
 ## Contact and résumé
 
-At `/gui#contact`, the optional subject lives in memory until a reload. Enter or “Open email draft” passes it to the visitor’s mail app. The portfolio has no mail submission endpoint.
+Open `/gui#contact` or run `mail` in willos. Press Escape to return to the prompt. The subject and message follow you between views in the same tab until you reload. The app keeps them out of browser storage and shell history. Type your message into the composer. The `contact` command still prints the address and social links.
+
+By default, **Open email draft** passes the text to the visitor’s email app for review. Nothing is sent by the portfolio. If a mail app truncates a long draft, use **Copy message** and paste it into the email. Direct email and copy controls also remain available with server sending enabled.
+
+### Optional server sending
+
+To enable **Send message**, set both server environment variables at runtime and restart the server. Local development and `npm start` read the ignored `.env.local` file. For Docker, supply the variables at runtime. Keep the API key out of Git, the build and all `VITE_` variables.
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Resend sending key for the verified domain |
+| `PORTFOLIO_MAIL_FROM` | Plain sender address on that domain |
+
+The server sends plain text to the fixed address in `src/content.ts`. The visitor's email is the reply address. The form clears after Resend returns an acceptance ID. Inbox delivery can still fail. A timeout or inconclusive response leaves the draft available. Check the provider's activity before retrying an ambiguous send.
+
+The server checks field lengths, email format, subject control characters and a hidden spam trap. It allows one provider attempt per reply address per minute and ten attempts per ten minutes per process. These limits reset on restart. Use a shared edge rate limit before enabling sending across multiple replicas. Remove either variable and restart to return to draft-only mode.
+
+Run `npm run test:unit` and, with a production build running, `node --test tests/contact.mjs tests/mail.mjs`. The configured submission test starts a separate loopback server with an in-process fake provider. It sends no real email.
 
 Visit `/resume` or run `resume` in willos. Try `cat ~/resume.txt`, `open ~/resume.pdf` or `resume --download`. The shared link `/cli?command=resume` only displays the résumé.
 

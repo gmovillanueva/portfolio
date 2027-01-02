@@ -70,6 +70,9 @@ export const useShell = create<Shell>((set, get) => ({
 type Workspace = {
   draft: string;
   subject: string;
+  message: string;
+  reply: string;
+  mailStatus: "idle" | "sending" | import("./mail").Outcome;
   expanded: Record<string, boolean>;
   spot?: {
     page?: "uses" | "resume" | "diagrams" | "journal" | "talk";
@@ -84,6 +87,9 @@ type Workspace = {
 export const useWorkspace = create<Workspace>(() => ({
   draft: "",
   subject: "",
+  message: "",
+  reply: "",
+  mailStatus: "idle",
   expanded: {},
 }));
 export function setDraft(draft: string) {

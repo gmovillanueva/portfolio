@@ -1,3 +1,4 @@
+import { MailDialog } from "./Contact";
 import { Activity } from "./Activity";
 import {
   choices as archiveChoices,
@@ -59,6 +60,7 @@ export default function Terminal({
   changeTheme: (key: string) => void;
   gui: (s?: string) => void;
 }) {
+  const [composing, setComposing] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [effect, setEffect] = useState<Effect>();
   const dismiss = useCallback(() => setEffect(undefined), []);
@@ -223,8 +225,13 @@ export default function Terminal({
           return files["notes/" + arg + ".txt"] ?? files["notes.txt"];
         case "skills":
         case "experience":
-        case "contact":
           return files[cmd + ".txt"];
+        case "contact":
+          return files["contact.txt"] + "\nRun mail to write a message.";
+        case "mail":
+          if (arg || automatic) return manual.mail;
+          setComposing(true);
+          return "Draft opened. Esc returns to the shell.";
         case "resume":
           if (!arg) return resumeText;
           if (arg !== "--download") return manual.resume;
@@ -456,11 +463,15 @@ export default function Terminal({
         },
       });
     const out = output();
+    // Keep accidental mail arguments out of the transcript and history.
+    const recorded = cmd === "mail" ? "mail" : command;
     const saved = {
       lines:
-        cmd === "clear" ? [] : [...lines, { command, path, out }].slice(-50),
+        cmd === "clear"
+          ? []
+          : [...lines, { command: recorded, path, out }].slice(-50),
       path: next,
-      history: [...history, command].slice(-100),
+      history: [...history, recorded].slice(-100),
     };
     save(saved);
     index.current = saved.history.length;
@@ -537,6 +548,14 @@ export default function Terminal({
           </div>
         ))}
       </div>
+      {composing && (
+        <MailDialog
+          close={() => {
+            setComposing(false);
+            field.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
       {(playing || game === "snake") && (
         <Snake
           exit={() => {

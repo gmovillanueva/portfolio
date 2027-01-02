@@ -468,18 +468,18 @@ select {
   font-size: min(1.62vw, 14px);
   line-height: 1.2;
 }
-.shell form {
+.shell > form {
   gap: 8px;
   flex-wrap: wrap;
 }
-.shell input {
+.shell > form input {
   flex: 1;
   min-width: 65px;
   padding: 6px;
   border: none;
   caret-color: var(--gold);
 }
-.shell input:focus {
+.shell > form input:focus {
   outline: 0;
   border-bottom: 1px solid var(--line);
 }
@@ -584,7 +584,7 @@ main {
   .shell {
     font-size: 13px;
   }
-  .shell input {
+  .shell > form input {
     font-size: 16px;
   }
   .portrait-window {
@@ -750,7 +750,7 @@ main {
 .results .item:hover {
   color: var(--gold);
 }
-dialog input {
+dialog > input {
   margin-top: 1rem;
 }
 @media (max-width: 600px) {
@@ -870,7 +870,7 @@ dialog input {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
-.shell form label {
+.shell > form label {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
@@ -2275,22 +2275,22 @@ main.wrap > section > h2:after {
   border-color: var(--gold);
   color: var(--gold);
 }
-.shell form {
+.shell > form {
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--pink);
   border-radius: 6px;
   background: var(--panel);
 }
-.shell form:focus-within {
+.shell > form:focus-within {
   border-color: var(--mint);
   border-left-color: var(--pink);
 }
-.shell form input:focus {
+.shell > form input:focus {
   outline: 0;
   border: 0;
 }
-.shell form input::placeholder {
+.shell > form input::placeholder {
   color: var(--muted);
   font-size: 14px;
 }
@@ -2346,11 +2346,11 @@ main.wrap > section > h2:after {
     font-size: 12px;
     min-height: 36px;
   }
-  .shell form {
+  .shell > form {
     padding: 8px;
     gap: 5px;
   }
-  .shell form label {
+  .shell > form label {
     width: 100%;
   }
   .shell [role="log"] pre {
@@ -2444,4 +2444,92 @@ main.wrap > section > h2:after {
   main section {
     scroll-margin-top: 12px;
   }
+}
+
+.shell-mail {
+  width: min(92vw, 680px);
+  padding: 0;
+  max-height: 90dvh;
+  font-size: 15px;
+}
+.shell-mail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+}
+.shell-mail-head button {
+  min-height: 44px;
+  padding: 6px 12px;
+}
+.shell-mail h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--mint);
+}
+body:has(.shell-mail[open]) {
+  overflow: hidden;
+}
+.compose {
+  display: block;
+}
+.compose label.mail-trap {
+  display: none;
+}
+.compose .mail-prompt {
+  margin-bottom: 0;
+}
+.compose textarea,
+.compose #reply {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.compose textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.compose textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.mail-note,
+.mail-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+.mail-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mail-count button {
+  padding: 8px 0;
+  border: none;
+  color: var(--mint);
+  min-height: 44px;
+}
+.mail-count button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.mail-feedback:not(:empty) {
+  margin-top: 16px;
+  color: var(--mint);
+}
+.compose .primary {
+  color: var(--bg);
+}
+.compose .primary:disabled {
+  cursor: wait;
 }

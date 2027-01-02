@@ -23,7 +23,9 @@ test("Contact draft, résumé links, mode switching and PDF downloads", async ()
     const subject = page.getByLabel("Subject (optional)");
     await subject.fill("React & C++ #1");
     const mail = new URL(
-      await page.locator(".mail-row .primary").getAttribute("href"),
+      await page
+        .getByRole("link", { name: /Open email draft/ })
+        .getAttribute("href"),
     );
     assert.equal(mail.protocol, "mailto:");
     assert.equal(mail.searchParams.get("subject"), "React & C++ #1");

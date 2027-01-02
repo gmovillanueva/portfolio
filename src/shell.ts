@@ -14,6 +14,7 @@ export const manual: Record<string, string> = {
     "projects [--featured | --personal | --category <name>] [--tech <tool>] [--language <name>] — Try projects --personal --tech react --language typescript. Run projects to reset filters.",
   project: "project <name> — Read a project brief, e.g. project billing.",
   contact: "contact — Show email and social links.",
+  mail: "mail — Write to Will in a private draft. Esc returns to the shell.",
   resume: "resume [--download] — Read my résumé or download the PDF.",
   socials: "socials — GitHub and LinkedIn.",
   activity:
