@@ -36,4 +36,5 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl --fail --retry 8 --retry-connrefused --retry-delay 1 "$TEST_URL/robots.txt"
+          npm run verify:release
           node --test --test-concurrency=2 tests/*.mjs

@@ -11,7 +11,8 @@
     "images": "node scripts/images.mjs",
     "cards": "node scripts/cards.mjs",
     "test:unit": "vitest run --config vitest.config.ts",
-    "benchmark:render": "node scripts/render.mjs"
+    "benchmark:render": "node scripts/render.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^6.0.2",

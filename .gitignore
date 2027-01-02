@@ -3,3 +3,6 @@ dist/
 .tanstack/
 .env*
 *.tsbuildinfo
+
+.wrangler/
+.dev.vars*

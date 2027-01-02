@@ -63,7 +63,7 @@ export default function Gui() {
   return (
     <>
       <div className="hero" id="top">
-        <div className="intro">
+        <div className="intro" id="hero">
           <div className="prompt">
             <b>❯</b> whoami <span className="greeting"># Hello, I’m</span>
           </div>

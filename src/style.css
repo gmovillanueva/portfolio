@@ -2533,3 +2533,7 @@ body:has(.shell-mail[open]) {
 .compose .primary:disabled {
   cursor: wait;
 }
+/* Keep the original GUI's #hero bookmarks clear of the sticky header. */
+#hero {
+  scroll-margin-top: 150px;
+}

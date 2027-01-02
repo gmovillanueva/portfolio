@@ -14,6 +14,10 @@ See [accessibility checks](docs/accessibility.md) for the optional axe scan, ref
 
 The production server uses Node and Hono to serve Vite assets and prerendered pages. Requests with search parameters and server functions go to TanStack Start. Set HOST and PORT to override the default bind address and port. Run `npm run typecheck` for a standalone TypeScript check. Set TEST_URL when running the browser suite against another local port.
 
+## Hosting and release checks
+
+See the [free hosting comparison, local Workers rehearsal and reversible domain cutover](docs/release.md). Run `npm run verify:release` against the running production build.
+
 ## Self-host with Docker
 
 Use Docker with BuildKit. Run these commands from the repository root.

@@ -6,7 +6,7 @@ Portfolio content now changes with a Git revision. A single build produces the H
 
 After Vite and type checking, `scripts/prerender.mjs` renders the sitemap routes and `/gui` through TanStack Start. The build fails on missing pages or incomplete HTML. Hono loads `dist/server/pages.json` once and serves exact page paths with `X-Render-Mode: prerender` and `Cache-Control: no-cache` so browsers revalidate across deployments. Hashed assets retain immutable caching.
 
-Search parameters bypass the snapshot so command, game, filter and theme links keep their route validation. React still hydrates both interfaces. GitHub activity loads separately with a server cache and checked-in highlights during outages. A Node server is still required.
+Search parameters bypass the snapshot so command, game, filter and theme links keep their route validation. React still hydrates both interfaces. GitHub activity loads separately with a server cache and checked-in highlights during outages. Dynamic requests require a server runtime. The Node and optional Workers entry points share the same prerendered responses.
 
 ### Repeat the experiment
 

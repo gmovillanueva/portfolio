@@ -3,15 +3,13 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import start from "./dist/server/server.js";
 
-import pages from "./dist/server/pages.json" with { type: "json" };
+import { publicResponse } from "./delivery.mjs";
 export const app = new Hono();
-app.get("*", (c, next) => {
-  const url = new URL(c.req.url);
-  if (url.search || !Object.hasOwn(pages, url.pathname)) return next();
-  c.header("Cache-Control", "no-cache");
-  c.header("X-Render-Mode", "prerender");
-  return c.html(pages[url.pathname]);
-});
+app.get(
+  "*",
+  (c, next) =>
+    publicResponse(c.req.raw, process.env.REDIRECT_GUI === "1") ?? next(),
+);
 app.use(
   "/assets/*",
   serveStatic({

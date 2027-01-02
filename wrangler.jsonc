@@ -1,0 +1,8 @@
+{
+  "name": "willos-portfolio",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./dist/client", "html_handling": "none" },
+  "define": { "process.env.NODE_ENV": "\"production\"" },
+}
